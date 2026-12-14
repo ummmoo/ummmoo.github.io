@@ -596,12 +596,14 @@ html:has(.ss-app:not([hidden])){overscroll-behavior-y:none}}
 .ss-profile-mark-settings{display:grid;gap:9px;border-top:1px solid #eff0f1;padding-top:14px}
 .ss-profile-mark-settings h3{font-size:14px;margin:0}
 .ss-profile-mark-settings>p{margin:0}
-.ss-profile-mark-row{display:flex;align-items:center;gap:9px;border:1px solid #eff0f1;border-radius:12px;padding:9px 10px}
-.ss-profile-mark-row>.ss-sticker-icon,.ss-profile-mark-row>.ss-verified-badge{width:17px;height:17px;flex:none}
-.ss-profile-mark-row>.ss-sticker-icon svg{width:17px;height:17px}
-.ss-profile-mark-copy{display:grid;gap:2px;flex:1;min-width:0}
-.ss-profile-mark-copy b{font-size:13px;font-weight:600}
-.ss-profile-mark-copy small{font-size:11px;color:#536471}
+.ss-profile-mark-list{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:3px 1px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+.ss-profile-mark-list::-webkit-scrollbar{display:none}
+.ss-profile-mark-choice{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid #eff0f1;border-radius:11px;background:#fff;color:#536471;scroll-snap-align:start}
+.ss-profile-mark-choice[aria-pressed=true]{border-color:#1d9bf0;background:#eff8ff}
+.ss-profile-mark-choice:focus-visible{outline:2px solid #1d9bf0;outline-offset:2px}
+.ss-profile-mark-choice .ss-sticker-icon{width:18px;height:18px}
+.ss-profile-mark-choice .ss-sticker-icon svg{width:18px;height:18px}
+.ss-profile-mark-choice .ss-verified-badge{width:18px;height:18px;margin:0}
 </style><style id="ss-responsive-feed-layout">
 .ss-home-composer{display:none}
 @media (min-width:850px){
@@ -1957,13 +1959,21 @@ async function editProfile(){
  const name=field(body,'이름','text',original.display_name),bio=field(body,'소개','textarea',original.bio);name.maxLength=15;bio.maxLength=160;bio.placeholder='소개를 입력하세요.';
  const inventory=await call('social_profile_mark_inventory'),markItems=inventory.items||[];
  if(markItems.length){
-  const section=E('section',null,'ss-profile-mark-settings');section.append(E('h3','프로필 스티커 및 뱃지'),E('p','획득한 항목만 표시됩니다.','ss-muted'));
+  const section=E('section',null,'ss-profile-mark-settings'),strip=E('div',null,'ss-profile-mark-list');section.append(E('h3','프로필 스티커 및 뱃지'),E('p','획득한 항목만 표시됩니다.','ss-muted'));
   for(const item of markItems){
-   const row=E('div',null,'ss-profile-mark-row'),copy=E('div',null,'ss-profile-mark-copy'),label=item.type==='badge'?(item.key==='popular'?'인기 게시물 (파딱)':'공식 뱃지 체험권 (노딱)'):(profileStickerNames[item.key]||item.key);
-   if(item.type==='badge'){const icon=E('span',null,'ss-verified-badge');paintVerificationBadge(icon,item.key==='popular'?'blue':'gold');row.append(icon);copy.append(E('b',label),E('small',item.key==='popular'?'장착 후 3일 동안 표시':'장착 후 1일 동안 표시'))}
-   else{const icon=E('span',null,'ss-sticker-icon');paintProfileSticker(icon,item.key);row.append(icon);copy.append(E('b',label),E('small',item.key==='sprout'?'가입 후 24시간 동안 보유':'영구 보유'))}
-   row.append(copy,button(item.equipped?'해제':'장착',async()=>{if(item.type==='sticker')await call('social_set_profile_sticker',{p_key:item.key,p_active:!item.equipped});else{try{await call('social_set_profile_trial_badge',{p_key:item.key,p_active:!item.equipped})}catch(e){if(e.message==='BADGE_PRIORITY_PENDING')throw Error('실제 인증과 체험권의 표시 우선순위가 정해지면 장착할 수 있습니다.');throw e}}d.close();await render()},'ss-menu'));section.append(row)
+   const label=item.type==='badge'?(item.key==='popular'?'인기 게시물 (파딱)':'공식 뱃지 체험권 (노딱)'):(profileStickerNames[item.key]||item.key);
+   const choice=button('',async()=>{
+    if(item.type==='sticker')await call('social_set_profile_sticker',{p_key:item.key,p_active:!item.equipped});
+    else{try{await call('social_set_profile_trial_badge',{p_key:item.key,p_active:!item.equipped})}catch(e){if(e.message==='BADGE_PRIORITY_PENDING')throw Error('실제 인증과 체험권의 표시 우선순위가 정해지면 장착할 수 있습니다.');throw e}}
+    d.close();await render()
+   },'ss-profile-mark-choice');
+   const hint=item.type==='badge'?(item.key==='popular'?'장착 후 3일 동안 표시':'장착 후 1일 동안 표시'):(item.key==='sprout'?'가입 후 24시간 동안 보유':'영구 보유');
+   choice.setAttribute('aria-label',label+' · '+(item.equipped?'장착 해제':'장착')+' · '+hint);choice.setAttribute('aria-pressed',String(!!item.equipped));choice.title=label+' · '+(item.equipped?'장착됨':'장착')+' · '+hint;
+   if(item.type==='badge'){const icon=E('span',null,'ss-verified-badge');paintVerificationBadge(icon,item.key==='popular'?'blue':'gold');choice.append(icon)}
+   else{const icon=E('span',null,'ss-sticker-icon');paintProfileSticker(icon,item.key);choice.append(icon)}
+   strip.append(choice)
   }
+  section.append(strip);
   body.append(section)
  }
  body.append(button('저장',async()=>{
