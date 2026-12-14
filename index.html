@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>function initialSocialRoute(installed,hash){return hash||'#ss/home'}
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>function initialSocialRoute(installed,hash){return hash||'#ss/home'}
 const initialRouteWasEmpty=!location.hash;
 const installedWebApp=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 const initialRoute=initialSocialRoute(installedWebApp,location.hash);
@@ -646,6 +646,13 @@ html:has(.ss-app:not([hidden])){overscroll-behavior-y:none}}
  .ss-app .ss-pc-panel .ss-pc-search{width:42px;min-height:42px;padding:0;align-self:flex-end;justify-content:center;cursor:pointer}
  .ss-app .ss-pc-panel .ss-pc-search input{display:none}
  .ss-app .ss-pc-panel .ss-pc-search svg{width:22px;height:22px}
+}
+</style><style id="ss-ios-standalone-scroll-v1">
+@media (display-mode:standalone) and (min-width:768px){
+ .ss-app .ss-top{top:env(safe-area-inset-top,0px)}
+ .ss-app .ss-bottom{top:env(safe-area-inset-top,0px)!important;bottom:env(safe-area-inset-bottom,0px)!important;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+ .ss-app .ss-pc-panel{top:env(safe-area-inset-top,0px)!important;bottom:env(safe-area-inset-bottom,0px)!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .ss-app .ss-pc-panel::-webkit-scrollbar{display:none}
 }
 </style><style>
 .ss-compose-drafts-link{margin-left:auto;margin-right:8px;border:0;background:transparent;color:#1d9bf0;font-weight:600;padding:6px 8px;white-space:nowrap}
