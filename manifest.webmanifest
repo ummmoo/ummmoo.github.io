@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "ummmoo.",
+  "short_name": "ummmoo.",
+  "lang": "ko",
+  "start_url": "/#ss/home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
