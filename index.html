@@ -2220,6 +2220,7 @@ async function editProfile(){
  d.addEventListener('close',()=>previewUrls.forEach(x=>URL.revokeObjectURL(x)),{once:true});d.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
  const name=field(body,'이름','text',original.display_name),bio=field(body,'소개','textarea',original.bio);name.maxLength=15;bio.maxLength=160;bio.placeholder='소개를 입력하세요.';
  const inventory=await call('social_profile_mark_inventory'),markItems=inventory.items||[];
+ let saveMarkChoices=async()=>{};
  if(markItems.length){
   const selectedMarks=new Map(markItems.map(item=>[item.type+':'+item.key,!!item.equipped])),markControls=[];
   function paintMarkChoice(control){
@@ -2239,13 +2240,16 @@ async function editProfile(){
    else{const icon=E('span',null,'ss-sticker-icon');paintProfileSticker(icon,item.key);choice.append(icon)}
    const control={item,label,hint,choice};markControls.push(control);paintMarkChoice(control);strip.append(choice)
   }
-  async function saveMarkChoices(){
-   const changes=markItems.filter(item=>!!item.equipped!==!!selectedMarks.get(item.type+':'+item.key));
-   for(const item of changes){
-    if(item.type==='sticker')await call('social_set_profile_sticker',{p_key:item.key,p_active:!!selectedMarks.get(item.type+':'+item.key)});
-    else await call('social_set_profile_trial_badge',{p_key:item.key,p_active:!!selectedMarks.get(item.type+':'+item.key)})
+  saveMarkChoices=async()=>{
+   for(const type of ['sticker','badge']){
+    const before=markItems.find(item=>item.type===type&&item.equipped);
+    const after=markItems.find(item=>item.type===type&&selectedMarks.get(type+':'+item.key));
+    if(before?.key===after?.key)continue;
+    const item=after||before;
+    await call(type==='sticker'?'social_set_profile_sticker':'social_set_profile_trial_badge',{p_key:item.key,p_active:!!after});
+    for(const mark of markItems)if(mark.type===type)mark.equipped=mark.key===after?.key;
    }
-  }
+  };
   section.append(strip);
   body.append(section)
  }
