@@ -2222,6 +2222,11 @@ async function editProfile(){
  const inventory=await call('social_profile_mark_inventory'),markItems=inventory.items||[];
  let saveMarkChoices=async()=>{};
  if(markItems.length){
+  const section=E('section',null,'ss-profile-mark-settings');
+  const strip=E('div',null,'ss-profile-mark-list');
+  strip.setAttribute('role','group');
+  strip.setAttribute('aria-label','프로필 스티커 및 뱃지');
+  section.append(E('h3','프로필 스티커 및 뱃지'),E('p','획득한 항목만 표시됩니다.','ss-muted'));
   const selectedMarks=new Map(markItems.map(item=>[item.type+':'+item.key,!!item.equipped])),markControls=[];
   function paintMarkChoice(control){
    const {item,label,hint,choice}=control,active=!!selectedMarks.get(item.type+':'+item.key);
