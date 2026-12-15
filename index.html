@@ -1732,14 +1732,16 @@ function attachMentionSuggestions(text,anchor,onSelect=()=>{}){
  return panel
 }
 async function compose(reply=null,edit=null,quote=null,initialContent='',draftEntry=null,initialReplyPermission='all'){
- return requireAuth(()=>{
+ const mobile=matchMedia('(max-width:767px)').matches;
+ const open=()=>{
+  const composerProfileId=me.id;
   const {d,body}=dialog(edit?'게시물 수정':quote?'인용하기':reply?'답글':'게시물 작성');d.classList.add('ss-compose-dialog');
   const head=d.querySelector('.ss-dhead'),close=head.querySelector('.ss-close');
   if(!edit){const draftsButton=button('임시 보관함',async()=>{await openDrafts()},'ss-compose-drafts-link');head.insertBefore(draftsButton,close);close.onclick=()=>openDraftDecision()}
   const row=E('div',null,'ss-compose-row'),text=E('textarea',null,'ss-compose-text');const draftKey='ummmoo-draft:'+me.id+':'+(reply?'reply:'+reply:quote?'quote:'+quote.id:'post');
   text.value=edit?.content||'';if(!edit){if(draftEntry)text.value=draftEntry.content||'';else if(initialContent)text.value=initialContent;else try{text.value=sessionStorage.getItem(draftKey)||''}catch{}}
   text.placeholder=quote?'의견을 추가하세요.':reply?'답글을 작성하세요.':'무슨 생각을 하고 있나요?';text.setAttribute('aria-label','게시물 내용');text.maxLength=280;
-  row.append(avatar(me),text);body.append(row);if(matchMedia('(max-width:767px)').matches){text.focus({preventScroll:true});text.setSelectionRange(text.value.length,text.value.length)}const mentionTargets={};if(root.dataset.composeMentionHandle&&root.dataset.composeMentionId)mentionTargets[root.dataset.composeMentionHandle.toLowerCase()]=root.dataset.composeMentionId;attachMentionSuggestions(text,row,person=>{mentionTargets[String(person.handle||'').toLowerCase()]=person.id});if(quote)body.append(quotePreview(quote,quote.id));
+  row.append(avatar(me),text);body.append(row);if(mobile){text.focus({preventScroll:true});text.setSelectionRange(text.value.length,text.value.length)}const mentionTargets={};if(root.dataset.composeMentionHandle&&root.dataset.composeMentionId)mentionTargets[root.dataset.composeMentionHandle.toLowerCase()]=root.dataset.composeMentionId;attachMentionSuggestions(text,row,person=>{mentionTargets[String(person.handle||'').toLowerCase()]=person.id});if(quote)body.append(quotePreview(quote,quote.id));
   const counter=E('small',text.value.length+'/280','ss-compose-count');text.oninput=()=>{counter.textContent=text.value.length+'/280';const active=new Set(Array.from(text.value.matchAll(/(?:^|[\s(])@([a-zA-Z0-9_]{3,32}|u)\b/gi),m=>m[1].toLowerCase()));for(const handle of Object.keys(mentionTargets))if(!active.has(handle))delete mentionTargets[handle];if(!edit){try{if(text.value)sessionStorage.setItem(draftKey,text.value);else sessionStorage.removeItem(draftKey)}catch{}}};body.append(counter);
   let readAppearance=null;
   const styleDraft=draftKey+':appearance',trialSession=token;
@@ -1796,6 +1798,8 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
   }
   if(!edit){const saved=readOptions(sessionStorage,draftKey+':options');applyOptions(saved,scopeOptions())}
   const publish=button(edit?'저장':'게시하기',async()=>{
+   if(admin)await ensureOwner();
+   if(me?.id!==composerProfileId)throw Error('계정이 바뀌었습니다. 작성창을 다시 열어 주세요.');
    if(edit){const result=await call(readAppearance?'social_edit_styled_post':'social_edit_post',{p_post_id:edit.id,p_content:text.value,...(readAppearance?{p_appearance:readAppearance()}:{})});patchPost(edit.id,{content:text.value,mention_targets:result.mention_targets??null,appearance:result.appearance??(text.value===edit.content?edit.appearance:{...edit.appearance,runs:[]})});d.close();return}
    let selected=files();if(!text.value.trim()&&!selected.length)throw Error('내용을 입력해 주세요.');if(!savedPaths||!savedSelection||savedSelection.length!==selected.length||selected.some((x,i)=>x!==savedSelection[i])){savedPaths=await upload(selected,'post');savedSelection=selected}await privacyReady;
    const postedScope=snapshotOptions(scopeOptions()),show=timeline?!timeline.checked:false,showFollowing=!!following?.checked;
@@ -1808,7 +1812,10 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
   const mobileLayout=matchMedia('(max-width:767px)');
   const placePublish=()=>{if(mobileLayout.matches)head.append(publish);else body.append(publish)};
   placePublish();mobileLayout.addEventListener('change',placePublish);d.addEventListener('close',()=>mobileLayout.removeEventListener('change',placePublish),{once:true});
- })
+ };
+ // Keep focus inside the original tap on mobile Safari.
+ if(mobile&&me&&token&&!signingOut)return open();
+ return requireAuth(open);
 }
 function person(p){let id=p.id||p.profile_id||p.user_id||p.actor_id||p.partner_id||p.requester_id;let n=E('div',null,'ss-person');const open=()=>{if(activeDialog?.open)activeDialog.close();go('u/'+(p.handle||id))};n.append(avatar(p,open),button((p.display_name||p.handle||'익명')+'  @'+(p.handle||''),open,'ss-name'));return n}
 let legacyDMReturn='home';
