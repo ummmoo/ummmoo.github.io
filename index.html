@@ -592,7 +592,7 @@ html:has(.ss-app:not([hidden])){overscroll-behavior-y:none}}
 .ss-profile-marks>.ss-verified-badge{margin:0}
 .ss-sticker-icon{display:inline-grid;place-items:center;width:13px;height:13px;flex:none;vertical-align:middle;line-height:1}
 .ss-sticker-icon[hidden]{display:none!important}
-.ss-sticker-icon svg{width:13px;height:13px;display:block;stroke:currentColor;stroke-width:2;fill:none}
+.ss-sticker-icon svg{width:13px;height:13px;display:block;stroke:currentColor;stroke-width:2;fill:none}.ss-sticker-icon img{width:100%;height:100%;display:block;object-fit:contain}
 .ss-profile-mark-settings{display:grid;gap:9px;border-top:1px solid #eff0f1;padding-top:14px}
 .ss-profile-mark-settings h3{font-size:14px;margin:0}
 .ss-profile-mark-settings>p{margin:0}
@@ -1434,7 +1434,12 @@ for(const [key,[stroke]] of Object.entries(stickerDesigns)){
  profileStickerNames[key+'_cartoon']=profileStickerNames[key]+' · 카툰';
  profileStickerColors[key+'_cartoon']=stroke;
 }
+const profileStickerArt={sprout_cartoon:'sprout',rabbit_cartoon:'rabbit',heart_cartoon:'heart',owl_cartoon:'moon_star',clover_cartoon:'clover',cat_cartoon:'cat',gift_cartoon:'gift',flame_cartoon:'flame',star_cartoon:'star',paw_cartoon:'paw',loaf_cartoon:'loaf',fish_cartoon:'fish',ink_cartoon:'ink',bookmark_cartoon:'bookmark',clap_cartoon:'clap',echo_cartoon:'echo',yarn_cartoon:'yarn',doorbell_cartoon:'doorbell',mailbox_cartoon:'mailbox',card_cartoon:'card',dog:'dog',cloud:'cloud',cat_simple:'cat_simple',rabbit_simple:'rabbit_simple',dog_simple:'dog_simple'};
+Object.assign(profileStickerColors,{dog:'#96523c',cloud:'#749ac8',cat_simple:'#96523c',rabbit_simple:'#96523c',dog_simple:'#96523c'});
+Object.assign(profileStickerNames,{dog:'강아지',cloud:'구름',cat_simple:'고양이',rabbit_simple:'토끼',dog_simple:'강아지'});
 function stickerArtwork(key){
+ const asset=profileStickerArt[key];
+ if(asset){const image=document.createElement('img');image.src=new URL('stickers/'+asset+'.png',document.baseURI).href;image.alt='';image.decoding='async';return image}
  const cartoon=key.endsWith('_cartoon'),base=cartoon?key.slice(0,-8):key;
  if(!cartoon&&!Object.hasOwn(extraStickerNames,base))return svg(profileStickerIcons[key]||key);
  const [stroke,color,shape,details]=stickerDesigns[base];
