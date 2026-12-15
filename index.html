@@ -656,7 +656,7 @@ html:has(.ss-app:not([hidden])){overscroll-behavior-y:none}}
 }
 </style><style>
 .ss-compose-drafts-link{margin-left:auto;margin-right:8px;border:0;background:transparent;color:#1d9bf0;font-weight:600;padding:6px 8px;white-space:nowrap}
-.ss-compose-dialog .ss-dhead{gap:8px}
+.ss-compose-dialog .ss-dhead{gap:8px}.ss-compose-dialog .ss-compose-mobile-header>b{display:none}.ss-compose-dialog .ss-compose-mobile-header>.ss-close{display:block;width:auto;height:auto;padding:4px 0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#0f1419!important;font:inherit;font-size:16px;font-weight:400;white-space:nowrap;box-shadow:none!important}
 .ss-compose-dialog .ss-dhead b{flex:1;min-width:0}
 .ss-compose-audience{border:0;background:transparent;color:#1d9bf0;text-align:left;padding:5px 0;font-size:13px}
 .ss-compose-audience-row{display:flex;align-items:center;min-height:28px}
@@ -1742,7 +1742,8 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
   const composerProfileId=me.id;
   const {d,body}=dialog(edit?'게시물 수정':quote?'인용하기':reply?'답글':'게시물 작성');d.classList.add('ss-compose-dialog');
   const head=d.querySelector('.ss-dhead'),close=head.querySelector('.ss-close');
-  if(!edit){const draftsButton=button('임시 보관함',async()=>{await openDrafts()},'ss-compose-drafts-link');head.insertBefore(draftsButton,close);close.onclick=()=>openDraftDecision()}
+  if(mobile){head.classList.add('ss-compose-mobile-header');close.textContent='취소';close.setAttribute('aria-label','취소');head.prepend(close)}
+  if(!edit){const draftsButton=button('임시 보관함',async()=>{await openDrafts()},'ss-compose-drafts-link');head.insertBefore(draftsButton,mobile?close.nextSibling:close);close.onclick=()=>openDraftDecision()}
   const row=E('div',null,'ss-compose-row'),text=E('textarea',null,'ss-compose-text');const draftKey='ummmoo-draft:'+me.id+':'+(reply?'reply:'+reply:quote?'quote:'+quote.id:'post');
   text.value=edit?.content||'';if(!edit){if(draftEntry)text.value=draftEntry.content||'';else if(initialContent)text.value=initialContent;else try{text.value=sessionStorage.getItem(draftKey)||''}catch{}}
   text.placeholder=quote?'의견을 추가하세요.':reply?'답글을 작성하세요.':'무슨 생각을 하고 있나요?';text.setAttribute('aria-label','게시물 내용');text.maxLength=280;
