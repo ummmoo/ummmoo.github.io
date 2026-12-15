@@ -2002,8 +2002,9 @@ async function feed(page,area,profileId){
 const profileFilters=new Map();
 const profileFilterNames={highlights:'하이라이트',all:'전체',posts:'게시물',replies:'답글',hidden:'숨긴 게시물'};
 function profileLink(handle){return location.origin+location.pathname+'#ss/u/'+encodeURIComponent(handle)}
+function canShareProfile(handle){const h=String(handle).toLowerCase();return h!=='mmm'||admin||String(me?.handle||'').toLowerCase()===h}
 async function copyProfile(handle){
- if(String(handle).toLowerCase()==='mmm'&&!admin){notice('프로필 링크를 공유할 수 없습니다.');return}
+ if(!canShareProfile(handle)){notice('프로필 링크를 공유할 수 없습니다.');return}
  const url=profileLink(handle);
  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);notice('프로필 주소가 복사됐습니다.');return}}catch{}
  const {body}=dialog('프로필 주소');const input=field(body,'','text',url);input.readOnly=true;input.select();
@@ -2055,7 +2056,7 @@ async function profile(id){
  if(p.header_url){let im=E('img');im.alt='';cover.append(im);media(p.header_url,im)}else cover.append(svg('image'));
  const box=E('section',null,'ss-profile ss-profile-archive'),head=E('div',null,'ss-profile-head'),controls=E('div',null,'ss-profile-actions');const protectedView=p.is_private&&p.can_view_posts===false,privateActions=E('div',null,'ss-protected-actions');
  head.append(p.handle==='mmm'?avatar(p,null,true):avatar(p),controls);
- if(p.handle!=='mmm'||admin){let share=button('',()=>copyProfile(p.handle),'ss-profile-icon','share');share.setAttribute('aria-label','프로필 주소 복사');share.title='프로필 주소 복사';controls.append(share)}
+ if(canShareProfile(p.handle)){let share=button('',()=>copyProfile(p.handle),'ss-profile-icon','share');share.setAttribute('aria-label','프로필 주소 복사');share.title='프로필 주소 복사';controls.append(share)}
  if(me&&id===me.id)controls.append(button('프로필 수정',editProfile,'outline'))
  else{
   const follow=button(p.following?'팔로잉':p.requested?'승인 대기중':'팔로우',async()=>{if(!me)return login();if(p.following||p.requested)return relationshipMenu(p);const result=await call('social_set_follow',{p_target_id:id,p_active:true});if(protectedView&&result.requested){p.requested=true;follow.textContent='승인 대기중';follow.classList.add('ss-protected-pending');const old=root.querySelector('.ss-private-profile-notice');if(old)old.replaceWith(privateProfileNotice(p));return}await render()},protectedView?'ss-protected-follow'+(p.requested?' ss-protected-pending':''):'outline');
