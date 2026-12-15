@@ -1544,12 +1544,69 @@ function repostMenu(p){return requireAuth(()=>{
  const {d,body}=dialog('리포스트');
  const rt=button(p.reposted?'리포스트 취소':'리포스트',async()=>{
   const active=!p.reposted;let result;if(active)result=await call('social_create_post',{p_content:'',p_media_urls:[],p_repost_of:p.id});else await call('social_undo_repost',{p_post_id:p.id});
-  changeProfileTotal(me.id,active?1:-1);patchPost(p.id,{reposted:active,repost_count:Math.max(0,Number(p.repost_count||0)+(active?1:-1))});d.close();
+  changeProfileTotal(me.id,active?1:-1);patchPost(p.id,{reposted:active,repost_count:Math.max(0,Number(p.repost_count||0)+(active?1:-1))});d.close();if(active){const anchor=document.querySelector('article[data-post-id="'+p.id+'"] .ss-action-icon[aria-label="리포스트"]');void offerCatSnack(p,'repost',anchor)}
   if(!active)removePostNodes(x=>x.repost_of===p.id&&x.author_id===me.id&&!x.content&&!x.media_urls?.length);
   else if(result?.post_id){try{const fresh=await call('social_get_post_v2',{p_post_id:result.post_id});if((p.show_in_following??p.show_in_timeline)!==false)insertVisiblePost(fresh.post||fresh,{timeline:p.show_in_timeline!==false,following:(p.show_in_following??p.show_in_timeline)!==false})}catch{notice('리포스트했습니다.')}}
  },'ss-menu','repost');rt.disabled=!!p.is_private;
  const qt=button('인용하기',()=>{d.close();return compose(null,null,p)},'ss-menu','quote');qt.disabled=p.can_quote===false||!!p.is_private;body.append(rt,qt)
 })}
+
+/* Cat snack easter egg */
+const catSnackFish='<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 20C14 5 34 4 46 15L59 7Q63 20 59 33L46 25C32 38 13 34 5 20Z" fill="#b9d7e6" stroke="#695363" stroke-width="2.5" stroke-linejoin="round"/><circle cx="17" cy="19" r="2.7" fill="#695363"/></svg>';
+let catSnackStage=null,catSnackTimer=0;
+function playCatSnack(){
+ if(!catSnackStage){
+  const style=document.createElement('style');
+  style.textContent=`
+  .ss-cat-offer{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:4;border:0;background:#fff;border-radius:50%;padding:4px;width:38px;height:30px;cursor:pointer;box-shadow:0 1px 5px #69536333}
+  .ss-cat-offer svg{width:100%;height:100%;display:block}
+  .ss-cat-offer-cell{position:relative}
+  .ss-cat-stage{position:fixed;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:150px;height:132px;overflow:hidden;z-index:9999;pointer-events:none}
+  .ss-cat-stage svg{width:100%;height:100%;overflow:visible}
+  .ss-cat-head{animation:ssCatRise 2.2s ease-in-out both;transform-origin:50% 100%}
+  .ss-cat-fish{animation:ssCatNibble 2.2s ease-in-out both;transform-box:fill-box;transform-origin:center}
+  .ss-cat-love{animation:ssCatLove 2.2s ease-in-out both;transform-origin:center}
+  @keyframes ssCatRise{0%,100%{transform:translateY(110%)}18%,77%{transform:translateY(0)}86%{transform:translateY(4%)}}
+  @keyframes ssCatNibble{0%,27%{transform:scale(1)}38%,48%,59%{transform:scale(.91) rotate(-4deg)}43%,54%{transform:scale(.96) rotate(3deg)}70%,100%{transform:scale(0)}}
+  @keyframes ssCatLove{0%,62%{opacity:0;transform:translateY(8px) scale(.7)}72%,83%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.9)}}
+  @media(prefers-reduced-motion:reduce){.ss-cat-head{animation:none}.ss-cat-fish{animation:none}.ss-cat-love{animation:none;opacity:0}}
+  `;
+  document.head.append(style);
+  catSnackStage=document.createElement('div');catSnackStage.className='ss-cat-stage';catSnackStage.setAttribute('aria-hidden','true');document.body.append(catSnackStage);
+ }
+ clearTimeout(catSnackTimer);
+ catSnackStage.innerHTML=`<svg viewBox="0 0 160 140">
+ <g class="ss-cat-head">
+ <path d="M27 65 Q18 42 32 22 Q43 19 59 39 Q80 32 101 39 Q117 19 128 22 Q142 42 133 65 Q148 94 125 111 Q108 125 80 125 Q48 125 33 111 Q12 94 27 65Z" fill="#594e59" stroke="#695363" stroke-width="2.2"/>
+ <path d="M32 31 Q29 44 33 54 L51 41Z M128 31 Q131 44 127 54 L109 41Z" fill="#efb4c2"/>
+ <path d="M40 78 Q47 70 54 78 M106 78 Q113 70 120 78" fill="none" stroke="#f8dfb5" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M76 82 Q80 79 84 82 Q83 86 80 87 Q77 86 76 82Z" fill="#efb4c2"/>
+ <path d="M80 87 Q74 94 69 89 M80 87 Q86 94 91 89" fill="none" stroke="#f8dfb5" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse cx="37" cy="91" rx="5" ry="3.5" fill="#efb4c2"/><ellipse cx="123" cy="91" rx="5" ry="3.5" fill="#efb4c2"/>
+ <path d="M28 79 L17 76 M27 86 L15 86 M132 79 L143 76 M133 86 L145 86" stroke="#695363" stroke-width="2.5" stroke-linecap="round"/>
+ <g transform="translate(50 92) scale(.95)"><g class="ss-cat-fish"><path d="M5 20C14 5 34 4 46 15L59 7Q63 20 59 33L46 25C32 38 13 34 5 20Z" fill="#b9d7e6" stroke="#695363" stroke-width="2"/><circle cx="17" cy="19" r="2.5" fill="#695363"/></g></g>
+ <ellipse cx="48" cy="116" rx="11" ry="8" fill="#594e59" stroke="#695363" stroke-width="2"/><ellipse cx="112" cy="116" rx="11" ry="8" fill="#594e59" stroke="#695363" stroke-width="2"/>
+ </g>
+ <path class="ss-cat-love" d="M80 18 C70 8 62 17 68 24 L80 34 92 24 C98 17 90 8 80 18Z" fill="#efb4c2" stroke="#695363" stroke-width="1.5"/>
+ </svg>`;
+ catSnackTimer=setTimeout(()=>catSnackStage?.replaceChildren(),2300);
+}
+async function offerCatSnack(p,kind,anchor){
+ if(!me||!anchor||String(p.handle||'').toLowerCase()!=='123')return;
+ try{
+  const offer=await call('social_cat_snack',{p_post_id:p.id,p_kind:kind,p_claim:false});
+  if(!offer?.eligible||!anchor.isConnected)return;
+  const cell=anchor.parentElement;if(!cell||cell.querySelector('.ss-cat-offer'))return;
+  cell.classList.add('ss-cat-offer-cell');
+  const fish=document.createElement('button');fish.type='button';fish.className='ss-cat-offer';fish.innerHTML=catSnackFish;fish.setAttribute('aria-label','고양이에게 생선 주기');fish.title='고양이에게 생선 주기';
+  fish.onclick=async e=>{e.stopPropagation();fish.disabled=true;try{
+   const result=await call('social_cat_snack',{p_post_id:p.id,p_kind:kind,p_claim:true});
+   if(result?.fed){playCatSnack();if(result.awarded)notice('고양이 간식 스티커를 획득했습니다.')}
+  }catch{}finally{fish.remove()}};
+  cell.append(fish);setTimeout(()=>fish.remove(),5000);
+ }catch{}
+}
+
 function postCard(p,threadMode=''){if(p?.deleted){const a=E('article',null,'ss-post ss-deleted-thread'+(threadMode==='focus'?' ss-thread-focus':' ss-post-clickable'));a.dataset.postId=String(p.id);a.dataset.feedId=String(p.id);a._post=p;const box=E('div','삭제된 게시물입니다.','ss-deleted-thread-box');a.append(box);if(threadMode!=='focus')a.onclick=()=>go('p/'+p.id);return a}if(p.repost_original){const original=postCard(p.repost_original,threadMode);original.dataset.feedId=String(p.id);original._repost=p;const label=E('div',null,'ss-reposted-by');label.append(svg('repost'),button((p.display_name||p.handle||'익명')+'님이 재게시함',()=>go('u/'+(p.handle||p.author_id)),'ss-repost-label'));original.querySelector(':scope > .ss-reposted-by')?.remove();original.querySelector(':scope > .ss-pin')?.remove();original.prepend(label);return original}let a=E('article',null,'ss-post');a.dataset.postId=String(p.id);a.dataset.feedId=String(p.id);a._post=p;if(p.timeline_pinned||p.pinned){let pin=E('div',p.timeline_pinned?'관리자 고정':'메인에 올림','ss-muted ss-pin');const mark=svg('pin');mark.setAttribute('fill','none');mark.setAttribute('stroke','currentColor');mark.setAttribute('stroke-width','1.8');mark.setAttribute('stroke-linecap','round');mark.setAttribute('stroke-linejoin','round');pin.prepend(mark);a.append(pin)}let row=E('div',null,'ss-postrow'),b=E('div',null,'ss-postbody'),author=E('div',null,'ss-author');row.append(avatar(p,()=>go('u/'+(p.handle||p.author_id))),b);a.append(row);let name=button(p.display_name||'익명',()=>go('u/'+(p.handle||p.author_id)),'ss-name');author.append(name,verificationBadge(p));if(p.is_private)author.append(svg('lock'));author.append(stamp('@'+(p.handle||''),p.created_at,'ss-muted'),button('',()=>menu(p),'ss-more','more'));b.append(author);if(p.reply_to)b.append(button('답글',()=>go('p/'+p.reply_to),'ss-muted ss-thread-parent-link'));if(p.repost_of)b.append(button('원문 보기',()=>go('p/'+p.repost_of),'ss-muted'));addStyledPostText(b,p);if(p.media_expired)b.append(E('div','Expired media.','ss-muted'));sensitiveAttachments(b,p.media_urls,p.sensitive_media,p.preview_file_ids,p.video_file_ids);if(p.quote_of)b.append(quotePreview(p.quote_preview,p.quote_of));let actions=E('div',null,'ss-actions');
  const actionRefs=new Map();
  function paintLike(liked,count){
@@ -1570,7 +1627,7 @@ function postCard(p,threadMode=''){if(p?.deleted){const a=E('article',null,'ss-p
    else await rpc('social_guest_react_policy',{p_guest_token:guest,p_post_id:p.id,p_kind:kind,p_active:active});
   }catch(e){if(isLike)paintLike(previousLiked,previousCount);throw e}
   p[key]=active;
-  if(isLike){patchPost(p.id,{liked:active,like_count:Math.max(0,previousCount+(active?1:-1))});return}
+  if(isLike){patchPost(p.id,{liked:active,like_count:Math.max(0,previousCount+(active?1:-1))});if(active)void offerCatSnack(p,'like',actionRefs.get('heart')?.btn);return}
    const changes={bookmarked:active};if(threadMode==='focus'&&p.bookmark_count!=null)changes.bookmark_count=Math.max(0,Number(p.bookmark_count)+(active?1:-1));patchPost(p.id,changes);if(!active&&location.hash==='#ss/bookmarks')removePostNodes(x=>x.id===p.id);if(threadMode==='focus'&&a.isConnected){try{const fresh=await rpc('social_thread_detail',{p_token:me?token:null,p_guest_token:guest,p_post_id:p.id,p_offset:0});if(a.isConnected&&fresh.post?.bookmark_count!=null)patchPost(p.id,{bookmark_count:fresh.post.bookmark_count,bookmarked:!!fresh.post.bookmarked})}catch{}}
  };
  const openPost=()=>go('p/'+p.id);
