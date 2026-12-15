@@ -2017,7 +2017,7 @@ async function profile(id){
  const box=E('section',null,'ss-profile ss-profile-archive'),head=E('div',null,'ss-profile-head'),controls=E('div',null,'ss-profile-actions');const protectedView=p.is_private&&p.can_view_posts===false,privateActions=E('div',null,'ss-protected-actions');
  head.append(avatar(p),controls);
  let share=button('',()=>copyProfile(p.handle),'ss-profile-icon','share');share.setAttribute('aria-label','프로필 주소 복사');share.title='프로필 주소 복사';controls.append(share);
- if(me&&id===me.id)controls.append(button('프로필 수정',editProfile,'outline'));
+ if(me&&id===me.id){const settingsBtn=button('',()=>settings(),'ss-profile-icon','gear');settingsBtn.setAttribute('aria-label','설정');settingsBtn.title='설정';controls.append(settingsBtn,button('프로필 수정',editProfile,'outline'))}
  else{
   const follow=button(p.following?'팔로잉':p.requested?'승인 대기중':'팔로우',async()=>{if(!me)return login();if(p.following||p.requested)return relationshipMenu(p);const result=await call('social_set_follow',{p_target_id:id,p_active:true});if(protectedView&&result.requested){p.requested=true;follow.textContent='승인 대기중';follow.classList.add('ss-protected-pending');const old=root.querySelector('.ss-private-profile-notice');if(old)old.replaceWith(privateProfileNotice(p));return}await render()},protectedView?'ss-protected-follow'+(p.requested?' ss-protected-pending':''):'outline');
   const dmLabel=ownerProfile&&!me?'익명 메시지 남기기':'쪽지';const dmBtn=button(protectedView?dmLabel:'',()=>ownerProfile&&!me?openLegacyDM():requireAuth(()=>go('dm/'+id)),protectedView?'ss-protected-dm':'ss-profile-icon',protectedView?undefined:'dm');dmBtn.setAttribute('aria-label',dmLabel);
