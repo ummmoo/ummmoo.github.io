@@ -1848,10 +1848,12 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
    const styleRow=E('div');counter.after(styleRow);readAppearance=postAppearanceTools(text,styleRow,initial,edit?null:styleDraft,me.id,d,mentionTargets);
   }).catch(()=>{});
   let pub=null,timeline=null,following=null,hideProfile=null,hideSearch=null,sensitive=null,privacyReady=Promise.resolve(),replyPermission=draftEntry?.reply_permission||initialReplyPermission||'all';
-  let settingsPanel=null;
-  const settings=()=>{
-   if(settingsPanel?.d.isConnected){settingsPanel.d.showModal();return}
-   const p=composePanel('게시물 설정','ss-compose-settings');settingsPanel=p;
+
+  const initSettings=()=>{
+
+   const p=composePanel('게시물 설정','ss-compose-settings');
+   p.d.onclose=null;
+   d.addEventListener('close',()=>p.d.remove(),{once:true});
    sensitive=privacyToggle(p.body,'민감한 콘텐츠','첨부파일을 보기 전 안내를 표시합니다.',draftEntry?.options?.sensitive??false);
    if(!reply){timeline=privacyToggle(p.body,'전체 탭에서 숨기기','전체 타임라인과 인기 게시물·트렌드에서 제외합니다.',draftEntry?.options?.timeline??me.handle==='u');following=followingDisplayToggle(p.body,draftEntry?.options?.showFollowing??(me.handle!=='u'),timeline)}
    hideProfile=privacyToggle(p.body,'프로필에서 숨기기','프로필 목록에 표시하지 않습니다. 대화에서는 유지됩니다.',draftEntry?.options?.hideProfile??false);
@@ -1870,9 +1872,16 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
   const applyOptions=(saved,opts)=>{if(saved){if(typeof saved.showFollowing!=='boolean'){if(typeof saved.following==='boolean')saved={...saved,showFollowing:!saved.following};else if(typeof saved.timeline==='boolean')saved={...saved,showFollowing:!saved.timeline}}for(const [k,v] of Object.entries(opts))if(v&&typeof saved[k]==='boolean'&&!v.disabled)v.checked=saved[k];following?._syncFollowingDisplay?.()}};
   const snapshotOptions=opts=>Object.fromEntries(Object.entries(opts).filter(([,v])=>v).map(([k,v])=>[k,v.checked]));
   function saveDraftSession(){if(edit)return;try{sessionStorage.setItem(draftKey+':options',JSON.stringify({...snapshotOptions(scopeOptions()),sensitive:!!sensitive?.checked,showFollowing:!!following?.checked}));sessionStorage.setItem(draftKey+':reply-permission',replyPermission)}catch{}}
-  if(!edit)settings();
-  if(!edit){applyOptions(readOptions(storage,scopeKey),scopeOptions());try{if(text.value)applyOptions(readOptions(sessionStorage,draftKey+':options'),scopeOptions());replyPermission=draftEntry?.reply_permission||sessionStorage.getItem(draftKey+':reply-permission')||'all'}catch{}audience.textContent=replyAudienceLabels[replyPermission]||replyAudienceLabels.all}
-  const files=edit?()=>[]:pickMedia(d,body,4,()=>settings(),draftEntry?.media_files||[]);
+  const settingsPanel=edit?null:initSettings();
+  if(!edit&&!draftEntry){
+   applyOptions(readOptions(storage,scopeKey),scopeOptions());
+   try{
+    applyOptions(readOptions(sessionStorage,draftKey+':options'),{...scopeOptions(),sensitive});
+    replyPermission=sessionStorage.getItem(draftKey+':reply-permission')||replyPermission
+   }catch{}
+   audience.textContent=replyAudienceLabels[replyPermission]||replyAudienceLabels.all
+  }
+  const files=edit?()=>[]:pickMedia(d,body,4,()=>settingsPanel.d.showModal(),draftEntry?.media_files||[]);
   {const row=E('div',null,'ss-compose-audience-row'),picker=body.querySelector('.ss-picker');row.append(audience);if(picker)body.insertBefore(row,picker);else body.append(row)}
   let savedPaths=null,savedSelection=null;
   async function saveCurrentDraft(){
@@ -1893,7 +1902,7 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
    try{const drafts=await listComposeDrafts(me.id);if(!p.d.open)return;if(!drafts.length)list.append(E('p','저장된 초안이 없습니다.','ss-muted'));for(const entry of drafts){const row=E('div',null,'ss-draft-item'),pick=button((entry.content||'첨부파일 초안').slice(0,90)||'첨부파일 초안',()=>{p.d.close();d.close();setTimeout(()=>compose(entry.reply_id||null,null,entry.quote||null,entry.content||'',entry),0)},'ss-draft-open'),del=button('삭제',async()=>{await deleteComposeDraft(entry.id);row.remove();if(!list.children.length)list.append(E('p','저장된 초안이 없습니다.','ss-muted'))},'ss-draft-delete');row.append(pick,del);list.append(row)}}catch{list.append(E('p','초안을 불러오지 못했습니다.','ss-muted'))}
    p.d.showModal()
   }
-  if(!edit){const saved=readOptions(sessionStorage,draftKey+':options');applyOptions(saved,scopeOptions())}
+
   const publish=button(edit?'저장':'게시하기',async()=>{
    if(admin)await ensureOwner();
    if(me?.id!==composerProfileId)throw Error('계정이 바뀌었습니다. 작성창을 다시 열어 주세요.');
