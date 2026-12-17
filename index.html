@@ -324,7 +324,13 @@ main.app:not(.ss-app){padding-bottom:calc(59px + env(safe-area-inset-bottom))}.s
 .ss-dialog.ss-dm-info-dialog .ss-dm-info-chevron{font-size:19px;line-height:1}
 .ss-dialog.ss-dm-info-dialog button.ss-dm-info-clear{border:0!important;border-radius:0!important;background:transparent!important;padding:10px 2px!important;margin-top:2px;min-height:35px;text-align:left;font-size:12px!important}
 .ss-dialog.ss-dm-info-dialog button.ss-dm-info-back{border:0!important;background:transparent!important;border-radius:0!important;padding:4px 0!important;text-align:left}
-.ss-dialog .ss-edit-image-remove{display:grid;place-items:center;position:absolute;width:23px;height:23px;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:#536471e6!important;color:#fff!important;font-size:18px!important;line-height:1;z-index:3}.ss-edit-image-remove-header{top:7px;right:7px}.ss-edit-image-remove-avatar{left:65px;bottom:0}.ss-dialog .ss-edit-image-remove[hidden]{display:none!important}.ss-dialog .ss-save-error{font-size:12px;color:#c33;margin:0;line-height:1.45}.ss-dialog .ss-primary[aria-busy=true]{opacity:.65}
+.ss-dialog .ss-edit-image-remove{display:grid;place-items:center;position:absolute;width:23px;height:23px;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:#536471e6!important;color:#fff!important;font-size:18px!important;line-height:1;z-index:3}.ss-edit-image-remove-header{top:7px;right:7px}.ss-edit-image-remove-avatar{left:65px;bottom:0}.ss-dialog .ss-edit-image-remove[hidden]{display:none!important}dialog.ss-dialog.ss-post-progress{position:fixed;inset:0;margin:auto;width:min(264px,82vw);height:fit-content;padding:20px 22px;border-radius:18px;box-sizing:border-box}
+.ss-post-progress>div{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.ss-post-progress span{color:#1d9bf0;font-weight:700;font-variant-numeric:tabular-nums}
+.ss-post-progress progress{display:block;width:100%;height:6px;border:0;overflow:hidden;border-radius:6px;margin:14px 0 0;accent-color:#1d9bf0}
+.ss-post-progress progress[value]::-webkit-progress-bar{background:#1d9bf024}
+.ss-post-progress progress[value]::-webkit-progress-value{background:#1d9bf0;border-radius:6px}
+.ss-dialog .ss-save-error{font-size:12px;color:#c33;margin:0;line-height:1.45}.ss-dialog .ss-primary[aria-busy=true]{opacity:.65}
 
 .ss-dialog .ss-dhead b:focus{outline:0}
 .ss-dialog.ss-settings-panel .ss-dbody{gap:0;padding:8px 18px 14px}
@@ -1741,7 +1747,38 @@ async function relationshipMenu(p){
 }
 async function menu(p){return requireAuth(async()=>{let {d,body}=dialog('게시물');let add=(t,f)=>body.append(button(t,async()=>{await f();d.close();await render()},'ss-menu'));body.append(button('게시 활동',()=>reactions(p.id,'quotes'),'ss-menu'));if(p.author_id===me.id)body.append(button('마음에 들어 한 사용자',()=>reactions(p.id,'likes'),'ss-menu'));body.append(button('대화 알림 설정',async()=>{const m=await call('social_set_thread_mute',{p_post_id:p.id});d.close();const q=dialog('대화 알림');q.body.append(button(m.muted?'대화 뮤트 해제':'대화 뮤트',async()=>{await call('social_set_thread_mute',{p_post_id:p.id,p_active:!m.muted});q.d.close();notice(m.muted?'대화 알림을 다시 받습니다.':'이 대화의 답글 알림을 숨겼습니다.')},'ss-menu'))},'ss-menu'));if(p.author_id===me.id){let hi=null;try{hi=await call('social_get_highlight',{p_post_id:p.id})}catch{}if(hi&&d.open)add(hi.highlighted?'하이라이트에서 제거':'하이라이트에 추가',()=>call('social_set_highlight',{p_post_id:p.id,p_active:!hi.highlighted}));add(p.pinned?'고정 해제':'프로필에 고정',()=>call('social_pin_post',{p_post_id:p.id,p_pinned:!p.pinned}));body.append(button('수정',()=>{d.close();compose(null,p)},'ss-menu'));body.append(button('게시물 노출 설정',()=>{d.close();return postPrivacy(p)},'ss-menu'));if(p.media_urls?.length)add(p.sensitive_media?'민감한 콘텐츠 표시 해제':'민감한 콘텐츠로 표시',()=>call('social_set_sensitive_media',{p_post_id:p.id,p_sensitive:!p.sensitive_media}));let policy=null;try{policy=await call('social_post_policy',{p_post_id:p.id})}catch{}if(policy?.can_pin&&d.open)add(policy.home_pinned?'전체 타임라인 고정 해제':'전체 타임라인에 고정',()=>call('social_set_home_pin',{p_post_id:p.id,p_active:!policy.home_pinned}));body.append(button('답글 허용 범위',()=>{d.close();let q=dialog('답글 허용 범위');for(let [v,t] of [['all','모든 이용자'],['following','내가 팔로우하는 사람'],['mentioned','멘션한 사람'],['none','허용 안 함']])q.body.append(button(t,async()=>{await call('social_set_reply_permission',{p_post_id:p.id,p_permission:v});q.d.close();patchPost(p.id,{reply_permission:v,can_reply:true})},'ss-menu'))},'ss-menu'));body.append(button('삭제',async()=>{if(!confirm('게시물을 삭제하시겠습니까?'))return;const result=await call('social_delete_post',{p_post_id:p.id});if(result?.ok!==true||String(result.deleted_post_id)!==String(p.id))throw Error('게시물 삭제를 확인하지 못했습니다.');d.close();await removeDeletedPost(p);notice('게시물을 삭제했습니다.')},'ss-menu ss-danger'))}else {body.append(button('팔로우 관리',()=>{d.close();return relationshipMenu(p)},'ss-menu'),button('게시물 신고',()=>{d.close();return reportDialog(p,true)},'ss-menu'));const prefs=await call('social_interaction_preferences');if(!d.open)return;const muted=prefs.accounts.some(a=>a.id===p.author_id);add(muted?'뮤트 해제':'뮤트',()=>muteAccount(p,!muted));let rel=null;try{rel=await call('social_relationship_state',{p_target_id:p.author_id})}catch{}if(rel&&!rel.is_owner&&!rel.blocked&&d.open)add('차단',async()=>{if(confirm('이 계정을 차단할까요?'))await call('social_set_block',{p_target_id:p.author_id,p_active:true})})}})}
 async function compress(f,purpose='post'){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||(purpose!=='avatar'&&f.size<500000))return f;try{let im=await createImageBitmap(f),k=Math.min(1,(purpose==='avatar'?512:1800)/Math.max(im.width,im.height)),c=E('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();let out=await new Promise(r=>c.toBlob(r,f.type==='image/png'?'image/png':'image/webp',.82));return out&&out.size<f.size?out:f}catch{return f}}
-async function upload(files,purpose){let input=Array.from(files||[]);if(!input.length)return [];if(input.length>4)throw Error('최대 4개 첨부 가능');let fs=await Promise.all(input.map(f=>compress(f,purpose)));const h={Authorization:'Bearer '+token};let r=await fetch(api+'/media/reserve',{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({purpose,files:fs.map(f=>({type:f.type,size:f.size}))})});let a=await r.json();if(!r.ok||!a.ok)throw Error(a.error||'업로드 예약 실패');let paths=[];for(let i=0;i<fs.length;i++){let u=await fetch(api+'/media/upload?id='+a.files[i].file_id,{method:'PUT',headers:h,body:fs[i]});let j=await u.json();if(!u.ok||!j.ok)throw Error(j.error||'업로드 실패');paths.push(a.files[i].object_key);if(purpose==='post')queuePostPreview(a.files[i].object_key,fs[i],h.Authorization.slice(7))}return paths}
+function postProgress(){
+ const panel=E('dialog',null,'ss-dialog ss-post-progress'),row=E('div'),label=E('strong'),percent=E('span'),bar=E('progress');
+ panel.setAttribute('aria-label','게시 진행 상황');panel.oncancel=e=>e.preventDefault();
+ label.setAttribute('role','status');bar.max=100;row.append(label,percent);panel.append(row,bar);
+ document.body.append(panel);
+ function stage(name,value){
+  if(label.textContent!==name)label.textContent=name;
+  bar.setAttribute('aria-label',name);
+  percent.textContent=value==null?'':value+'%';
+  if(value==null)bar.removeAttribute('value');else bar.value=value
+ }
+ stage('게시 중…');panel.showModal();
+ return {stage,close(){if(panel.open)panel.close();panel.remove()}}
+}
+function sendPostFile(url,headers,file,report){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  xhr.open('PUT',url);xhr.setRequestHeader('Authorization',headers.Authorization);
+  xhr.responseType='json';
+  xhr.upload.onprogress=e=>report(Math.min(file.size,e.loaded));
+  xhr.onerror=xhr.onabort=xhr.ontimeout=()=>reject(Error('첨부파일 전송에 실패했습니다. 다시 시도해 주세요.'));
+  xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300&&xhr.response?.ok)resolve();else reject(Error(xhr.response?.error||'업로드 실패'))};
+  xhr.send(file)
+ })
+}
+async function upload(files,purpose,stage){let input=Array.from(files||[]);if(!input.length)return [];if(input.length>4)throw Error('최대 4개 첨부 가능');stage?.('첨부파일 준비 중…');let fs=await Promise.all(input.map(f=>compress(f,purpose)));const h={Authorization:'Bearer '+token};let r=await fetch(api+'/media/reserve',{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({purpose,files:fs.map(f=>({type:f.type,size:f.size}))})});let a=await r.json();if(!r.ok||!a.ok)throw Error(a.error||'업로드 예약 실패');let paths=[],sent=0;const total=fs.reduce((n,f)=>n+f.size,0);
+for(let i=0;i<fs.length;i++){
+ const url=api+'/media/upload?id='+a.files[i].file_id;
+ if(stage){
+  const report=bytes=>stage('업로드 중…',total?Math.floor(100*(sent+bytes)/total):null);
+  report(0);await sendPostFile(url,h,fs[i],report);sent+=fs[i].size
+ }else{let u=await fetch(url,{method:'PUT',headers:h,body:fs[i]});let j=await u.json();if(!u.ok||!j.ok)throw Error(j.error||'업로드 실패')}paths.push(a.files[i].object_key);if(purpose==='post')queuePostPreview(a.files[i].object_key,fs[i],h.Authorization.slice(7))}return paths}
 function openComposeDraftDB(){
  return new Promise((resolve,reject)=>{const req=indexedDB.open('ummmoo-compose-drafts',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('drafts'))req.result.createObjectStore('drafts',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})
 }
@@ -1904,16 +1941,24 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
   }
 
   const publish=button(edit?'저장':'게시하기',async()=>{
+   body.querySelector('.ss-post-error')?.remove();
+   const progress=edit?null:postProgress();
+   try{
    if(admin)await ensureOwner();
    if(me?.id!==composerProfileId)throw Error('계정이 바뀌었습니다. 작성창을 다시 열어 주세요.');
    if(edit){const result=await call(readAppearance?'social_edit_styled_post':'social_edit_post',{p_post_id:edit.id,p_content:text.value,...(readAppearance?{p_appearance:readAppearance()}:{})});patchPost(edit.id,{content:text.value,mention_targets:result.mention_targets??null,appearance:result.appearance??(text.value===edit.content?edit.appearance:{...edit.appearance,runs:[]})});d.close();return}
-   let selected=files();if(!text.value.trim()&&!selected.length)throw Error('내용을 입력해 주세요.');if(!savedPaths||!savedSelection||savedSelection.length!==selected.length||selected.some((x,i)=>x!==savedSelection[i])){savedPaths=await upload(selected,'post');savedSelection=selected}await privacyReady;
+   let selected=files();if(!text.value.trim()&&!selected.length)throw Error('내용을 입력해 주세요.');if(!savedPaths||!savedSelection||savedSelection.length!==selected.length||selected.some((x,i)=>x!==savedSelection[i])){savedPaths=await upload(selected,'post',progress.stage);savedSelection=selected}progress.stage('게시 중…');await privacyReady;
    const postedScope=snapshotOptions(scopeOptions()),show=timeline?!timeline.checked:false,showFollowing=!!following?.checked;
    const result=await call(readAppearance?'social_create_styled_post_v2':'social_create_post_display_v5',{p_content:text.value,...(readAppearance?{p_appearance:readAppearance()}:{}),p_media_urls:savedPaths,p_reply_to:reply,p_quote_of:quote?.id||null,p_public:!!pub?.checked,p_timeline:show,p_profile:!hideProfile?.checked,p_search:!hideSearch?.checked,p_sensitive:!!sensitive?.checked,p_following:showFollowing,p_reply_permission:replyPermission});
-   try{storage.setItem(scopeKey,JSON.stringify(postedScope))}catch{}await deleteComposeDraft(draftEntry?.id);changeProfileTotal(me.id,1);try{sessionStorage.removeItem(draftKey);sessionStorage.removeItem(draftKey+':options');sessionStorage.removeItem(draftKey+':reply-permission');sessionStorage.removeItem(styleDraft)}catch{}d.close();
+   progress.stage('게시 완료');try{storage.setItem(scopeKey,JSON.stringify(postedScope))}catch{}await deleteComposeDraft(draftEntry?.id);changeProfileTotal(me.id,1);try{sessionStorage.removeItem(draftKey);sessionStorage.removeItem(draftKey+':options');sessionStorage.removeItem(draftKey+':reply-permission');sessionStorage.removeItem(styleDraft)}catch{}progress.close();d.close();
    if(quote){const source=postNodes().find(n=>n.dataset.postId===String(quote.id));if(source)patchPost(quote.id,{repost_count:Number(source._post.repost_count||0)+1})}
    if(reply){const parent=postNodes().find(n=>n.dataset.postId===String(reply));if(parent)patchPost(reply,{reply_count:Number(parent._post.reply_count||0)+1})}
    if(result?.post_id){try{const fresh=await call('social_get_post_v2',{p_post_id:result.post_id}),p=fresh.post||fresh;if(reply&&location.hash.startsWith('#ss/p/')&&root.querySelector('.ss-thread-page')?._acceptReply){await root.querySelector('.ss-thread-page')._acceptReply(p)}else insertVisiblePost(p,{timeline:show,following:showFollowing,photos:selected.some(f=>f.type?.startsWith('image/')),videos:selected.some(f=>f.type?.startsWith('video/'))})}catch{}}
+   }catch(e){
+    if(edit||!d.open)throw e;
+    const error=E('p',e.message||'게시하지 못했습니다. 다시 시도해 주세요.','ss-save-error ss-post-error');
+    error.setAttribute('role','alert');body.prepend(error);body.scrollTop=0
+   }finally{progress?.close()}
   },'ss-primary ss-compact-primary ss-compose-publish');
   const mobileLayout=matchMedia('(max-width:767px)');
   const placePublish=()=>{if(mobileLayout.matches)head.append(publish);else body.append(publish)};
