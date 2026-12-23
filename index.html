@@ -428,6 +428,39 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen.soft .mini-window header{background:#e7e7ed;color:#444}
 .ss-desktop-screen .mini-window header button{padding:0 5px!important;min-height:0!important;border:0!important;background:transparent!important;color:inherit!important}
 .ss-desktop-screen .mini-window p{padding:12px;margin:0;text-align:center;color:#68717c}
+/* Miniature apps, scoped to the desktop. */
+.ss-desktop-screen .mini-window{box-sizing:border-box;left:28%;top:24%;width:44%;height:49%;display:flex;flex-direction:column;z-index:3;border-radius:2px;box-shadow:1px 2px 5px #23365035;font:clamp(8px,1.55cqw,14px)/1.3 Arial,sans-serif}
+.ss-desktop-screen .mini-window>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:3px;flex:none;min-height:0;padding:2px 4px;background:#5589d2;color:white;border:0;text-align:left;font-size:inherit;line-height:1.2}
+.ss-desktop-screen .mini-window>header>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-desktop-screen .mini-controls{display:flex;align-items:center;gap:2px;flex:none}
+.ss-desktop-screen .mini-window .mini-controls button{box-sizing:border-box;display:grid;place-items:center;width:clamp(13px,2.8cqw,24px);height:clamp(13px,2.8cqw,24px);min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #ffffff65!important;border-radius:2px!important;background:#82a9df!important;color:#fff!important;font:inherit!important;line-height:1!important}
+.ss-desktop-screen .mini-window .mini-controls button:last-child{background:#d98579!important}
+.ss-desktop-screen.soft .mini-window{border-color:#aeb4bf;border-radius:clamp(3px,1.2cqw,8px)}
+.ss-desktop-screen.soft .mini-window>header{background:#e4e5e8;color:#555;text-align:center}
+.ss-desktop-screen.soft .mini-controls{order:-1}
+.ss-desktop-screen.soft .mini-window .mini-controls button{width:clamp(11px,2.1cqw,18px);height:clamp(11px,2.1cqw,18px);border:0!important;border-radius:50%!important;background:#e5c47d!important;color:#604d36!important}
+.ss-desktop-screen.soft .mini-window .mini-controls .mini-maximize{background:#9ac39b!important;color:#355a38!important}
+.ss-desktop-screen.soft .mini-window .mini-controls button:last-child{order:-1;background:#df9292!important;color:#6b3434!important}
+.ss-desktop-screen .mini-menu{flex:none;background:#f2f1e9;color:#555;border-bottom:1px solid #dfe2e8;padding:3px 5px;font-size:.85em;white-space:nowrap;overflow:hidden}
+.ss-desktop-screen.soft .mini-menu{background:#f0f1f3}
+.ss-desktop-screen .mini-files{display:flex;flex:1;min-height:0;overflow:auto;background:#fff}
+.ss-desktop-screen .mini-sidebar{box-sizing:border-box;flex:0 0 29%;min-width:0;padding:5px 3px;background:#eaf0fa;color:#52729c;font-size:.82em;overflow-wrap:anywhere}
+.ss-desktop-screen.soft .mini-sidebar{background:#e8edf5;color:#666}
+.ss-desktop-screen .mini-files>p{flex:1;align-self:center;padding:4px!important;font-size:.88em;color:#68717c}
+.ss-desktop-screen .mini-window.mini-browser{left:18%;top:7%;width:76%;height:86%;border-radius:3px}
+.ss-desktop-screen .mini-window.mini-maximized{left:1%;top:1%;width:98%;height:93%}
+.ss-desktop-screen.soft .mini-window.mini-maximized{top:5%;height:85%}
+.ss-desktop-screen .mini-browser-toolbar{display:flex;align-items:center;gap:3px;flex:none;padding:3px;background:#f2f1e9;border-bottom:1px solid #dfe2e8}
+.ss-desktop-screen.soft .mini-browser-toolbar{background:#f0f1f3}
+.ss-desktop-screen .mini-browser-toolbar button{font:inherit!important;line-height:1!important;color:#516579!important;min-width:0!important;min-height:0!important;padding:3px!important;border:0!important;border-radius:2px!important;background:transparent!important}
+.ss-desktop-screen .mini-browser-address{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:white;border:1px solid #d4d8dc;padding:2px 4px;color:#555;font-size:.85em}
+.ss-desktop-screen .mini-browser-view{flex:1;min-height:0;width:100%;border:0;background:#fff;display:block}
+.ss-desktop-screen .mini-task{position:absolute;z-index:2;bottom:.5%;left:9%;height:4%;width:20%;font:clamp(6px,1.6cqw,12px)/1 Arial,sans-serif!important;min-height:0!important;padding:0 3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#4175ba!important;color:white!important;border:0!important;border-radius:1px!important;text-align:left}
+.ss-desktop-screen .mini-task.mini-browser-task{left:30%}
+.ss-desktop-screen.soft .mini-task{bottom:3%;left:4%;background:#ffffffc9!important;color:#465674!important}
+.ss-desktop-screen.soft .mini-task.mini-browser-task{left:76%}
+@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:clamp(260px,75dvh,620px)}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0;top:0;width:100%;height:100%}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
+
 
 /* Desktop shell: keep the existing mobile content and window scrolling. */
 .ss-pc-only,.ss-pc-label,.ss-pc-panel{display:none!important}
@@ -2627,17 +2660,44 @@ function desktopPanel(p,config){
  const macFolder='<path d="M0 2H9L12 5H23V20H0Z" fill="#6caad7"/><rect y="7" width="24" height="14" rx="2" fill="#9fd0ee"/>';
  const finder='<rect width="22" height="22" rx="5" fill="#83b9e3"/><path d="M11 1H17Q22 1 22 6V17Q22 22 17 22H11Z" fill="#d8e7f6"/><path d="M6 7V10M16 7V10M6 15Q11 19 16 15" stroke="#436b8e" stroke-width="1.4" fill="none"/>';
  const music='<rect width="22" height="22" rx="5" fill="#d99ba9"/><path d="M10 15V6L17 4V13" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="7" cy="16" rx="4" ry="2.5" fill="#fff"/><ellipse cx="14" cy="14" rx="4" ry="2.5" fill="#fff"/>';
+ const internet='<circle cx="11" cy="11" r="10" fill="#73acd8" stroke="#4c85bd"/><ellipse cx="11" cy="11" rx="4.5" ry="10" stroke="#e9f5ff" stroke-width="1.3" fill="none"/><path d="M1 11H21M4 5H18M4 17H18" stroke="#e9f5ff" stroke-width="1.1" fill="none"/>';
  const trash='<rect x="3" y="4" width="16" height="18" rx="3" fill="#d9e0e6" stroke="#9da9b6"/><rect y="2" width="22" height="4" rx="2" fill="#edf1f4"/><path d="M8 9V18M14 9V18" stroke="#b1bbc5"/>';
  const g=(x,y,body)=>'<g transform="translate('+x+' '+y+') scale(.4)">'+body+'</g>';
  const t=(x,y,label,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="4.8" '+extra+'>'+label+'</text>';
  const wall=soft?'<path d="M-30 180Q80 20 180 120T380 30" stroke="#e6dcec" stroke-width="65" fill="none"/><path d="M-20 220Q90 70 200 170T380 70" stroke="#a4b9dc" stroke-width="45" fill="none"/>':'<path d="M0 139Q90 61 210 131T340 111V200H0Z" fill="#a4c985"/><path d="M0 164Q100 125 210 165T340 145V200H0Z" fill="#83b675"/>';
- const ui=soft?'<rect width="340" height="8" fill="#ffffffb5"/>'+'<text x="6" y="5.8" font-size="6" font-weight="bold" fill="#222">u.</text>'+t(18,5.8,'Finder','fill="#444" font-weight="bold"')+t(40,5.8,'File　Edit　View','fill="#555"')+t(334,5.8,clock,'fill="#444" text-anchor="end"')+g(312,19,'<rect width="26" height="22" rx="4" fill="#e5e8ec" stroke="#9da8b5"/><path d="M5 16H21" stroke="#aab3bd"/><circle cx="20" cy="18" r="1.5" fill="#8cb88c"/>')+t(317,34,'Macintosh HD','fill="white" text-anchor="middle"')+'<rect x="142" y="182" width="56" height="14" rx="4" fill="#ffffff77" stroke="#ffffff99" stroke-width=".5"/>'+g(146,184.5,finder)+g(159,184.5,macFolder)+g(172,184.5,music)+g(185,184.5,trash):g(13,10,monitor)+t(18.5,26,'Computer','fill="white" text-anchor="middle"')+g(13,35,folder)+t(18.5,51,'My files','fill="white" text-anchor="middle"')+'<rect y="190" width="340" height="10" fill="#5589d2"/><rect y="190" width="28" height="10" rx="2" fill="#6ba65b"/><text x="14" y="197" text-anchor="middle" font-size="5.8" font-weight="bold" fill="white">start</text>'+t(334,197,clock,'fill="white" text-anchor="end"');
+ const ui=soft?'<rect width="340" height="8" fill="#ffffffb5"/>'+'<text x="6" y="5.8" font-size="6" font-weight="bold" fill="#222">u.</text>'+t(18,5.8,'Finder','fill="#444" font-weight="bold"')+t(40,5.8,'File　Edit　View','fill="#555"')+t(334,5.8,clock,'fill="#444" text-anchor="end"')+g(312,19,'<rect width="26" height="22" rx="4" fill="#e5e8ec" stroke="#9da8b5"/><path d="M5 16H21" stroke="#aab3bd"/><circle cx="20" cy="18" r="1.5" fill="#8cb88c"/>')+t(317,34,'Macintosh HD','fill="white" text-anchor="middle"')+'<rect x="135.5" y="182" width="69" height="14" rx="4" fill="#ffffff77" stroke="#ffffff99" stroke-width=".5"/>'+g(139.5,184.5,finder)+g(152.5,184.5,macFolder)+g(165.5,184.5,internet)+g(178.5,184.5,music)+g(191.5,184.5,trash):g(13,10,monitor)+t(18.5,26,'Computer','fill="white" text-anchor="middle"')+g(13,35,folder)+t(18.5,51,'My files','fill="white" text-anchor="middle"')+g(14,60,internet)+t(18.5,75,'Internet','fill="white" text-anchor="middle"')+'<rect y="190" width="340" height="10" fill="#5589d2"/><rect y="190" width="28" height="10" rx="2" fill="#6ba65b"/><text x="14" y="197" text-anchor="middle" font-size="5.8" font-weight="bold" fill="white">start</text>'+t(334,197,clock,'fill="white" text-anchor="end"');
  screen.innerHTML='<svg class="mini-wall" viewBox="0 0 340 200" aria-hidden="true">'+wall+'</svg><svg class="mini-ui" viewBox="0 0 340 200" aria-hidden="true">'+ui+'</svg>';
  screen.querySelectorAll('svg *').forEach(el=>{const fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),width=el.getAttribute('stroke-width');if(fill!==null)el.style.setProperty('--mini-fill',fill);if(stroke!==null){el.style.setProperty('--mini-stroke',stroke);el.style.setProperty('--mini-width',(width||'1')+'px')}if(el.tagName.toLowerCase()==='text'){el.style.setProperty('font-size',el.getAttribute('font-size')+'px','important');el.style.setProperty('font-weight',el.getAttribute('font-weight')||'normal','important')}});
 
- const win=E('section',null,'mini-window'),head=E('header'),label=E('span'),body=E('p','아직 파일이 없습니다.'),close=button('×',()=>{win.hidden=true});close.setAttribute('aria-label','창 닫기');head.append(label,close);win.append(head,body);win.hidden=true;screen.append(win);
- function hit(name,x,y,w,h){const el=button('',()=>{label.textContent=name;win.hidden=false},'mini-hit');el.setAttribute('aria-label',name);Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,win)}
- if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',141,175,15,25);hit('My files',156,175,14,25);hit('Music',170,175,14,25);hit('Trash',184,175,16,25)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('start',0,180,38,20)}
+ const homeUrl=new URL('/#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
+ let frame=null;
+ const makeWindow=(browser=false)=>{
+  const win=E('section',null,'mini-window'+(browser?' mini-browser':'')),head=E('header'),label=E('span'),controls=E('div',null,'mini-controls'),task=button('',()=>show(),'mini-task'+(browser?' mini-browser-task':''));
+  win.hidden=task.hidden=true;
+  const sync=()=>{if(browser)screen.classList.toggle('mini-browser-expanded',!win.hidden&&win.classList.contains('mini-maximized'))};
+  function show(){for(const other of screen.querySelectorAll('.mini-window'))if(other!==win){other.hidden=true;if(other.classList.contains('mini-browser'))screen.classList.remove('mini-browser-expanded')}win.hidden=false;sync()}
+  function minimize(){win.hidden=true;sync()}
+  function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');if(browser&&frame){frame.remove();frame=null}}
+  const maximize=button('□',()=>{win.classList.toggle('mini-maximized');sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
+  for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
+  controls.append(min,maximize,exit);head.append(label,controls);win.append(head);screen.append(task,win);
+  return{win,label,task,show,minimize,close}
+ };
+ const files=makeWindow(),browser=makeWindow(true);
+ const fileMenu=E('div',soft?'‹　›　　View':'File　 Edit　 View','mini-menu'),fileContent=E('div',null,'mini-files'),side=E('div',soft?'Desktop':'Folders','mini-sidebar'),message=E('p','아직 파일이 없습니다.');fileContent.append(side,message);files.win.append(fileMenu,fileContent);
+ const toolbar=E('div',null,'mini-browser-toolbar'),address=E('div','ummmoo.github.io','mini-browser-address');
+ const browserHome=button('⌂',()=>{if(frame)frame.src=homeUrl}),reload=button('⟳',()=>{if(frame){try{frame.contentWindow.location.reload()}catch{frame.src=homeUrl}}}),external=button('↗',()=>window.open(homeUrl,'_blank','noopener'));
+ for(const [el,name] of [[browserHome,'홈'],[reload,'새로고침'],[external,'일반 브라우저에서 열기']]){el.title=name;el.setAttribute('aria-label',name)}
+ toolbar.append(browserHome,reload,address,external);browser.win.append(toolbar);
+ function openBrowser(){
+  if(embedded){window.open(homeUrl,'_blank','noopener');return}
+  browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
+  if(!frame){frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;browser.win.append(frame)}
+  browser.show()
+ }
+ function openFiles(name){files.label.textContent=name;files.task.textContent=name;files.task.hidden=false;message.textContent=name==='Music'?'등록된 음악이 없습니다.':name==='Trash'?'휴지통이 비어 있습니다.':'아직 파일이 없습니다.';files.show()}
+ function hit(name,x,y,w,h,action=()=>openFiles(name)){const el=button('',action,'mini-hit');el.setAttribute('aria-label',name);el.title=name;Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,files.win)}
+ if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',135,175,16,25);hit('My files',151,175,13,25);hit('Web',163.5,175,14,25,openBrowser);hit('Music',177,175,13,25);hit('Trash',190,175,15,25)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('Internet',0,56,38,25,openBrowser);hit('start',0,180,38,20)}
  wrap.append(screen);return wrap
 }
 async function desktopSettings(parent){
@@ -3177,6 +3237,8 @@ function offerDefaultPush(kind){
  },'ss-push-allow'),button('나중에',()=>d.close(),'ss-push-later'))
 }
 async function syncDevicePush(force=false,allowPrompt=true){
+ // The outer SNS owns automatic device push registration; embedded browsing must not request permission again.
+ if(window.self!==window.top&&!force)return;
  if(!pushSupported()||pushManualBusy||document.hidden||signingOut)return;
  const kind=me?'member':'guest',identity=pushIdentity();
  if(pushSyncTask){if(!force)return;try{await pushSyncTask}catch{}}
@@ -3571,6 +3633,13 @@ root.addEventListener('touchstart',e=>{pullGesture=null;if(!pullAllowed()||e.tou
 root.addEventListener('touchmove',e=>{const g=pullGesture;if(!g)return;if(e.touches.length!==1||!pullAllowed()||g.hash!==location.hash){pullGesture=null;hidePull();return}const t=e.touches[0],dy=t.clientY-g.y,dx=Math.abs(t.clientX-g.x);if(!g.locked){if(dy< -6||(dx>10&&dx>Math.abs(dy))){pullGesture=null;return}if(dy<4)return;if(!e.cancelable){pullGesture=null;return}g.locked=true}if(e.cancelable)e.preventDefault();g.distance=Math.max(0,dy);showPull(g.distance*.55,g.distance>=105)},{passive:false});
 root.addEventListener('touchcancel',()=>{pullGesture=null;if(!pullRefreshing)hidePull()},{passive:true});
 root.addEventListener('touchend',async()=>{const g=pullGesture;pullGesture=null;if(!g?.locked||g.distance<105||g.hash!==location.hash||!pullAllowed()){if(!pullRefreshing)hidePull();return}pullRefreshing=true;pullIndicator.classList.add('ss-pull-busy');pullIndicator.setAttribute('aria-hidden','false');showPull(58,true);const target=location.hash;try{const badge=refreshNotificationDot(true);try{if(root._pullRefresh)await root._pullRefresh();else{restoreScroll=0;await render()}if(target===location.hash)window.scrollTo(0,0)}finally{await badge;await refreshNotificationDot(true)}}catch(e){notice(e.message||'새로고침하지 못했습니다.')}finally{pullRefreshing=false;hidePull()}},{passive:true});
+// Revalidate the desktop when the browser (or another tab) changes the shared account.
+let desktopSessionReload=0;
+window.addEventListener('storage',e=>{
+ if(!['ummmoo-social-session','ummmoo-linked-personal','ummmoo-owner-session',null].includes(e.key)||!root.classList.contains('ss-desktop-independent'))return;
+ if((storage.getItem('ummmoo-social-session')||'')===token&&e.key==='ummmoo-social-session')return;
+ root.style.visibility='hidden';clearTimeout(desktopSessionReload);desktopSessionReload=setTimeout(()=>location.reload(),1500)
+});
 window.addEventListener('hashchange',async()=>{if(activeDialog?.open&&(activeDialog.classList.contains('ss-side-drawer')||(activeDialog.dataset.backOrigin!=null&&activeDialog.dataset.backOrigin!==location.hash)))activeDialog.close();routePositions.set(previousRoute,window.scrollY);previousRoute=location.hash;restoreScroll=routePositions.get(location.hash)||0;const target=location.hash,y=restoreScroll;await render();if(target===location.hash&&!target.startsWith('#ss/p/'))requestAnimationFrame(()=>{if(target===location.hash)window.scrollTo(0,y)});if(target===location.hash)restoreScroll=0});
 (async()=>{await Promise.all([archiveAuthReady,loadMe()]);authInitialized=true;if(admin||ownerAuthenticated&&linkedPersonalMode)await syncAdmin();else if(storage.getItem('ummmoo-owner-session')||me?.handle==='u')await syncAdmin();else await render()})().catch(e=>notice(e.message));
 })();
