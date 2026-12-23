@@ -480,6 +480,31 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-gallery-original{display:block;width:100%;min-height:60px;height:auto;max-height:70%;object-fit:contain;background:#edf0f4}
 .ss-desktop-screen .mini-gallery-grid .mini-gallery-tile:hover{background:#edf3fa!important}
 
+.ss-desktop-screen .mini-gallery-finder{padding:0;gap:0;display:flex;flex-direction:column;overflow:auto;background:#fff}
+.ss-desktop-screen .mini-gallery-toolbar{padding:5px 7px;background:linear-gradient(#f5f5f5,#e4e4e4);border-bottom:1px solid #c6c6c6;flex-wrap:nowrap}
+.ss-desktop-screen .mini-gallery-toolbar select{display:none}
+.ss-desktop-screen .mini-gallery-layout{display:flex;flex:1;min-height:100px;overflow:hidden}
+.ss-desktop-screen .mini-gallery-sidebar{width:26%;min-width:65px;max-width:135px;overflow:auto;background:#e0e9f4;border-right:1px solid #c5cdd7;padding:7px 0}
+.ss-desktop-screen .mini-gallery-mac .mini-gallery-sidebar{background:#dfe6ee}
+.ss-desktop-screen .mini-gallery-sidebar strong{display:block;font-size:.72em;color:#687788;padding:3px 8px}
+.ss-desktop-screen .mini-gallery-sidebar .mini-gallery-album{display:flex;align-items:center;gap:4px;width:100%;border:0!important;border-radius:0!important;background:transparent!important;text-align:left;padding:4px 7px!important;min-width:0!important;font-weight:400}
+.ss-desktop-screen .mini-gallery-album span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ss-desktop-screen .mini-gallery-album small{opacity:.65}
+.ss-desktop-screen .mini-gallery-sidebar .mini-gallery-album[aria-current=true]{background:#a8bfd9!important;color:#24364c}
+.ss-desktop-screen .mini-gallery-main{flex:1;min-width:0;overflow:auto;padding:10px}
+.ss-desktop-screen .mini-gallery-grid{gap:10px 8px}
+.ss-desktop-screen .mini-gallery-grid .mini-gallery-tile{border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;box-shadow:none!important;color:#444}
+.ss-desktop-screen .mini-gallery-thumb{object-fit:contain;aspect-ratio:1;background:transparent;border-radius:0}
+.ss-desktop-screen .mini-gallery-footer{display:block;text-align:center;padding:3px;background:#ececec;border-top:1px solid #ccc;color:#666}
+.ss-desktop-screen .mini-gallery-manage{padding:5px 7px;background:#f5f5f5;border-bottom:1px solid #ccc}
+.ss-desktop-screen .mini-gallery-manage[hidden]{display:none!important}
+.ss-desktop-screen .mini-gallery-viewer{background:#292929;color:#eee;display:flex;flex-direction:column;gap:0;padding:0}
+.ss-desktop-screen .mini-gallery-viewer .mini-gallery-original{background:#292929;flex:1;min-height:0;max-height:none;height:0;object-fit:contain}
+.ss-desktop-screen .mini-gallery-viewer .mini-app-bar,.ss-desktop-screen .mini-gallery-viewer .mini-gallery-options{background:#dedede;color:#444;padding:5px 7px}
+.ss-desktop-screen .mini-gallery-viewer .mini-app-bar>span{text-align:center;font-size:.85em}
+@media(max-width:767px){.ss-desktop-screen .mini-gallery-toolbar select{display:block;min-width:0;max-width:55%}.ss-desktop-screen .mini-gallery-toolbar>span{display:none}.ss-desktop-screen .mini-gallery-sidebar{display:none}.ss-desktop-screen .mini-gallery-main{padding:7px}}
+
+
 .ss-desktop-screen .mini-custom-wall{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;z-index:-1;pointer-events:none;user-select:none;background:#20272f;object-position:center}
 .ss-desktop-screen.mini-browser-expanded .mini-custom-wall{visibility:hidden!important}
 .ss-desktop-screen .mini-wall-file{display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:0}
@@ -2866,19 +2891,22 @@ function desktopPanel(p,config,profileArgs){
  }
  function drawGallery(){
   const app=galleryApp(),body=app.body,album=galleryAlbums.find(a=>a.id===galleryAlbumId);
-  body.replaceChildren();const bar=E('div',null,'mini-app-bar'),select=E('select');
+  body.replaceChildren();body.classList.add('mini-gallery-finder');body.classList.toggle('mini-gallery-mac',soft);const bar=E('div',null,'mini-app-bar mini-gallery-toolbar'),select=E('select');
   select.setAttribute('aria-label','앨범 선택');for(const a of galleryAlbums){const op=E('option',a.name+' · '+a.count+(own&&!a.is_public?' (비공개)':''));op.value=a.id;select.append(op)}
   if(!galleryAlbums.length){const op=E('option','앨범 없음');op.value='';select.append(op)}select.value=galleryAlbumId||'';
   select.onchange=()=>galleryRun(async()=>{galleryLimit=12;gallerySelected=null;apps.get('Picture Viewer')?.close();await loadGallery(select.value||null);galleryNotice('')});
-  bar.append(select,button('게시물 사진',openPhotos));body.append(bar);
+  const layout=E('div',null,'mini-gallery-layout'),side=E('div',null,'mini-gallery-sidebar'),main=E('div',null,'mini-gallery-main');
+  side.append(E('strong','ALBUMS'));for(const a of galleryAlbums){const b=button('',()=>{select.value=a.id;select.onchange()},'mini-gallery-album');b.append(E('span',a.name),E('small',String(a.count)));b.setAttribute('aria-current',a.id===galleryAlbumId?'true':'false');side.append(b)}
+  side.append(button('게시물 사진',openPhotos,'mini-gallery-album'));bar.append(E('span',galleryName+' / '+(album?.name||'Albums')),select);body.append(bar);layout.append(side,main);
+  const manage=E('div',null,'mini-gallery-manage');if(own){const toggle=button('편집',()=>{manage.hidden=!manage.hidden;toggle.setAttribute('aria-expanded',String(!manage.hidden))});toggle.setAttribute('aria-expanded','false');bar.append(toggle);manage.hidden=true;body.append(manage)}
   if(own){
    const addRow=E('div',null,'mini-app-bar'),albumName=E('input');albumName.placeholder='새 앨범 이름';albumName.maxLength=60;
-   addRow.append(albumName,button('새 앨범',()=>galleryRun(async()=>{const name=albumName.value.trim();if(!name)throw Error('앨범 이름을 입력해 주세요.');const r=await galleryRpc('album_add',null,{name});galleryLimit=12;gallerySelected=null;apps.get('Picture Viewer')?.close();await loadGallery(r.id);galleryNotice('앨범을 만들었어요. 기본 비공개입니다.')})));body.append(addRow);
+   addRow.append(albumName,button('새 앨범',()=>galleryRun(async()=>{const name=albumName.value.trim();if(!name)throw Error('앨범 이름을 입력해 주세요.');const r=await galleryRpc('album_add',null,{name});galleryLimit=12;gallerySelected=null;apps.get('Picture Viewer')?.close();await loadGallery(r.id);galleryNotice('앨범을 만들었어요. 기본 비공개입니다.')})));manage.append(addRow);
    if(album){
     const options=E('div',null,'mini-gallery-options'),name=E('input'),flag=E('input'),flagLabel=E('label');name.value=album.name;name.maxLength=60;name.setAttribute('aria-label','앨범 이름');flag.type='checkbox';flag.checked=album.is_public;flagLabel.append(flag,document.createTextNode('방문자 공개'));
     options.append(name,flagLabel,button('저장',()=>galleryRun(async()=>{await galleryRpc('album_edit',album.id,{name:name.value.trim(),is_public:flag.checked});await loadGallery(album.id);galleryNotice('앨범 설정을 저장했어요.')})));
     if(!album.count)options.append(button('앨범 삭제',()=>{if(confirm('빈 앨범을 삭제할까요?'))return galleryRun(async()=>{await galleryRpc('album_delete',album.id);galleryAlbumId=null;gallerySelected=null;apps.get('Picture Viewer')?.close();await loadGallery(null);galleryNotice('앨범을 삭제했어요.')})}));
-    body.append(options);
+    manage.append(options);
     const attachRow=E('div',null,'mini-app-bar'),input=E('input');input.type='file';input.multiple=true;input.accept=Object.keys(galleryTypes).join(',');input.setAttribute('aria-label','사진 선택');
     attachRow.append(input,button('사진 추가',()=>galleryRun(async()=>{
      const chosen=Array.from(input.files||[]),session=token;
@@ -2890,27 +2918,26 @@ function desktopPanel(p,config,profileArgs){
      if(paths.length!==chosen.length||paths.some(path=>!/^gallery\/[a-f0-9-]{36}\/[a-f0-9-]{36}$/i.test(path)))throw Error('첨부 결과를 확인하지 못했습니다.');
      await galleryRpc('attach',album.id,{items:paths.map((path,i)=>({id:path.split('/').pop(),name:chosen[i].name.trim().slice(0,120)||'사진'}))});
      galleryLimit=Math.max(galleryLimit,galleryPhotos.length+chosen.length);await loadGallery(album.id);galleryNotice('사진을 추가했어요.');
-    })));body.append(attachRow,E('small','한 번에 4장 · 사진 15MB · GIF 30MB','mini-status'));
+    })));manage.append(attachRow,E('small','한 번에 4장 · 사진 15MB · GIF 30MB','mini-status'));
    }
   }
-  if(!album){body.append(E('p',own?'앨범을 만들어 사진을 추가해 보세요.':'공개된 앨범이 없습니다.'))}
+  if(!album){main.append(E('p',own?'앨범을 만들어 사진을 추가해 보세요.':'공개된 앨범이 없습니다.'))}
   else{
    const grid=E('div',null,'mini-gallery-grid');for(const photo of galleryPhotos.slice(0,galleryLimit)){
     const tile=button('',()=>openGalleryViewer(photo.id),'mini-gallery-tile'),img=E('img',null,'mini-gallery-thumb');img.alt=photo.name;img.loading='lazy';img.decoding='async';img.draggable=false;tile.append(img,E('span',photo.name));grid.append(tile);lazyMedia(photo.path,img)
    }
-   if(!galleryPhotos.length)body.append(E('p','사진이 없습니다.'));else body.append(grid);
-   if(galleryPhotos.length>galleryLimit)body.append(button('더 보기',()=>{galleryLimit+=12;drawGallery()}));
-   body.append(E('small',galleryPhotos.length+'장','mini-status'));
+   if(!galleryPhotos.length)main.append(E('p','사진이 없습니다.'));else main.append(grid);
+   if(galleryPhotos.length>galleryLimit)main.append(button('더 보기',()=>{galleryLimit+=12;drawGallery()}));
   }
-  body.append(galleryFeedback);
+  body.append(layout,E('small',galleryPhotos.length+' items','mini-gallery-footer'),galleryFeedback);
  }
  function openGalleryViewer(id){
   const index=galleryPhotos.findIndex(x=>x.id===id);if(index<0)return;
-  gallerySelected=id;const photo=galleryPhotos[index],app=galleryView(),body=app.body;body.replaceChildren();
+  gallerySelected=id;const photo=galleryPhotos[index],app=galleryView(),body=app.body;body.replaceChildren();body.classList.add('mini-gallery-viewer');
   const nav=E('div',null,'mini-app-bar'),prev=button('‹',()=>openGalleryViewer(galleryPhotos[index-1]?.id)),next=button('›',()=>openGalleryViewer(galleryPhotos[index+1]?.id));
   prev.dataset.galleryPrev='1';next.dataset.galleryNext='1';prev.disabled=index===0;next.disabled=index===galleryPhotos.length-1;prev.setAttribute('aria-label','이전 사진');next.setAttribute('aria-label','다음 사진');
   nav.append(prev,E('span',(index+1)+' / '+galleryPhotos.length+' · '+photo.name),next);
-  const img=E('img',null,'mini-gallery-original');img.alt=photo.name;img.draggable=false;body.append(nav,img);lazyMedia(photo.path,img);
+  const img=E('img',null,'mini-gallery-original');img.alt=photo.name;img.draggable=false;body.append(img,nav);lazyMedia(photo.path,img);
   if(own){
    const options=E('div',null,'mini-gallery-options'),name=E('input'),dest=E('select');name.value=photo.name;name.maxLength=120;name.setAttribute('aria-label','사진 이름');
    const act=(type,payload,keep=true)=>galleryRun(async()=>{await galleryRpc(type,galleryAlbumId,{id:photo.id,...payload});await loadGallery(galleryAlbumId);if(keep&&galleryPhotos.some(x=>x.id===photo.id))openGalleryViewer(photo.id);else{app.close();gallerySelected=null}galleryNotice('저장됨')});
