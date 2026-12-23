@@ -448,8 +448,12 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen.soft .mini-sidebar{background:#e8edf5;color:#666}
 .ss-desktop-screen .mini-files>p{flex:1;align-self:center;padding:4px!important;font-size:.88em;color:#68717c}
 .ss-desktop-screen .mini-window.mini-browser{left:18%;top:7%;width:76%;height:86%;border-radius:3px}
-.ss-desktop-screen .mini-window.mini-maximized{left:1%;top:1%;width:98%;height:93%}
-.ss-desktop-screen.soft .mini-window.mini-maximized{top:5%;height:85%}
+.ss-desktop-screen .mini-window.mini-maximized{left:1%!important;top:1%!important;width:98%!important;height:93%!important}
+.ss-desktop-screen .mini-window>header{touch-action:none;cursor:move;user-select:none}
+.ss-desktop-screen .mini-resize{position:absolute;right:0;bottom:0;width:14px;height:14px;z-index:2;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,#8292a9 56%,#8292a9 62%,transparent 63%,transparent 76%,#8292a9 77%,#8292a9 83%,transparent 84%)}
+.ss-desktop-screen .mini-maximized .mini-resize{display:none}
+.ss-desktop-screen.mini-gesturing iframe{pointer-events:none}
+.ss-desktop-screen.soft .mini-window.mini-maximized{top:5%!important;height:85%!important}
 .ss-desktop-screen .mini-browser-toolbar{display:flex;align-items:center;gap:3px;flex:none;padding:3px;background:#f2f1e9;border-bottom:1px solid #dfe2e8}
 .ss-desktop-screen.soft .mini-browser-toolbar{background:#f0f1f3}
 .ss-desktop-screen .mini-browser-toolbar button{font:inherit!important;line-height:1!important;color:#516579!important;min-width:0!important;min-height:0!important;padding:3px!important;border:0!important;border-radius:2px!important;background:transparent!important}
@@ -459,7 +463,7 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-task.mini-browser-task{left:30%}
 .ss-desktop-screen.soft .mini-task{bottom:3%;left:4%;background:#ffffffc9!important;color:#465674!important}
 .ss-desktop-screen.soft .mini-task.mini-browser-task{left:76%}
-@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:clamp(260px,75dvh,620px)}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0;top:0;width:100%;height:100%}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
+@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:clamp(260px,75dvh,620px)}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0!important;top:0!important;width:100%!important;height:100%!important}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
 
 
 /* Desktop shell: keep the existing mobile content and window scrolling. */
@@ -2671,16 +2675,22 @@ function desktopPanel(p,config){
 
  const homeUrl=new URL('/#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
  let frame=null;
+ let windowLayer=3;
  const makeWindow=(browser=false)=>{
   const win=E('section',null,'mini-window'+(browser?' mini-browser':'')),head=E('header'),label=E('span'),controls=E('div',null,'mini-controls'),task=button('',()=>show(),'mini-task'+(browser?' mini-browser-task':''));
   win.hidden=task.hidden=true;
   const sync=()=>{if(browser)screen.classList.toggle('mini-browser-expanded',!win.hidden&&win.classList.contains('mini-maximized'))};
-  function show(){for(const other of screen.querySelectorAll('.mini-window'))if(other!==win){other.hidden=true;if(other.classList.contains('mini-browser'))screen.classList.remove('mini-browser-expanded')}win.hidden=false;sync()}
+  function focus(){win.style.zIndex=String(++windowLayer)}
+  function show(){win.hidden=false;focus();sync()}
+  win.addEventListener('pointerdown',focus);if(browser)win.addEventListener('focusin',focus);
+  const grip=E('div',null,'mini-resize');grip.setAttribute('aria-hidden','true');
+  function gesture(handle,resize){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||win.classList.contains('mini-maximized'))return;const b=screen.getBoundingClientRect(),w=win.getBoundingClientRect();if(!b.width||!b.height)return;e.preventDefault();focus();handle.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,left=(w.left-b.left)/b.width*100,top=(w.top-b.top)/b.height*100,width=w.width/b.width*100,height=w.height/b.height*100,minTop=soft?5:0,maxBottom=soft?90:94;screen.classList.add('mini-gesturing');const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-x)/b.width*100,dy=(ev.clientY-y)/b.height*100;if(resize){win.style.width=Math.max(Math.min(24,100-left),Math.min(100-left,width+dx))+'%';win.style.height=Math.max(Math.min(22,maxBottom-top),Math.min(maxBottom-top,height+dy))+'%'}else{win.style.left=Math.max(0,Math.min(100-width,left+dx))+'%';win.style.top=Math.max(minTop,Math.min(maxBottom-height,top+dy))+'%'}};const end=ev=>{if(ev.pointerId!==e.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('lostpointercapture',end);screen.classList.remove('mini-gesturing')};handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end)})}
+  gesture(head,false);gesture(grip,true);
   function minimize(){win.hidden=true;sync()}
   function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');if(browser&&frame){frame.remove();frame=null}}
   const maximize=button('□',()=>{win.classList.toggle('mini-maximized');sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
   for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
-  controls.append(min,maximize,exit);head.append(label,controls);win.append(head);screen.append(task,win);
+  controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);screen.append(task,win);
   return{win,label,task,show,minimize,close}
  };
  const files=makeWindow(),browser=makeWindow(true);
