@@ -407,6 +407,13 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 
 
 /* Miniature desktop v2 */
+/* Isolate miniature artwork from global outline icon styles. */
+.ss-desktop-screen svg.mini-wall,.ss-desktop-screen svg.mini-ui{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;stroke:none!important;fill:none!important;stroke-width:0!important}
+.ss-desktop-screen svg.mini-wall *, .ss-desktop-screen svg.mini-ui *{stroke:none!important;stroke-width:0!important}
+.ss-desktop-screen svg.mini-wall [stroke],.ss-desktop-screen svg.mini-ui [stroke]{stroke:var(--mini-stroke)!important;stroke-width:var(--mini-width,1px)!important}
+.ss-desktop-screen svg.mini-wall [fill],.ss-desktop-screen svg.mini-ui [fill]{fill:var(--mini-fill)!important}
+.ss-desktop-screen svg.mini-ui text{stroke:none!important;stroke-width:0!important;font-family:Arial,sans-serif!important;paint-order:normal!important}
+
 .ss-desktop-screen{aspect-ratio:17/10;min-height:0;border-radius:3px;box-shadow:none;border:0;container-type:inline-size;background:linear-gradient(#8abbe9,#d5e9fa);font-size:10px}
 .ss-desktop-screen:before,.ss-desktop-screen:after{display:none}
 .ss-desktop-screen.soft{background:#bdcce5}
@@ -2619,6 +2626,8 @@ function desktopPanel(p,config){
  const wall=soft?'<path d="M-30 180Q80 20 180 120T380 30" stroke="#e6dcec" stroke-width="65" fill="none"/><path d="M-20 220Q90 70 200 170T380 70" stroke="#a4b9dc" stroke-width="45" fill="none"/>':'<path d="M0 139Q90 61 210 131T340 111V200H0Z" fill="#a4c985"/><path d="M0 164Q100 125 210 165T340 145V200H0Z" fill="#83b675"/>';
  const ui=soft?'<rect width="340" height="8" fill="#ffffffb5"/>'+t(6,5.8,'◆　Finder','fill="#444" font-weight="bold"')+t(40,5.8,'File　Edit　View','fill="#555"')+t(334,5.8,clock,'fill="#444" text-anchor="end"')+g(312,19,'<rect width="26" height="22" rx="4" fill="#e5e8ec" stroke="#9da8b5"/><path d="M5 16H21" stroke="#aab3bd"/><circle cx="20" cy="18" r="1.5" fill="#8cb88c"/>')+t(317,34,'Macintosh HD','fill="white" text-anchor="middle"')+'<rect x="142" y="182" width="56" height="14" rx="4" fill="#ffffff77" stroke="#ffffff99" stroke-width=".5"/>'+g(146,184.5,finder)+g(159,184.5,macFolder)+g(172,184.5,music)+g(185,184.5,trash):g(13,10,monitor)+t(18.5,26,'Computer','fill="white" text-anchor="middle"')+g(13,35,folder)+t(18.5,51,'My files','fill="white" text-anchor="middle"')+'<rect y="190" width="340" height="10" fill="#5589d2"/><rect y="190" width="28" height="10" rx="2" fill="#6ba65b"/><text x="14" y="197" text-anchor="middle" font-size="5.8" font-weight="bold" fill="white">start</text>'+t(334,197,clock,'fill="white" text-anchor="end"');
  screen.innerHTML='<svg class="mini-wall" viewBox="0 0 340 200" aria-hidden="true">'+wall+'</svg><svg class="mini-ui" viewBox="0 0 340 200" aria-hidden="true">'+ui+'</svg>';
+ screen.querySelectorAll('svg *').forEach(el=>{const fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),width=el.getAttribute('stroke-width');if(fill!==null)el.style.setProperty('--mini-fill',fill);if(stroke!==null){el.style.setProperty('--mini-stroke',stroke);el.style.setProperty('--mini-width',(width||'1')+'px')}if(el.tagName.toLowerCase()==='text'){el.style.setProperty('font-size',el.getAttribute('font-size')+'px','important');el.style.setProperty('font-weight',el.getAttribute('font-weight')||'normal','important')}});
+
  const win=E('section',null,'mini-window'),head=E('header'),label=E('span'),body=E('p','아직 파일이 없습니다.'),close=button('×',()=>{win.hidden=true});close.setAttribute('aria-label','창 닫기');head.append(label,close);win.append(head,body);win.hidden=true;screen.append(win);
  function hit(name,x,y,w,h){const el=button('',()=>{label.textContent=name;win.hidden=false},'mini-hit');el.setAttribute('aria-label',name);Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,win)}
  if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',141,175,15,25);hit('My files',156,175,14,25);hit('Music',170,175,14,25);hit('Trash',184,175,16,25)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('start',0,180,38,20)}
