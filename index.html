@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>if(window.self!==window.top&&new URLSearchParams(location.search).get('desktop_view')==='1')document.documentElement.classList.add('ss-embedded-desktop');function initialSocialRoute(installed,hash){return hash||'#ss/home'}
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>try{const cleaned=new URL(location.href);let changed=false;for(const key of [...cleaned.searchParams.keys()])if(/^utm_/i.test(key)){cleaned.searchParams.delete(key);changed=true}if(changed)history.replaceState(history.state,'',cleaned.pathname+cleaned.search+cleaned.hash)}catch{}if(window.self!==window.top&&new URLSearchParams(location.search).get('desktop_view')==='1')document.documentElement.classList.add('ss-embedded-desktop');function initialSocialRoute(installed,hash){return hash||'#ss/home'}
 const initialRouteWasEmpty=!location.hash;
 const installedWebApp=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 const initialRoute=initialSocialRoute(installedWebApp,location.hash);
@@ -467,6 +467,50 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen.soft .mini-task.mini-browser-task{left:76%}
 @media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:max(240px,calc(100dvh - 65px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0!important;top:0!important;width:100%!important;height:100%!important}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
 
+
+
+/* Desktop apps and shared task strip */
+.ss-desktop-screen .mini-taskbar{position:absolute;display:flex;align-items:center;gap:2px;left:9%;right:12%;bottom:.45%;height:4.1%;z-index:2;overflow:auto;scrollbar-width:none}
+.ss-desktop-screen.soft .mini-taskbar{left:1%;right:40%;bottom:auto;top:5%;height:4.5%}
+.ss-desktop-screen .mini-taskbar .mini-task{position:static!important;flex:0 1 20%;min-width:36px;height:100%;width:auto;visibility:visible!important}
+.ss-desktop-screen .mini-taskbar .mini-task[hidden]{display:none!important}
+.ss-desktop-screen .mini-shortcut{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:9.5%;height:12%;z-index:1;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;color:#fff!important;font:clamp(6px,1.45cqw,12px)/1.1 Arial,sans-serif!important;text-shadow:0 1px 2px #263854}
+.ss-desktop-screen .mini-shortcut svg{width:50%;height:58%;overflow:visible;flex:none}
+.ss-desktop-screen .mini-shortcut svg [fill]{fill:var(--shortcut-fill)!important}.ss-desktop-screen .mini-shortcut svg [stroke]{stroke:var(--shortcut-stroke)!important;stroke-width:1px!important}
+.ss-desktop-screen .mini-app-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px;overscroll-behavior:contain;background:white}
+.ss-desktop-screen .mini-app-content strong{font-weight:600}
+.ss-desktop-screen .mini-app-bar,.ss-desktop-screen .mini-folder-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ss-desktop-screen .mini-app-bar>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select,.ss-desktop-screen .mini-app-content textarea{font:inherit!important;color:#43576e!important;min-height:0!important;min-width:0;max-width:100%;border:1px solid #cbd4df!important;border-radius:3px!important;padding:3px 5px!important;background:#fff!important}
+.ss-desktop-screen .mini-app-content input:not([type=checkbox]),.ss-desktop-screen .mini-app-content select{flex:1;min-width:55px}
+.ss-desktop-screen .mini-folder-list{display:flex;flex-direction:column;gap:4px}
+.ss-desktop-screen .mini-folder-row{padding:3px 0;border-bottom:1px solid #e9edf2}
+.ss-desktop-screen .mini-folder-row>span,.ss-desktop-screen .mini-folder-open{flex:1;overflow-wrap:anywhere}
+.ss-desktop-screen .mini-folder-open{display:flex;align-items:center;text-align:left;gap:5px;border:0!important}
+.ss-desktop-screen .mini-folder-glyph{display:inline-block;width:1.5em;height:1.05em;background:#f1cf82;border:1px solid #caa362;border-radius:2px;flex:none}
+.ss-desktop-screen.soft .mini-folder-glyph{background:#9fd0ee;border-color:#78add2}
+.ss-desktop-screen .mini-folder-edit{flex-basis:100%;display:flex;gap:4px;flex-wrap:wrap;padding:3px;background:#f0f3f6}
+.ss-desktop-screen .mini-status{color:#63778b;font-size:.85em;overflow-wrap:anywhere}
+.ss-desktop-screen .mini-memo{flex:1;min-height:60px!important;width:100%;box-sizing:border-box;resize:none;line-height:1.6!important;background:#fffdf5!important}
+.ss-desktop-screen .mini-wall-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ss-desktop-screen .mini-wall-options .mini-swatch{display:flex;flex-direction:column;gap:3px;align-items:center;padding:3px!important}
+.ss-desktop-screen .mini-swatch>span:first-child{width:100%;aspect-ratio:16/9;border-radius:2px}
+.ss-desktop-screen .mini-swatch[aria-pressed=true]{outline:2px solid #81a6d7;outline-offset:-1px}
+.ss-desktop-screen .mini-photo-grid{display:flex;flex-direction:column;gap:5px}
+.ss-desktop-screen .mini-photo-grid .ss-media{margin:0!important;max-width:100%;border-radius:3px}
+.ss-desktop-screen .mini-photo-grid .ss-media-slot{min-width:0;max-height:125px;overflow:hidden}
+.ss-desktop-screen .mini-photo-grid img{max-height:125px;object-fit:cover}
+.ss-desktop-screen .mini-photo-grid .ss-sensitive-cover{min-height:45px!important;padding:5px!important}
+@media(max-width:767px){
+ .ss-desktop-screen .mini-window.mini-maximized{font-size:13px}
+ .ss-desktop-screen.mini-browser-expanded .mini-window.mini-maximized,.ss-desktop-screen.soft.mini-browser-expanded .mini-window.mini-maximized{left:0!important;top:0!important;width:100%!important;height:94%!important}
+ .ss-desktop-screen.mini-browser-expanded .mini-shortcut{visibility:hidden}
+ .ss-desktop-screen.mini-browser-expanded .mini-taskbar{visibility:visible;left:1%;right:1%;top:auto;bottom:1%;height:4%}
+ .ss-desktop-screen.mini-browser-expanded .mini-taskbar .mini-task{font-size:10px!important;min-width:48px}
+ .ss-desktop-screen.mini-browser-expanded .mini-window>header{min-height:29px}
+ .ss-desktop-screen.mini-browser-expanded .mini-window .mini-controls button{width:24px;height:23px}
+ .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:7px!important}
+}
 
 /* Desktop shell: keep the existing mobile content and window scrolling. */
 .ss-pc-only,.ss-pc-label,.ss-pc-panel{display:none!important}
@@ -2658,7 +2702,7 @@ async function renderPersonalBook(p,container,more,entry,alive,clearLink){
 }
 
 
-function desktopPanel(p,config){
+function desktopPanel(p,config,profileArgs){
  const soft=config.theme==='soft',wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date());
  const monitor='<rect width="27" height="20" rx="3" fill="#e8e9e5" stroke="#6d8499"/><rect x="3" y="3" width="21" height="13" rx="1" fill="#7fa9cd"/><path d="M11 20V24H5V26H22V24H16V20" fill="#e8e9e5" stroke="#6d8499"/>';
@@ -2676,12 +2720,17 @@ function desktopPanel(p,config){
  screen.querySelectorAll('svg *').forEach(el=>{const fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),width=el.getAttribute('stroke-width');if(fill!==null)el.style.setProperty('--mini-fill',fill);if(stroke!==null){el.style.setProperty('--mini-stroke',stroke);el.style.setProperty('--mini-width',(width||'1')+'px')}if(el.tagName.toLowerCase()==='text'){el.style.setProperty('font-size',el.getAttribute('font-size')+'px','important');el.style.setProperty('font-weight',el.getAttribute('font-weight')||'normal','important')}});
 
  const homeUrl=new URL('/?desktop_view=1#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
+ const own=me?.id===p.id,wallpapers={default:['기본',null],sea:['바다','linear-gradient(150deg,#c8e4ef,#6099ba)'],lavender:['라벤더','linear-gradient(155deg,#e8d9ef,#a1a6d7)'],forest:['숲','linear-gradient(145deg,#c1d8ad,#648e79)'],night:['밤','linear-gradient(150deg,#324a71,#19253f)'],cream:['크림','linear-gradient(145deg,#f8e6d4,#d9b9a3)']};
+ const applyWall=key=>{const bg=wallpapers[key]?.[1];screen.style.background=bg||'';screen.querySelector('.mini-wall').style.visibility=bg?'hidden':''};
+ applyWall(config.wallpaper||'default');
+ const taskbar=E('div',null,'mini-taskbar'),windows=[];screen.append(taskbar);
  let frame=null;
  let windowLayer=3;
+ const syncWindows=()=>screen.classList.toggle('mini-browser-expanded',matchMedia('(max-width:767px)').matches&&windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized')));
  const makeWindow=(browser=false)=>{
   const win=E('section',null,'mini-window'+(browser?' mini-browser':'')),head=E('header'),label=E('span'),controls=E('div',null,'mini-controls'),task=button('',()=>show(),'mini-task'+(browser?' mini-browser-task':''));
   win.hidden=task.hidden=true;
-  const sync=()=>{if(browser)screen.classList.toggle('mini-browser-expanded',!win.hidden&&win.classList.contains('mini-maximized'))};
+  windows.push(win);const sync=syncWindows;
   function focus(){win.style.zIndex=String(++windowLayer)}
   function show(){win.hidden=false;focus();sync()}
   win.addEventListener('pointerdown',focus);if(browser)win.addEventListener('focusin',focus);
@@ -2692,11 +2741,39 @@ function desktopPanel(p,config){
   function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');if(browser&&frame){frame.remove();frame=null}}
   const maximize=button('□',()=>{win.classList.toggle('mini-maximized');sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
   for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
-  controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);screen.append(task,win);
+  controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);taskbar.append(task);screen.append(win);
   return{win,label,task,show,minimize,close}
  };
- const files=makeWindow(),browser=makeWindow(true);
- const fileMenu=E('div',soft?'‹　›　　View':'File　 Edit　 View','mini-menu'),fileContent=E('div',null,'mini-files'),side=E('div',soft?'Desktop':'Folders','mini-sidebar'),message=E('p','아직 파일이 없습니다.');fileContent.append(side,message);files.win.append(fileMenu,fileContent);
+ const files=makeWindow(),browser=makeWindow(true),apps=new Map();
+ const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.hidden=false;if(matchMedia('(max-width:767px)').matches)app.win.classList.add('mini-maximized');app.show()};
+ function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();app.win.style.left=(18+offset*4)+'%';app.win.style.top=(12+offset*4)+'%';app.win.style.width='58%';app.win.style.height='68%';app.body=E('div',null,'mini-app-content');app.win.append(app.body);apps.set(name,app)}return app}
+ const fileContent=E('div',null,'mini-app-content'),foldersBar=E('div',null,'mini-app-bar'),folderList=E('div',null,'mini-folder-list'),folderStatus=E('small',null,'mini-status');
+ files.win.style.width='62%';files.win.style.height='72%';files.win.style.left='20%';files.win.style.top='13%';fileContent.append(foldersBar,folderList,folderStatus);files.win.append(fileContent);
+ let folders=Array.isArray(config.folders)?config.folders:[],parentId=null,folderBusy=false;
+ const status=(el,msg)=>{el.textContent=msg||'';el.setAttribute('role','status')};
+ const findFolder=id=>folders.find(f=>f.id===id);
+ const parents=id=>{let list=[],seen=new Set();while(id&&!seen.has(id)){seen.add(id);const f=findFolder(id);if(!f)break;list.push(f);id=f.parent}return list};
+ const accessible=f=>!f.trashed&&!parents(f.parent).some(x=>x.trashed);
+ const pathLabel=id=>['My files',...parents(id).reverse().map(f=>f.name)].join(' / ');
+ async function saveFolders(next,feedback){if(folderBusy){status(feedback,'저장 중입니다.');return}folderBusy=true;try{await call('social_profile_desktop',{p_action:'folders',p_target:p.id,p_name:JSON.stringify(next)});folders=next;drawFolders();drawTrash();status(feedback,'저장됨')}catch(e){status(feedback,e.message||'저장하지 못했습니다.')}finally{folderBusy=false}}
+ function drawFolders(){
+  if(parentId&&(!findFolder(parentId)||!accessible(findFolder(parentId))))parentId=null;
+  foldersBar.replaceChildren();folderList.replaceChildren();foldersBar.append(button('↑',()=>{parentId=findFolder(parentId)?.parent||null;drawFolders()}),E('span',pathLabel(parentId)));
+  if(own){const input=E('input');input.placeholder='새 폴더 이름';input.maxLength=60;const create=async()=>{let name=input.value.trim();if(!name)return status(folderStatus,'폴더 이름을 입력해 주세요.');if(folders.length>=100)return status(folderStatus,'폴더는 최대 100개입니다.');if(folders.some(f=>f.parent===parentId&&!f.trashed&&f.name===name))return status(folderStatus,'같은 이름의 폴더가 있습니다.');await saveFolders([...folders,{id:crypto.randomUUID(),name,parent:parentId,trashed:false}],folderStatus)};const row=E('div',null,'mini-app-bar');row.append(input,button('새 폴더',create));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();create()}});folderList.append(row)}
+  const here=folders.filter(f=>f.parent===parentId&&accessible(f));
+  if(!here.length)folderList.append(E('p','폴더가 비어 있습니다.'));
+  for(const f of here){const line=E('div',null,'mini-folder-row'),entry=button('',()=>{parentId=f.id;drawFolders()},'mini-folder-open');entry.innerHTML='<span class="mini-folder-glyph" aria-hidden="true"></span>';entry.append(E('span',f.name));line.append(entry);
+   if(own){const edit=button('⋯',()=>{const form=E('div',null,'mini-folder-edit'),name=E('input');name.value=f.name;name.maxLength=60;const dest=E('select');for(const [id,label] of [['','My files'],...folders.filter(x=>x.id!==f.id&&accessible(x)&&!parents(x.parent).some(z=>z.id===f.id)).map(x=>[x.id,pathLabel(x.id)])]){const o=E('option',label);o.value=id;dest.append(o)}dest.value=f.parent||'';form.append(name,dest,button('저장',async()=>{let n=name.value.trim(),target=dest.value||null;if(!n)return status(folderStatus,'폴더 이름을 입력해 주세요.');if(folders.some(x=>x.id!==f.id&&!x.trashed&&x.parent===target&&x.name===n))return status(folderStatus,'같은 이름의 폴더가 있습니다.');await saveFolders(folders.map(x=>x.id===f.id?{...x,name:n,parent:target}:x),folderStatus)}),button('휴지통으로',()=>saveFolders(folders.map(x=>x.id===f.id?{...x,trashed:true}:x),folderStatus)),button('취소',()=>form.remove()));line.querySelector('.mini-folder-edit')?.remove();line.append(form)},'mini-folder-more');edit.title='폴더 관리';line.append(edit)}folderList.append(line)}
+ }
+ function drawTrash(){const app=apps.get('Trash');if(!app)return;app.body.replaceChildren();const removed=own?folders.filter(f=>f.trashed):[];const note=E('small',null,'mini-status');if(!removed.length)app.body.append(E('p','휴지통이 비어 있습니다.'));for(const f of removed){const row=E('div',null,'mini-folder-row');row.append(E('span',f.name),button('복원',()=>{const parent=f.parent&&accessible(findFolder(f.parent)||{trashed:true})?f.parent:null;return saveFolders(folders.map(x=>x.id===f.id?{...x,parent,trashed:false}:x),note)}));app.body.append(row)}app.body.append(note)}
+ function openTrash(){const app=appWindow('Trash',3);drawTrash();drawApp('Trash',app)}
+ function openMemo(){const app=appWindow('Memo',2);if(!app.body.childNodes.length){const area=E('textarea');area.value=config.memo||'';area.maxLength=12000;area.placeholder='메모';area.readOnly=!own;area.className='mini-memo';if(!own&&config.memo==null)app.body.append(E('p','공개 메모가 없습니다.'));
+ else{app.body.append(area);if(own){const bar=E('div',null,'mini-app-bar'),flag=E('input');flag.type='checkbox';flag.checked=!!config.memo_public;const label=E('label');label.append(flag,document.createTextNode('방문자에게 공개'));const feedback=E('small',null,'mini-status');bar.append(label,button('저장',async()=>{try{await call('social_profile_desktop',{p_action:'memo',p_target:p.id,p_name:area.value,p_enabled:flag.checked});config.memo=area.value;config.memo_public=flag.checked;status(feedback,'저장됨')}catch(e){status(feedback,e.message||'저장하지 못했습니다.')}}));app.body.append(bar,feedback)}}}drawApp('Memo',app)}
+ function openSettings(){if(!own)return;const app=appWindow('Settings',1);if(!app.body.childNodes.length){const gallery=E('div',null,'mini-wall-options'),feedback=E('small',null,'mini-status');app.body.append(E('strong','배경화면'),gallery);for(const [key,[label,bg]] of Object.entries(wallpapers)){const sw=button('',async()=>{try{await call('social_profile_desktop',{p_action:'wallpaper',p_target:p.id,p_name:key});config.wallpaper=key;applyWall(key);gallery.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===sw)));status(feedback,'저장됨')}catch(e){status(feedback,e.message||'저장하지 못했습니다.')}},'mini-swatch');const block=E('span');block.style.background=bg||(soft?'linear-gradient(145deg,#f1ddeb,#a5b9da)':'linear-gradient(#8abbe9 55%,#a4c985 55%)');sw.append(block,E('span',label));sw.setAttribute('aria-pressed',String((config.wallpaper||'default')===key));gallery.append(sw)}const theme=E('select');for(const [k,n] of [['retro','레트로'],['soft','소프트']]){const op=E('option',n);op.value=k;theme.append(op)}theme.value=config.theme;const row=E('div',null,'mini-app-bar');row.append(E('span','테마'),theme,button('적용',async()=>{if(theme.value===config.theme)return;try{await call('social_profile_desktop',{p_action:'save',p_enabled:true,p_name:config.name,p_theme:theme.value});await render()}catch(e){status(feedback,e.message||'저장하지 못했습니다.')}}));app.body.append(row,feedback)}drawApp('Settings',app)}
+ function openMusic(){const app=appWindow('Music',4);if(!app.body.childNodes.length)app.body.append(E('p','등록된 음악이 없습니다.'));drawApp('Music',app)}
+ let photoOffset=0,photoLoaded=false,photoBusy=false;const photoSeen=new Set();
+ async function openPhotos(){const app=appWindow('Photos',0);drawApp('Photos',app);if(photoLoaded||photoBusy)return;photoLoaded=true;const grid=E('div',null,'mini-photo-grid'),feedback=E('small',null,'mini-status'),more=button('더 보기',loadPhotos);app.body.append(grid,feedback,more);async function loadPhotos(){if(photoBusy)return;photoBusy=true;more.disabled=true;status(feedback,'불러오는 중…');try{const r=await rpc('social_profile_archive_route',{...profileArgs,p_filter:'photos',p_offset:photoOffset});if(r.profile_route_restricted||r.profile?.can_view_posts===false){app.body.replaceChildren(E('p','열람할 수 없습니다.'));return}const items=rows(r,'posts');for(const item of items){if(item.repost_original||item.deleted||item.author_id&&item.author_id!==p.id)continue;const vids=new Set(item.video_file_ids||[]),paths=(item.media_urls||[]).filter(x=>typeof x==='string'&&!vids.has(x.split('/').pop())&&!/\.(mp4|mov|webm|m4v)(\?|$)/i.test(x)&&!photoSeen.has(x));if(!paths.length)continue;paths.forEach(x=>photoSeen.add(x));const group=E('div');sensitiveAttachments(group,paths,item.sensitive_media,item.preview_file_ids,item.video_file_ids);grid.append(group)}photoOffset+=items.length;photoLoaded=true;more.hidden=!r.has_more;status(feedback,grid.children.length?'':'사진이 없습니다.')}catch(e){status(feedback,e.message||'사진을 불러오지 못했습니다.')}finally{photoBusy=false;more.disabled=false}}await loadPhotos()}
+
  const toolbar=E('div',null,'mini-browser-toolbar'),address=E('div','ummmoo.github.io','mini-browser-address');
  const browserHome=button('⌂',()=>{if(frame)frame.src=homeUrl}),reload=button('⟳',()=>{if(frame){try{frame.contentWindow.location.reload()}catch{frame.src=homeUrl}}}),external=button('↗',()=>Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click());
  for(const [el,name] of [[browserHome,'홈'],[reload,'새로고침'],[external,'일반 브라우저에서 열기']]){el.title=name;el.setAttribute('aria-label',name)}
@@ -2708,9 +2785,14 @@ function desktopPanel(p,config){
   if(matchMedia('(max-width:767px)').matches)browser.win.classList.add('mini-maximized');
   browser.show()
  }
- function openFiles(name){files.label.textContent=name;files.task.textContent=name;files.task.hidden=false;message.textContent=name==='Music'?'등록된 음악이 없습니다.':name==='Trash'?'휴지통이 비어 있습니다.':'아직 파일이 없습니다.';files.show()}
+ function openFiles(name){if(name==='Music')return openMusic();if(name==='Trash')return openTrash();drawFolders();drawApp(name==='Finder'?'Finder':'My files',files)}
  function hit(name,x,y,w,h,action=()=>openFiles(name)){const el=button('',action,'mini-hit');el.setAttribute('aria-label',name);el.title=name;Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,files.win)}
- if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',135,175,16,25);hit('My files',151,175,13,25);hit('Web',163.5,175,14,25,openBrowser);hit('Music',177,175,13,25);hit('Trash',190,175,15,25)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('Internet',0,56,38,25,openBrowser);hit('start',0,180,38,20)}
+ if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',135,180,16,20);hit('My files',151,180,13,20);hit('Web',163.5,180,14,20,openBrowser);hit('Music',177,180,13,20);hit('Trash',190,180,15,20)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('Internet',0,56,38,25,openBrowser);hit('start',0,190,28,10,()=>{if(own)openSettings();else openFiles('My files')})}
+ const shortcut=(name,icon,action,x,y)=>{const b=button('',action,'mini-shortcut');b.title=name;b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3 3)">'+icon+'</g></svg>';b.querySelectorAll('svg [fill],svg [stroke]').forEach(el=>{if(el.hasAttribute('fill'))el.style.setProperty('--shortcut-fill',el.getAttribute('fill'));if(el.hasAttribute('stroke'))el.style.setProperty('--shortcut-stroke',el.getAttribute('stroke'))});b.append(E('span',name));b.style.left=x+'%';b.style.top=y+'%';screen.insertBefore(b,files.win)};
+ const picture='<rect x="1" y="1" width="25" height="22" rx="3" fill="#e4e9e7" stroke="#718d99"/><circle cx="19" cy="7" r="3" fill="#e8bb69"/><path d="M3 20L10 10L16 17L20 12L25 21Z" fill="#80b7a4"/>';
+ const noteIcon='<rect x="3" y="1" width="21" height="25" rx="2" fill="#fff1b7" stroke="#c5a76e"/><path d="M7 7H20M7 12H20M7 17H20M7 22H16" stroke="#ad9c73"/>';
+ const gear='<rect x="2" y="2" width="24" height="24" rx="5" fill="#e1e5e9" stroke="#8693a1"/><path d="M8 8h12M8 14h12M8 20h12" stroke="#65778b" stroke-width="2"/><circle cx="12" cy="8" r="2" fill="#637b99"/><circle cx="18" cy="14" r="2" fill="#637b99"/><circle cx="11" cy="20" r="2" fill="#637b99"/>';
+ const x=soft?3:2.1;shortcut('Photos',picture,openPhotos,x,soft?12:41);shortcut('Memo',noteIcon,openMemo,x,soft?27:55);if(own)shortcut('Settings',gear,openSettings,x,soft?42:69);if(!soft){shortcut('Music',music,openMusic,13,13);shortcut('Trash',trash,openTrash,13,28)}
  wrap.append(screen);return wrap
 }
 async function desktopSettings(parent){
@@ -2732,8 +2814,8 @@ async function profile(id){
  const p=first.profile;id=p.id;const ownerProfile=p.handle==='u';root.dataset.composeMentionHandle=me?.id===p.id?'':p.handle;root.dataset.composeMentionId=me?.id===p.id?'':p.id;
  // Server resolves active handles and reserved aliases, with the same profile visibility checks.
  const profileBase='#ss/u/'+encodeURIComponent(p.handle),canonical=profileBase+(desktopRoute?'/desktop':bookRoute?'/guestbook'+(bookEntry?'/'+bookEntry:''):'');if(location.hash!==canonical)history.replaceState({...history.state,ssProfileRoute:{hash:canonical,internal:args.p_internal}},'',location.pathname+location.search+canonical);
- let desktop=null;if(!first.profile_route_restricted&&p.can_view_posts!==false){try{desktop=await rpc('social_profile_desktop',{p_action:'get',p_token:me?token:null,p_target:p.id})}catch{}}if(current!==seq)return;
- if(desktopRoute){root.classList.add('ss-desktop-independent');document.body.classList.add('ss-desktop-independent-body');root.replaceChildren();const back=button('← Back',()=>go('u/'+encodeURIComponent(p.handle)),'ss-desktop-independent-back');back.setAttribute('aria-label','프로필로 돌아가기');root.append(back);root.append(desktop?.enabled?desktopPanel(p,desktop):E('p','열람할 수 없는 공간입니다.','ss-muted ss-desktop-page'));return}
+ let desktop=null;if(!first.profile_route_restricted&&p.can_view_posts!==false){try{desktop=await rpc('social_profile_desktop',{p_action:desktopRoute?'get_content':'get',p_token:me?token:null,p_target:p.id})}catch{}}if(current!==seq)return;
+ if(desktopRoute){root.classList.add('ss-desktop-independent');document.body.classList.add('ss-desktop-independent-body');root.replaceChildren();const back=button('← Back',()=>go('u/'+encodeURIComponent(p.handle)),'ss-desktop-independent-back');back.setAttribute('aria-label','프로필로 돌아가기');root.append(back);root.append(desktop?.enabled?desktopPanel(p,desktop,args):E('p','열람할 수 없는 공간입니다.','ss-muted ss-desktop-page'));return}
  const oldTop=root.querySelector('.ss-top');if(oldTop){const top=E('header',null,'ss-top ss-archive-profile-top'),back=button('',()=>{if(admin&&history.state?.ssAdminDirectoryBack){history.replaceState({...history.state,ssAdminDirectoryBack:false},'',location.href);return adminProfileDirectory()}go('home')},'ss-archive-profile-back','back');back.setAttribute('aria-label','뒤로');const info=E('div',null,'ss-profile-top-info'),name=E('b',p.display_name||p.handle);info.append(name);if(p.post_count!=null){const total=E('small',Number(p.post_count).toLocaleString('ko-KR')+' 게시물','ss-profile-top-count');total.dataset.profileId=String(id);total.dataset.count=String(p.post_count);info.append(total)}top.append(back,info);oldTop.replaceWith(top)}
  const cover=E('div',null,'ss-cover');root.append(cover);
  if(p.header_url){let im=E('img');im.alt='';cover.append(im);media(p.header_url,im)}else cover.append(svg('image'));
