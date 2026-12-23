@@ -1271,6 +1271,15 @@ body .ss-app.ss-desktop-independent{display:flex!important;flex-direction:column
 .ss-desktop-screen .u-music-miniplayer .u-music-control{width:23px;height:23px}
 .u-music-miniplayer .u-music-controls{gap:6px}
 .u-music-miniplayer .u-music-options{gap:4px}
+.ss-desktop-screen .u-desktop-music .u-music-options{position:relative;justify-content:space-between;gap:4px;padding:0 8%;min-height:0}
+.ss-desktop-screen .u-desktop-music .u-music-options button{padding:0!important;width:1.5em!important;height:1.5em!important;min-width:0!important;min-height:0!important;opacity:.65;box-shadow:none!important;color:inherit!important}
+.ss-desktop-screen .u-desktop-music .u-music-options button svg{width:100%;height:100%;fill:none;stroke:currentColor}
+.ss-desktop-screen .u-desktop-music .u-music-options button[aria-pressed=true],.ss-desktop-screen .u-desktop-music .u-music-options button[aria-expanded=true]{opacity:1;background:transparent!important;color:#354c73!important}
+.u-music-repeat[aria-pressed=false] svg text{display:none}
+.u-music-volume-pop{position:absolute;right:0;bottom:100%;z-index:5;width:7em;padding:4px 7px;background:rgba(245,245,248,.96);border:1px solid rgba(0,0,0,.12);border-radius:4px;display:flex;align-items:center}
+.u-music-volume-pop[hidden]{display:none!important}
+.u-music-volume-pop input[type=range]{max-width:none!important;width:100%!important}
+
 .u-music-miniplayer .u-music-toolbar,.u-music-miniplayer .u-music-list,.u-music-miniplayer .mini-status,.u-music-miniplayer .mini-resize{display:none!important}
 .u-music-cover-input{font-size:inherit;display:flex;flex-direction:column;gap:3px}
 .u-music-cover-input input[type=file]{width:100%}
@@ -2943,7 +2952,17 @@ function makeMusicPlayer({compact=false,onPrevious=null,onNext=null,onEnded=null
  if(prev)controls.append(prev);controls.append(playBtn);if(next)controls.append(next);
  if(compact){head.append(controls);card.append(head)}else{card.append(head)}
  timeline.append(elapsed,seek,length);card.append(timeline);if(!compact)card.append(controls);
- if(!compact){const options=E('div',null,'u-music-options'),repeat=E('button','반복');repeat.type='button';repeat.setAttribute('aria-pressed','false');repeat.onclick=()=>{audio.loop=!audio.loop;repeat.setAttribute('aria-pressed',String(audio.loop))};const volume=E('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(Math.round(audio.volume*100));volume.setAttribute('aria-label','음량');volume.oninput=()=>{try{audio.volume=Number(volume.value)/100;localStorage.setItem('u-music-volume',String(audio.volume))}catch{}};options.append(repeat,E('span','음량'),volume);card.append(options)}
+ if(!compact){
+ const options=E('div',null,'u-music-options'),repeat=E('button',null,'u-music-control u-music-repeat'),speaker=E('button',null,'u-music-control u-music-speaker'),volume=E('input'),volumeBox=E('div',null,'u-music-volume-pop');
+ repeat.type=speaker.type='button';repeat.setAttribute('aria-label','한 곡 반복');repeat.title='한 곡 반복';repeat.setAttribute('aria-pressed','false');
+ repeat.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/><text x="12" y="15" text-anchor="middle" font-size="8" fill="currentColor" stroke="none">1</text></svg>';
+ repeat.onclick=()=>{audio.loop=!audio.loop;repeat.setAttribute('aria-pressed',String(audio.loop))};
+ speaker.setAttribute('aria-label','음량 조절');speaker.title='음량 조절';speaker.setAttribute('aria-expanded','false');
+ speaker.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';
+ volume.type='range';volume.min='0';volume.max='100';volume.value=String(Math.round(audio.volume*100));volume.setAttribute('aria-label','음량');volume.oninput=()=>{try{audio.volume=Number(volume.value)/100;localStorage.setItem('u-music-volume',String(audio.volume))}catch{}};
+ volumeBox.hidden=true;volumeBox.append(volume);speaker.onclick=()=>{volumeBox.hidden=!volumeBox.hidden;speaker.setAttribute('aria-expanded',String(!volumeBox.hidden))};volumeBox.onkeydown=e=>{if(e.key==='Escape'){volumeBox.hidden=true;speaker.setAttribute('aria-expanded','false');speaker.focus()}};
+ options.append(repeat,speaker,volumeBox);card.append(options)
+ }
  card.append(feedback,audio);
  let track=null,objectUrl=null,controller=null,generation=0,busy=false,destroyed=false,session=currentMediaToken();
  let artUrl=null,artController=null,artGeneration=0,artId=null;
