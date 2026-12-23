@@ -551,6 +551,12 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-gallery-layout{min-height:0}
 .ss-desktop-screen .mini-gallery-viewer .mini-gallery-original{min-height:48px}
 .ss-desktop-screen .mini-taskbar{z-index:2}
+.ss-desktop-screen.soft .mini-taskbar{display:none}
+.ss-desktop-screen .mini-running::after{content:'';position:absolute;left:50%;bottom:0;width:clamp(2px,.45cqw,5px);aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 2px #34465a;transform:translateX(-50%);pointer-events:none}
+.ss-desktop-screen .mini-dock-hit.mini-running::after{bottom:12%}
+.ss-desktop-screen:not(.soft) .mini-taskbar .mini-task{flex:0 0 auto;min-width:0!important;width:clamp(10px,4cqw,34px);font-size:0!important;text-align:center;background:#3467af!important}
+.ss-desktop-screen:not(.soft) .mini-task::before{content:attr(data-glyph);font-size:clamp(7px,1.8cqw,15px);color:#fff}
+
 @media(min-width:768px){
  .ss-desktop-screen .mini-window{font-size:clamp(7px,1.24cqw,11px)}
  .ss-desktop-screen .mini-window>header{min-height:19px;padding:1px 3px}
@@ -2858,7 +2864,7 @@ function desktopPanel(p,config,profileArgs){
  const taskbar=E('div',null,'mini-taskbar'),windows=[];screen.append(taskbar);
  let frame=null;
  let windowLayer=3;
- const syncWindows=()=>{const covered=windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized'));screen.classList.toggle('mini-workspace-covered',covered);if(wallNode?.tagName==='VIDEO'){if(covered)wallNode.pause();else wallNode.play().catch(()=>{})}};
+ const syncWindows=()=>{const running=new Set([...taskbar.children].filter(t=>!t.hidden).map(t=>t.textContent));screen.querySelectorAll('[data-running-app]').forEach(el=>el.classList.toggle('mini-running',el.dataset.runningApp.split('|').some(n=>running.has(n))));const covered=windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized'));screen.classList.toggle('mini-workspace-covered',covered);if(wallNode?.tagName==='VIDEO'){if(covered)wallNode.pause();else wallNode.play().catch(()=>{})}};
  const mobileLayout=()=>matchMedia('(max-width:767px)').matches;
  function workspaceBounds(){return mobileLayout()?{top:15,bottom:89}:{top:10,bottom:90}}
  function placeWindow(win,kind='app',offset=0){
@@ -2886,14 +2892,14 @@ function desktopPanel(p,config,profileArgs){
   function gesture(handle,resize){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||win.classList.contains('mini-maximized'))return;const b=screen.getBoundingClientRect(),w=win.getBoundingClientRect();if(!b.width||!b.height)return;e.preventDefault();focus();handle.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,left=(w.left-b.left)/b.width*100,top=(w.top-b.top)/b.height*100,width=w.width/b.width*100,height=w.height/b.height*100,minTop=workspaceBounds().top,maxBottom=workspaceBounds().bottom;screen.classList.add('mini-gesturing');const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-x)/b.width*100,dy=(ev.clientY-y)/b.height*100;if(resize){win.style.width=Math.max(Math.min(mobileLayout()?42:30,99-left),Math.min(99-left,width+dx))+'%';win.style.height=Math.max(Math.min(mobileLayout()?35:28,maxBottom-top),Math.min(maxBottom-top,height+dy))+'%'}else{win.style.left=Math.max(1,Math.min(99-width,left+dx))+'%';win.style.top=Math.max(minTop,Math.min(maxBottom-height,top+dy))+'%'}};const end=ev=>{if(ev.pointerId!==e.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('lostpointercapture',end);screen.classList.remove('mini-gesturing')};handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end)})}
   gesture(head,false);gesture(grip,true);
   function minimize(){win.hidden=true;sync()}
-  function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');maximize.textContent='□';maximize.setAttribute('aria-pressed','false');if(browser&&frame){frame.remove();frame=null}}
+  function close(){task.hidden=true;minimize();win.classList.remove('mini-maximized');maximize.textContent='□';maximize.setAttribute('aria-pressed','false');if(browser&&frame){frame.remove();frame=null}}
   const maximize=button('□',()=>{const expanded=win.classList.toggle('mini-maximized');maximize.textContent=expanded?'▣':'□';maximize.setAttribute('aria-pressed',String(expanded));focus();sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
   for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
   maximize.setAttribute('aria-pressed','false');controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);taskbar.append(task);screen.append(win);
   return{win,label,task,show,minimize,close}
  };
  const files=makeWindow(),browser=makeWindow(true),apps=new Map();
- const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.hidden=false;app.show()};
+ const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.title=name;app.task.setAttribute('aria-label',name);app.task.dataset.glyph=({Memo:'▤',Settings:'⚙',Trash:'▥',Music:'♪',Photos:'▧',Pictures:'▧','My Pictures':'▧'})[name]||'▰';app.task.hidden=false;app.show()};
  function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();placeWindow(app.win,'app',offset);app.body=E('div',null,'mini-app-content');app.win.append(app.body);apps.set(name,app)}return app}
  const fileContent=E('div',null,'mini-app-content'),foldersBar=E('div',null,'mini-app-bar'),folderList=E('div',null,'mini-folder-list'),folderStatus=E('small',null,'mini-status');
  placeWindow(files.win,'files');placeWindow(browser.win,'browser');fileContent.append(foldersBar,folderList,folderStatus);files.win.append(fileContent);
@@ -3044,14 +3050,14 @@ function desktopPanel(p,config,profileArgs){
  toolbar.append(browserHome,reload,address,external);browser.win.append(toolbar);
  function openBrowser(){
   if(embedded){Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click();return}
-  browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
+  browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.title=appName;browser.task.setAttribute('aria-label',appName);browser.task.dataset.glyph='◎';browser.task.hidden=false;
   if(!frame){const viewport=E('div',null,'mini-browser-viewport');frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;viewport.append(frame);browser.win.append(viewport)}
   browser.show()
  }
  function openFiles(name){if(name==='Music')return openMusic();if(name==='Trash')return openTrash();drawFolders();drawApp(name==='Finder'?'Finder':'My files',files)}
- function hit(name,x,y,w,h,action=()=>openFiles(name)){const el=button('',action,'mini-hit');el.setAttribute('aria-label',name);el.title=name;Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,files.win)}
+ function hit(name,x,y,w,h,action=()=>openFiles(name)){const el=button('',action,'mini-hit');el.setAttribute('aria-label',name);el.title=name;el.dataset.runningApp=['Finder','My files','Computer','Macintosh HD'].includes(name)?'Finder|My files':name;if(soft&&y===180)el.classList.add('mini-dock-hit');Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,files.win)}
  if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',135,180,16,20);hit('My files',151,180,13,20);hit('Web',163.5,180,14,20,openBrowser);hit('Music',177,180,13,20);hit('Trash',190,180,15,20)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('Internet',0,56,38,25,openBrowser);hit('start',0,190,28,10,()=>{if(own)openSettings();else openFiles('My files')})}
- const shortcut=(name,icon,action,x,y)=>{const b=button('',action,'mini-shortcut');b.title=name;b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3 3)">'+icon+'</g></svg>';b.querySelectorAll('svg [fill],svg [stroke]').forEach(el=>{if(el.hasAttribute('fill'))el.style.setProperty('--shortcut-fill',el.getAttribute('fill'));if(el.hasAttribute('stroke'))el.style.setProperty('--shortcut-stroke',el.getAttribute('stroke'))});b.append(E('span',name));b.style.left=x+'%';b.style.top=y+'%';screen.insertBefore(b,files.win)};
+ const shortcut=(name,icon,action,x,y)=>{const b=button('',action,'mini-shortcut');b.title=name;b.dataset.runningApp=name;b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3 3)">'+icon+'</g></svg>';b.querySelectorAll('svg [fill],svg [stroke]').forEach(el=>{if(el.hasAttribute('fill'))el.style.setProperty('--shortcut-fill',el.getAttribute('fill'));if(el.hasAttribute('stroke'))el.style.setProperty('--shortcut-stroke',el.getAttribute('stroke'))});b.append(E('span',name));b.style.left=x+'%';b.style.top=y+'%';screen.insertBefore(b,files.win)};
  const picture='<rect x="1" y="1" width="25" height="22" rx="3" fill="#e4e9e7" stroke="#718d99"/><circle cx="19" cy="7" r="3" fill="#e8bb69"/><path d="M3 20L10 10L16 17L20 12L25 21Z" fill="#80b7a4"/>';
  const noteIcon='<rect x="3" y="1" width="21" height="25" rx="2" fill="#fff1b7" stroke="#c5a76e"/><path d="M7 7H20M7 12H20M7 17H20M7 22H16" stroke="#ad9c73"/>';
  const gear='<rect x="2" y="2" width="24" height="24" rx="5" fill="#e1e5e9" stroke="#8693a1"/><path d="M8 8h12M8 14h12M8 20h12" stroke="#65778b" stroke-width="2"/><circle cx="12" cy="8" r="2" fill="#637b99"/><circle cx="18" cy="14" r="2" fill="#637b99"/><circle cx="11" cy="20" r="2" fill="#637b99"/>';
