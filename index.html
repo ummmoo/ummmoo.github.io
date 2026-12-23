@@ -874,6 +874,43 @@ body.ss-dark .ss-route-dummy i,body.ss-dark .ss-route-dummy b,body.ss-dark .ss-r
 .ss-pbook-file-preview img,.ss-pbook-file-preview video{display:block;width:auto;max-width:100%;max-height:350px;object-fit:contain;margin:auto}
 .ss-pbook-person .ss-media{max-width:480px}
 .ss-pbook-person .ss-media-slot>video{display:block;width:auto;max-width:100%;max-height:450px;object-fit:contain;margin:auto}
+
+/* Compact guestbook composer; drawing stays in its own modal. */
+.ss-pbook-compose{padding-top:5px;padding-bottom:12px}
+.ss-pbook-toolbar{padding-block:5px}
+.ss-pbook-compose .ss-pbook-input{min-height:58px;resize:vertical}
+.ss-pbook-compose-bottom{display:flex;flex-direction:column;align-items:stretch;gap:3px;margin-top:5px}
+.ss-pbook-compact-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.ss-pbook-compact-tools [hidden],.ss-pbook-previews [hidden]{display:none!important}
+.ss-pbook-compact-tools .ss-pbook-tool{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;min-width:0;border:0;padding:0;border-radius:50%;color:#1d9bf0;background:transparent;cursor:pointer}
+.ss-pbook-tool svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ss-pbook-compact-tools .ss-pbook-tool:hover,.ss-pbook-compact-tools .ss-pbook-tool.has-content,.ss-pbook-compact-tools .ss-pbook-lock[aria-pressed=true]{background:#1d9bf019}
+.ss-pbook-compact-tools .ss-pbook-lock[aria-pressed=true] svg rect{fill:currentColor}
+.ss-pbook-compact-tools .ss-pbook-options{margin:0 0 0 2px;flex:none;gap:4px}
+.ss-pbook-compact-tools .ss-pbook-options:empty{display:none}
+.ss-pbook-compact-tools .ss-primary{margin:0 0 0 auto;min-width:63px;padding:7px 11px;flex:none;min-height:34px}
+.ss-pbook-compose-bottom>small{min-width:0;line-height:1.4;white-space:normal}
+.ss-pbook-previews .ss-pbook-doodle-preview,.ss-pbook-previews .ss-pbook-file{display:flex;align-items:center;gap:10px;margin:7px 0 3px;min-width:0}
+.ss-pbook-previews .ss-pbook-doodle-preview .ss-pbook-doodle{width:106px;height:auto;max-width:42%;margin:0;flex:none}
+.ss-pbook-preview-copy,.ss-pbook-file-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12px;color:var(--muted);min-width:0}
+.ss-pbook-preview-copy span{flex-basis:100%;color:var(--text)}
+.ss-pbook-previews .ss-pbook-file-preview{flex:none;max-width:42%;margin:0;max-height:100px}
+.ss-pbook-previews .ss-pbook-file-preview img,.ss-pbook-previews .ss-pbook-file-preview video{max-height:96px;max-width:140px;width:100%;object-fit:contain}
+.ss-dialog.ss-pbook-doodle-dialog{width:min(calc(100% - 24px),620px);max-height:calc(100dvh - 20px);--line:#e4e8ea;--text:#0f1419;--muted:#657786}
+body.ss-dark .ss-dialog.ss-pbook-doodle-dialog{--line:#38444d;--text:#e7e9ea;--muted:#a0adb8}
+.ss-dialog.ss-pbook-doodle-dialog .ss-dbody{padding:12px 16px 14px;gap:6px;min-width:0}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-panel{margin:0;min-width:0}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-edit{max-width:none;width:100%;margin:8px 0 0}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-controls{gap:6px}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-commands{width:auto}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-size input[type=range]{width:100%;padding:0;border:0;background:transparent;min-height:24px;flex:1}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-colorwheel input[type=color]{padding:0;min-height:0}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-swatch{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-palette{gap:7px}
+.ss-pbook-doodle-dialog .ss-pbook-doodle-size output{min-width:25px}
+.ss-pbook-doodle-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.ss-pbook-doodle-footer .ss-primary{width:auto;min-width:76px;margin:0;padding:9px 16px;border-radius:999px}
+@media(max-width:360px){.ss-pbook-compact-tools{gap:3px}.ss-pbook-compact-tools .ss-pbook-tool{flex-basis:32px;width:32px;height:34px}.ss-pbook-compact-tools .ss-pbook-options{margin-left:0}.ss-pbook-doodle-dialog .ss-pbook-doodle-palette{gap:5px}.ss-pbook-doodle-dialog .ss-pbook-doodle-swatch,.ss-pbook-doodle-dialog .ss-pbook-doodle-colorwheel{width:26px;height:26px;min-width:26px}}
 </style><style id="ss-secret-compose-style">
 .ss-dialog.ss-secret-compose[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(82dvh,640px);padding:0}
 .ss-dialog.ss-secret-compose .ss-dhead{flex:none;position:relative;top:auto}
@@ -2379,8 +2416,14 @@ function personalDoodleCanvas(strokes,editable=false){
  function paint(){c.fillStyle='#fff';c.fillRect(0,0,720,360);for(const st of strokes){if(!st?.p?.length||!/^#[0-9a-f]{6}$/i.test(st.c)||!Number.isInteger(Number(st.w))||Number(st.w)<1||Number(st.w)>40)continue;c.strokeStyle=c.fillStyle=st.c;c.lineWidth=Number(st.w)*2;c.lineCap='round';c.lineJoin='round';c.beginPath();const point=st.p[0];c.moveTo(point[0]*.72,point[1]*.36);for(const pt of st.p.slice(1))c.lineTo(pt[0]*.72,pt[1]*.36);if(st.p.length===1){c.arc(point[0]*.72,point[1]*.36,c.lineWidth/2,0,Math.PI*2);c.fill()}else c.stroke()}}
  paint();return {canvas,paint}
 }
-function personalBookDoodleEditor(parent){
- const strokes=[],panel=E('section',null,'ss-pbook-doodle-panel');panel.hidden=true;const {canvas,paint}=personalDoodleCanvas(strokes,true);let color='#252525',tool='pen',penWidth=3,eraserWidth=8,active=null,count=0;
+function personalBookDoodleEditor(previews,tools){
+ let saved=[],savedColor='#252525',savedPenWidth=3,savedEraserWidth=8;
+ const preview=E('div',null,'ss-pbook-doodle-preview');preview.hidden=true;previews.append(preview);
+ const open=button('',()=>showEditor(),'ss-pbook-tool');open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg>';open.title='낙서 그리기';open.setAttribute('aria-label','낙서 그리기');open.setAttribute('aria-haspopup','dialog');tools.append(open);
+ const redraw=()=>{preview.replaceChildren();preview.hidden=!saved.length;open.classList.toggle('has-content',!!saved.length);open.title=saved.length?'낙서 수정':'낙서 그리기';open.setAttribute('aria-label',open.title);if(!saved.length)return;const {canvas}=personalDoodleCanvas(saved);const label=E('div',null,'ss-pbook-preview-copy');label.append(E('span','낙서 1개'),button('수정',()=>showEditor(),'ss-pbook-action'),button('삭제',()=>{saved=[];redraw()},'ss-pbook-action'));preview.append(canvas,label)};
+ function showEditor(){
+  const {d,body}=dialog('낙서 그리기');d.classList.add('ss-pbook-doodle-dialog');d.setAttribute('aria-label','낙서 그리기');
+ const strokes=JSON.parse(JSON.stringify(saved)),panel=E('section',null,'ss-pbook-doodle-panel');const {canvas,paint}=personalDoodleCanvas(strokes,true);let color=savedColor,tool='pen',penWidth=savedPenWidth,eraserWidth=savedEraserWidth,active=null,count=strokes.reduce((n,x)=>n+x.p.length,0);
  const controls=E('div',null,'ss-pbook-doodle-controls'),palette=E('div',null,'ss-pbook-doodle-palette');palette.setAttribute('aria-label','펜 색상');
  const widths=E('div',null,'ss-pbook-doodle-widths'),size=E('label',null,'ss-pbook-doodle-size'),dot=E('span',null,'ss-pbook-doodle-size-dot'),range=E('input'),value=E('output');
  range.type='range';range.min='1';range.step='1';dot.setAttribute('aria-hidden','true');
@@ -2391,24 +2434,28 @@ function personalBookDoodleEditor(parent){
  for(const [c,label] of personalDoodleColors){const b=button('',()=>{color=c;custom.value=c;tool='pen';syncTool()},'ss-pbook-doodle-swatch');b.dataset.color=c;b.style.setProperty('--swatch',c);b.setAttribute('aria-label',label);b.title=label;palette.append(b)}
  custom.oninput=custom.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(custom.value)){color=custom.value.toLowerCase();tool='pen';syncTool()}};
  palette.append(colorWheel);size.append(dot,range,value);widths.append(pen,eraser,size);
- const commands=E('div',null,'ss-pbook-doodle-commands'),undo=button('되돌리기',()=>{const last=strokes.pop();count-=last?.p?.length||0;paint();update()},'ss-pbook-action'),clear=button('전체 지우기',()=>{if(!strokes.length||!confirm('낙서를 모두 지울까요?'))return;strokes.length=0;count=0;paint();update()},'ss-pbook-action'),open=button('낙서 그리기',()=>{panel.hidden=!panel.hidden;update()},'ss-pbook-action');commands.append(undo,clear);syncTool();
- const status=E('small',null,'ss-muted');function update(){open.textContent=panel.hidden?(strokes.length?'낙서 수정':'낙서 그리기'):'낙서 접기';undo.disabled=clear.disabled=!strokes.length;status.textContent=count>=1800||strokes.length>=80?'그리기 한도에 도달했습니다. 되돌리거나 지워 주세요.':''}
+ const commands=E('div',null,'ss-pbook-doodle-commands'),undo=E('button',null,'ss-pbook-action'),clear=E('button',null,'ss-pbook-action');
+ undo.type=clear.type='button';undo.textContent='되돌리기';clear.textContent='전체 지우기';undo.onclick=()=>{if(!strokes.length)return;const last=strokes.pop();count-=last?.p?.length||0;paint();update()};clear.onclick=()=>{if(!strokes.length||!confirm('낙서를 모두 지울까요?'))return;strokes.length=0;count=0;paint();update()};commands.append(undo,clear);syncTool();
+ const status=E('small',null,'ss-muted');function update(){undo.disabled=clear.disabled=!strokes.length;status.textContent=count>=1800||strokes.length>=80?'그리기 한도에 도달했습니다. 되돌리거나 지워 주세요.':''}
  const point=e=>{const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1000,Math.round((e.clientX-r.left)*1000/r.width))),Math.max(0,Math.min(1000,Math.round((e.clientY-r.top)*1000/r.height)))]};
  canvas.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0||count>=1800||strokes.length>=80)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);active=e.pointerId;strokes.push({c:tool==='eraser'?'#ffffff':color,w:tool==='eraser'?eraserWidth:penWidth,p:[point(e)]});count++;paint();update()});
  canvas.addEventListener('pointermove',e=>{if(active!==e.pointerId||count>=1800)return;const stroke=strokes[strokes.length-1];if(!stroke||stroke.p.length>=1200)return;const pt=point(e),last=stroke.p[stroke.p.length-1];if(Math.abs(pt[0]-last[0])+Math.abs(pt[1]-last[1])<4)return;stroke.p.push(pt);count++;paint();update()});
  const finish=e=>{if(e.pointerId===active){active=null;update()}};canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',finish);
- controls.append(palette,widths,commands);panel.append(controls,canvas,status);parent.append(open,panel);update();return ()=>strokes.length?strokes:null;
+ controls.append(palette,widths,commands);panel.append(controls,canvas,status);body.append(panel);
+ const footer=E('div',null,'ss-pbook-doodle-footer');footer.append(button('취소',()=>d.close(),'ss-pbook-action'),button('완료',()=>{saved=JSON.parse(JSON.stringify(strokes));savedColor=color;savedPenWidth=penWidth;savedEraserWidth=eraserWidth;redraw();d.close()},'ss-primary'));body.append(footer);update();
+ }
+ return {value:()=>saved.length?saved:null,busy(v){open.disabled=v;for(const b of preview.querySelectorAll('button'))b.disabled=v}};
 }
-function personalBookAttachmentEditor(fields){
+function personalBookAttachmentEditor(previews,toolbar){
  const box=E('div',null,'ss-pbook-file'),tools=E('div',null,'ss-pbook-file-tools'),picker=E('input'),preview=E('div',null,'ss-pbook-file-preview'),status=E('small',null,'ss-muted');
  const limits={'image/jpeg':15000000,'image/png':15000000,'image/webp':15000000,'image/gif':30000000,'video/mp4':50000000,'video/webm':50000000,'video/quicktime':50000000};
  let file=null,objectUrl=null,savedPath=null;
  picker.type='file';picker.accept=Object.keys(limits).join(',');picker.hidden=true;picker.setAttribute('aria-label','방명록 첨부파일');status.setAttribute('role','status');
- const pick=button('첨부파일',()=>picker.click(),'ss-pbook-action','image');pick.title='이미지·GIF·동영상 1개 첨부';
- const remove=button('삭제',()=>reset(),'ss-pbook-action');remove.hidden=true;
- function reset(){if(objectUrl)URL.revokeObjectURL(objectUrl);file=null;objectUrl=null;savedPath=null;picker.value='';preview.replaceChildren();preview.hidden=true;remove.hidden=true;status.textContent='';}
- picker.onchange=()=>{const next=picker.files?.[0];if(!next)return;if(!limits[next.type]||!next.size||next.size>limits[next.type]){picker.value='';notice('이미지 15MB, GIF 30MB, 동영상 50MB 이하 파일만 첨부할 수 있습니다.');return}reset();file=next;objectUrl=URL.createObjectURL(file);urls.push(objectUrl);const node=E(file.type.startsWith('video/')?'video':'img');if(node.tagName==='VIDEO'){node.controls=true;node.preload='metadata';node.playsInline=true}else node.alt='첨부파일 미리보기';node.src=objectUrl;preview.append(node);preview.hidden=false;remove.hidden=false;status.textContent='1/1'};
- tools.append(pick,picker,remove,status);box.append(tools,preview);preview.hidden=true;fields.append(box);
+ const pick=button('',()=>picker.click(),'ss-pbook-tool','image');pick.title='이미지·GIF·동영상 1개 첨부';pick.setAttribute('aria-label','첨부파일');
+ const remove=button('삭제',()=>reset(),'ss-pbook-action');remove.hidden=true;box.hidden=true;
+ function reset(){if(objectUrl)URL.revokeObjectURL(objectUrl);file=null;objectUrl=null;savedPath=null;picker.value='';preview.replaceChildren();preview.hidden=true;remove.hidden=true;box.hidden=true;pick.classList.remove('has-content');status.textContent='';}
+ picker.onchange=()=>{const next=picker.files?.[0];if(!next)return;if(!limits[next.type]||!next.size||next.size>limits[next.type]){picker.value='';notice('이미지 15MB, GIF 30MB, 동영상 50MB 이하 파일만 첨부할 수 있습니다.');return}reset();file=next;objectUrl=URL.createObjectURL(file);urls.push(objectUrl);const node=E(file.type.startsWith('video/')?'video':'img');if(node.tagName==='VIDEO'){node.controls=true;node.preload='metadata';node.playsInline=true}else node.alt='첨부파일 미리보기';node.src=objectUrl;preview.append(node);preview.hidden=false;remove.hidden=false;box.hidden=false;pick.classList.add('has-content');status.textContent='1/1'};
+ toolbar.append(pick,picker);tools.append(status,remove);box.append(preview,tools);preview.hidden=true;previews.append(box);
  return {get file(){return file},get path(){return savedPath},set path(p){savedPath=p},reset,busy(value){pick.disabled=remove.disabled=picker.disabled=value},stage(label,percent){status.textContent=label+(percent==null?'':' '+percent+'%')}};
 }
 function personalBookReport(p,item){
@@ -2482,26 +2529,28 @@ async function renderPersonalBook(p,container,more,entry,alive,clearLink){
    if(own){const filter=E('div',null,'ss-pbook-filters');for(const [flag,label] of [[false,'전체'],[true,'수락 대기']]){const b=button(label,()=>{pending=flag;entry=null;clearLink();return load()},'ss-pbook-action');b.setAttribute('aria-pressed',String(pending===flag));filter.append(b)}top.append(filter)}
    else if(r.enabled&&(!entry)&&(me||r.allow_anonymous)){
     const composer=E('div',null,'ss-pbook-compose'),line=E('div',null,'ss-pbook-row'),av=me?avatar(me):avatar(null);if(!me){av.classList.add('ss-pbook-anon');av.disabled=true}
-    const fields=E('div',null,'ss-pbook-person'),input=E('textarea',null,'ss-pbook-input');input.placeholder='방명록을 남겨 주세요.';input.rows=3;input.maxLength=500;input.setAttribute('aria-label','방명록 내용');
+    const fields=E('div',null,'ss-pbook-person'),input=E('textarea',null,'ss-pbook-input');input.placeholder='방명록을 남겨 주세요.';input.rows=2;input.maxLength=500;input.setAttribute('aria-label','방명록 내용');
     const options=E('div',null,'ss-pbook-options'),anon=E('input'),secret=E('input'),hint=E('small',null,'ss-muted');anon.type=secret.type='checkbox';anon.checked=!me;anon.disabled=!me||!r.allow_anonymous;
     function option(input,label){const l=E('label');l.append(input,document.createTextNode(label));return l}
-    if(me&&r.allow_anonymous)options.append(option(anon,'익명'));options.append(option(secret,'비밀 글'));
-    const sync=()=>{av.classList.toggle('ss-pbook-anon',anon.checked);if(anon.checked)av.querySelector('img')?.setAttribute('hidden','');else av.querySelector('img')?.removeAttribute('hidden');hint.textContent=anon.checked?'익명 방명록은 수락 후 공개됩니다. (하루 3회)':r.approve_all?'수락 후 공개됩니다.':secret.checked?'프로필 주인에게만 표시됩니다.':'작성 즉시 공개됩니다.'};anon.onchange=secret.onchange=sync;sync();
-    fields.append(input);const doodle=personalBookDoodleEditor(fields),attachment=me?personalBookAttachmentEditor(fields):null;
+    if(me&&r.allow_anonymous)options.append(option(anon,'익명'));
+    const previews=E('div',null,'ss-pbook-previews'),toolbar=E('div',null,'ss-pbook-compact-tools'),attachment=me?personalBookAttachmentEditor(previews,toolbar):null,doodle=personalBookDoodleEditor(previews,toolbar);
+    const lockBtn=button('',()=>{secret.checked=!secret.checked;sync()},'ss-pbook-tool ss-pbook-lock','lock');lockBtn.setAttribute('aria-label','비밀 방명록');lockBtn.title='비밀 방명록';toolbar.append(lockBtn,options);
+    const sync=()=>{av.classList.toggle('ss-pbook-anon',anon.checked);if(anon.checked)av.querySelector('img')?.setAttribute('hidden','');else av.querySelector('img')?.removeAttribute('hidden');lockBtn.setAttribute('aria-pressed',String(secret.checked));hint.textContent=(anon.checked?'익명 · 수락 후 '+(secret.checked?'비밀 글':'공개')+' (하루 3회)':r.approve_all?'수락 후 '+(secret.checked?'비밀 글':'공개'):secret.checked?'프로필 주인에게만 표시됩니다.':'작성 즉시 공개됩니다.')};anon.onchange=sync;sync();
+    fields.append(input,previews);
     const send=button('남기기',async()=>{
-      const val=input.value.trim(),drawing=doodle()?JSON.parse(JSON.stringify(doodle())):null,isAnon=anon.checked,isSecret=secret.checked,chosen=attachment?.file;
+      const val=input.value.trim(),drawing=doodle.value()?JSON.parse(JSON.stringify(doodle.value())):null,isAnon=anon.checked,isSecret=secret.checked,chosen=attachment?.file;
       if(!val&&!drawing&&!chosen)throw Error('내용, 낙서 또는 첨부파일을 남겨 주세요.');
       if(!valid())return;
-      attachment?.busy(true);const disabledBefore=anon.disabled;input.disabled=anon.disabled=secret.disabled=true;
+      attachment?.busy(true);doodle.busy(true);const disabledBefore=anon.disabled;input.disabled=anon.disabled=secret.disabled=lockBtn.disabled=true;
       try{
        let path=attachment?.path||null;
        if(chosen&&!path){if(!me||!valid())throw Error('로그인 상태를 다시 확인해 주세요.');const paths=await upload([chosen],'guestbook',(label,pct)=>attachment.stage(label,pct));path=paths[0];if(!path)throw Error('첨부파일 업로드에 실패했습니다.');attachment.path=path;}
        if(!valid())return;
        const result=await personalBookRpc('send',p.id,{p_content:val,p_anonymous:isAnon,p_private:isSecret,p_settings:{doodle:drawing,media_path:path}});
        if(!valid())return;attachment?.reset();input.value='';notice(result.pending?'방명록을 보냈습니다. 수락을 기다려 주세요.':'방명록을 남겼습니다.');await load();
-      }finally{attachment?.busy(false);if(attachment?.file)attachment.stage('1/1');input.disabled=secret.disabled=false;anon.disabled=disabledBefore}
+      }finally{attachment?.busy(false);doodle.busy(false);if(attachment?.file)attachment.stage('1/1');input.disabled=secret.disabled=lockBtn.disabled=false;anon.disabled=disabledBefore}
     },'ss-primary');
-    const bottom=E('div',null,'ss-pbook-compose-bottom');bottom.append(hint,send);fields.append(options,bottom);line.append(av,fields);composer.append(line);top.append(composer);
+    const bottom=E('div',null,'ss-pbook-compose-bottom');toolbar.append(send);bottom.append(toolbar,hint);fields.append(bottom);line.append(av,fields);composer.append(line);top.append(composer);
    }else if(!own&&!me&&r.enabled&&!r.allow_anonymous)top.append(button('로그인 후 방명록 남기기',()=>login(()=>render()),'ss-menu'));
   }
   const items=rows(r,'items');for(const item of items)cards.append(personalBookCard(p,item,own,()=>load()));
