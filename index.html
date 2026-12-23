@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>function initialSocialRoute(installed,hash){return hash||'#ss/home'}
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>ummmoo</title><meta name="description" content="Social Network"><meta property="og:type" content="website"><meta property="og:site_name" content="ummmoo."><meta property="og:title" content="ummmoo."><meta property="og:description" content="Social Network"><meta property="og:image" content="https://ummmoo.github.io/share-card-u.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="ummmoo. logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ummmoo."><meta name="twitter:description" content="Social Network"><meta name="twitter:image" content="https://ummmoo.github.io/share-card-u.png"><meta name="twitter:image:alt" content="ummmoo. logo"><script>if(window.self!==window.top&&new URLSearchParams(location.search).get('desktop_view')==='1')document.documentElement.classList.add('ss-embedded-desktop');function initialSocialRoute(installed,hash){return hash||'#ss/home'}
 const initialRouteWasEmpty=!location.hash;
 const installedWebApp=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 const initialRoute=initialSocialRoute(installedWebApp,location.hash);
@@ -447,6 +447,8 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-sidebar{box-sizing:border-box;flex:0 0 29%;min-width:0;padding:5px 3px;background:#eaf0fa;color:#52729c;font-size:.82em;overflow-wrap:anywhere}
 .ss-desktop-screen.soft .mini-sidebar{background:#e8edf5;color:#666}
 .ss-desktop-screen .mini-files>p{flex:1;align-self:center;padding:4px!important;font-size:.88em;color:#68717c}
+.ss-embedded-desktop .ss-top{height:40px!important;min-height:40px!important;padding-inline:10px!important}.ss-embedded-desktop .ss-tabs button{padding-block:8px!important}.ss-embedded-desktop .ss-post{padding:9px 10px!important}.ss-embedded-desktop .ss-bottom{padding-block:3px!important}.ss-embedded-desktop .ss-bottom>button{padding-block:5px!important}.ss-embedded-desktop .ss-bottom svg{width:21px!important;height:21px!important}.ss-embedded-desktop .ss-fab{width:42px!important;height:42px!important;bottom:52px!important}.ss-embedded-desktop .ss-app:not(.ss-dm-page){padding-bottom:48px!important}
+@media(max-width:767px){.ss-desktop-screen.mini-browser-expanded .mini-browser>header{min-height:30px;font-size:12px}.ss-desktop-screen.mini-browser-expanded .mini-browser .mini-controls button{width:26px;height:24px}.ss-desktop-screen.mini-browser-expanded .mini-browser-toolbar{font-size:12px;min-height:24px}}
 .ss-desktop-screen .mini-window.mini-browser{left:18%;top:7%;width:76%;height:86%;border-radius:3px}
 .ss-desktop-screen .mini-window.mini-maximized{left:1%!important;top:1%!important;width:98%!important;height:93%!important}
 .ss-desktop-screen .mini-window>header{touch-action:none;cursor:move;user-select:none}
@@ -463,7 +465,7 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-task.mini-browser-task{left:30%}
 .ss-desktop-screen.soft .mini-task{bottom:3%;left:4%;background:#ffffffc9!important;color:#465674!important}
 .ss-desktop-screen.soft .mini-task.mini-browser-task{left:76%}
-@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:clamp(260px,75dvh,620px)}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0!important;top:0!important;width:100%!important;height:100%!important}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
+@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:max(240px,calc(100dvh - 65px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0!important;top:0!important;width:100%!important;height:100%!important}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
 
 
 /* Desktop shell: keep the existing mobile content and window scrolling. */
@@ -2673,7 +2675,7 @@ function desktopPanel(p,config){
  screen.innerHTML='<svg class="mini-wall" viewBox="0 0 340 200" aria-hidden="true">'+wall+'</svg><svg class="mini-ui" viewBox="0 0 340 200" aria-hidden="true">'+ui+'</svg>';
  screen.querySelectorAll('svg *').forEach(el=>{const fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),width=el.getAttribute('stroke-width');if(fill!==null)el.style.setProperty('--mini-fill',fill);if(stroke!==null){el.style.setProperty('--mini-stroke',stroke);el.style.setProperty('--mini-width',(width||'1')+'px')}if(el.tagName.toLowerCase()==='text'){el.style.setProperty('font-size',el.getAttribute('font-size')+'px','important');el.style.setProperty('font-weight',el.getAttribute('font-weight')||'normal','important')}});
 
- const homeUrl=new URL('/#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
+ const homeUrl=new URL('/?desktop_view=1#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
  let frame=null;
  let windowLayer=3;
  const makeWindow=(browser=false)=>{
@@ -2703,6 +2705,7 @@ function desktopPanel(p,config){
   if(embedded){Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click();return}
   browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
   if(!frame){frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;browser.win.append(frame)}
+  if(matchMedia('(max-width:767px)').matches)browser.win.classList.add('mini-maximized');
   browser.show()
  }
  function openFiles(name){files.label.textContent=name;files.task.textContent=name;files.task.hidden=false;message.textContent=name==='Music'?'등록된 음악이 없습니다.':name==='Trash'?'휴지통이 비어 있습니다.':'아직 파일이 없습니다.';files.show()}
