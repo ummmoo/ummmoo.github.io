@@ -461,6 +461,9 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-browser-toolbar button{font:inherit!important;line-height:1!important;color:#516579!important;min-width:0!important;min-height:0!important;padding:3px!important;border:0!important;border-radius:2px!important;background:transparent!important}
 .ss-desktop-screen .mini-browser-address{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:white;border:1px solid #d4d8dc;padding:2px 4px;color:#555;font-size:.85em}
 .ss-desktop-screen .mini-browser-view{flex:1;min-height:0;width:100%;border:0;background:#fff;display:block}
+.ss-desktop-screen .mini-browser-viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.ss-desktop-screen .mini-browser-viewport>.mini-browser-view{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:767px){.ss-desktop-screen .mini-browser-viewport>.mini-browser-view{width:250%;height:250%;transform:scale(.4);transform-origin:top left}}
 .ss-desktop-screen .mini-task{position:absolute;z-index:2;bottom:.5%;left:9%;height:4%;width:20%;font:clamp(6px,1.6cqw,12px)/1 Arial,sans-serif!important;min-height:0!important;padding:0 3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#4175ba!important;color:white!important;border:0!important;border-radius:1px!important;text-align:left}
 .ss-desktop-screen .mini-task.mini-browser-task{left:30%}
 .ss-desktop-screen.soft .mini-task{bottom:3%;left:4%;background:#ffffffc9!important;color:#465674!important}
@@ -551,18 +554,18 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 @media(max-width:767px){
  .ss-app.ss-desktop-independent{padding-inline:6px!important}
  .ss-desktop-screen{--mini-work-top:15%;--mini-work-bottom:89%}
- .ss-desktop-screen .mini-window{font-size:8px}
- .ss-desktop-screen .mini-window>header{min-height:14px;padding:1px 3px}
- .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:11px;height:11px}
+ .ss-desktop-screen .mini-window{font-size:7px}
+ .ss-desktop-screen .mini-window>header{min-height:12px;padding:1px 2px}
+ .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:9px;height:9px}
  .ss-desktop-screen .mini-resize{width:10px;height:10px}
  .ss-desktop-screen .mini-taskbar,.ss-desktop-screen.soft .mini-taskbar{height:10px}
  .ss-desktop-screen .mini-taskbar .mini-task{min-width:26px;font-size:7px!important;padding-inline:2px!important}
  .ss-desktop-screen .mini-app-content{gap:2px;padding:2px}
  .ss-desktop-screen .mini-gallery-finder,.ss-desktop-screen .mini-gallery-viewer{padding:0}
  .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:1px 3px!important}
- .ss-desktop-screen .mini-browser-toolbar{padding:1px;font-size:8px}
+ .ss-desktop-screen .mini-browser-toolbar{padding:1px;font-size:7px}
  .ss-desktop-screen .mini-browser-toolbar button{padding:1px 3px!important}
- .ss-desktop-screen.soft .mini-window .mini-controls button{width:9px;height:9px}
+ .ss-desktop-screen.soft .mini-window .mini-controls button{width:8px;height:8px}
  .ss-desktop-screen .mini-controls{gap:1px}
  .ss-desktop-screen .mini-gallery-toolbar,.ss-desktop-screen .mini-gallery-manage,.ss-desktop-screen .mini-gallery-viewer .mini-app-bar,.ss-desktop-screen .mini-gallery-viewer .mini-gallery-options{padding:2px 3px}
  .ss-desktop-screen .mini-gallery-main{padding:3px}
@@ -3026,7 +3029,7 @@ function desktopPanel(p,config,profileArgs){
  function openBrowser(){
   if(embedded){Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click();return}
   browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
-  if(!frame){frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;browser.win.append(frame)}
+  if(!frame){const viewport=E('div',null,'mini-browser-viewport');frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;viewport.append(frame);browser.win.append(viewport)}
   browser.show()
  }
  function openFiles(name){if(name==='Music')return openMusic();if(name==='Trash')return openTrash();drawFolders();drawApp(name==='Finder'?'Finder':'My files',files)}
