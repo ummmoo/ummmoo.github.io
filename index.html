@@ -1199,6 +1199,38 @@ body .ss-app.ss-desktop-independent{display:flex!important;flex-direction:column
 .ss-desktop-screen.soft .mini-taskbar .mini-task:not(.mini-extra-task){display:none!important}
 .ss-desktop-screen.soft .mini-taskbar .mini-extra-task{min-width:0!important;width:clamp(13px,3.8cqw,30px)!important;flex:0 0 auto;font-size:0!important;background:#f5f5f5bb!important;color:#556477}
 .ss-desktop-screen.soft .mini-taskbar .mini-extra-task::before{content:attr(data-glyph);font-size:clamp(8px,2cqw,16px)}
+</style><style>
+.u-music-player{display:flex;flex-direction:column;min-width:0;gap:5px;border:1px solid #dfe4e8;padding:7px;color:#334358;background:#fff;border-radius:4px}
+.u-profile-music{margin-top:9px;max-width:310px;width:100%;gap:2px;padding:6px 8px;color:#536471;background:transparent;border:1px solid #e5e9ec;border-radius:5px;font-size:12px}
+.u-music-head,.u-music-controls,.u-music-timeline,.u-music-options{display:flex;align-items:center;gap:5px;min-width:0}
+.u-music-head>.u-music-icon{width:23px;height:23px;color:#6792af;flex:none}
+.u-music-info{flex:1;display:flex;min-width:0;flex-direction:column;line-height:1.2;text-align:left}
+.u-music-info strong,.u-music-info small,.u-music-track-info strong,.u-music-track-info small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;max-width:100%}
+.u-music-info strong,.u-music-track-info strong{font-weight:600;font-size:1em}.u-music-info small,.u-music-track-info small{color:#687b90;font-size:.86em}
+.u-music-controls{justify-content:center;gap:6px}
+.u-music-control{width:29px;height:26px;display:grid;place-items:center;flex:none;padding:0!important;border:none!important;background:transparent!important}
+.u-music-icon{display:grid;place-items:center;width:18px;height:18px;flex:none}.u-music-icon svg{width:100%;height:100%}
+.u-music-control:disabled{opacity:.4;cursor:default}
+.u-profile-music .u-music-control{width:31px;height:31px;color:#3f6d91}
+.u-music-timeline span{font-size:.83em;min-width:23px;text-align:center;font-variant-numeric:tabular-nums;color:#758391}
+.u-music-timeline input[type=range],.u-music-options input[type=range]{min-width:0!important;flex:1;width:0!important;padding:0!important;border:0!important;accent-color:#7299b8;cursor:pointer;height:13px}
+.u-music-timeline input[type=range]:disabled{opacity:.55}
+.u-music-options{justify-content:flex-end;font-size:.9em;gap:5px}.u-music-options input[type=range]{max-width:65px}.u-music-options button[aria-pressed=true]{background:#deedf9!important;color:#24557e!important}
+.u-music-feedback{font-size:.9em;color:#6a7888}.u-music-feedback[hidden]{display:none}
+.u-music-list{display:flex;flex-direction:column;gap:1px}.u-music-track{display:flex;align-items:center;flex-wrap:wrap;gap:3px;border-bottom:1px solid #e8ebf0;min-width:0}
+.ss-desktop-screen .mini-app-content .u-music-track-main{border:0!important;background:transparent!important;display:flex;align-items:center;gap:6px;flex:1;min-width:0!important;text-align:left;color:#43576e!important;padding:5px 3px!important}
+.ss-desktop-screen .mini-app-content .u-music-track-main.u-selected{background:#e3edf9!important;border-radius:2px!important}
+.u-music-track-note{font-weight:bold;color:#7d9eba;padding:0 3px}
+.u-music-track-info{min-width:0;flex:1;display:flex;flex-direction:column}
+.u-music-tag{font-size:.78em;color:#758797;white-space:nowrap}
+.u-music-toolbar,.u-music-upload,.u-music-edit{display:flex;flex-direction:column;gap:4px;min-width:0}
+.u-music-upload,.u-music-edit{width:100%;box-sizing:border-box;background:#f1f4f8;padding:5px;border:1px solid #e1e5eb;flex-basis:100%;border-radius:2px}
+.u-music-upload>input,.u-music-edit>input{width:100%;min-width:0!important;flex:none!important}
+.u-music-upload label,.u-music-edit label{display:flex;align-items:center;gap:3px;font-size:.9em}
+.u-music-upload input[type=checkbox],.u-music-edit input[type=checkbox]{width:auto!important;flex:none!important;padding:0!important}
+.ss-desktop-screen.retro .u-desktop-music{background:#f4f7fb;border-color:#acbfd5}
+.ss-desktop-screen.soft .u-desktop-music{background:#f7f8fb;border-color:#d8dce4}
+@media(max-width:767px){.u-profile-music{max-width:295px}.u-desktop-music{padding:3px;gap:3px}.u-desktop-music .u-music-control{width:24px;height:23px}.u-desktop-music .u-music-icon{width:14px;height:14px}.u-desktop-music .u-music-head>.u-music-icon{width:18px;height:18px}.u-music-track-main{padding:3px 2px!important}.u-music-upload,.u-music-edit{padding:3px;gap:2px}}
 </style></head><body><main class="app" hidden><input class="tab-state" id="tab-dm" name="tab" type="radio"/><input aria-label="게시물" checked="" class="tab-state" id="tab-posts" name="tab" type="radio"/><input aria-label="공개 답변" class="tab-state" id="tab-guest" name="tab" type="radio"/><input aria-label="리포스트" class="tab-state" id="tab-reposts" name="tab" type="radio"/><input aria-label="사진" class="tab-state" id="tab-media" name="tab" type="radio"/><header class="top"><label aria-label="홈으로" class="back-control" for="tab-posts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 4-8 8 8 8M4 12h16"></path></svg></label><div><b>ummmoo</b></div></header><div class="cover"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m3 17 5-5 4 4 3-3 6 5"></path></svg></div><section class="profile"><div class="profrow"><div class="avatar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></div><label aria-label="익명 메시지 남기기" class="outline" for="tab-dm"><svg viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg></label></div><h1>ummmoo</h1><div class="handle">@u</div><p class="bio">우영 ♡</p><div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg> 2026년 12월 개설</div></section><nav aria-label="게시글 메뉴" class="tabs"><label aria-label="게시물" for="tab-posts"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="17" rx="3.2" width="17" x="3.5" y="3.5"></rect><path d="M8 9h8m-8 5h5"></path></svg><span class="tabname">게시물<svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></span></label><label aria-label="공개 답변" for="tab-guest"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H10l-5 2 1-5a8.5 8.5 0 1 1 15-5.5Z"/></svg><span class="tabname">답글<svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></label><label aria-label="리포스트" for="tab-reposts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 3-4 4 4 4M3 7h14a3 3 0 0 1 3 3v2M17 21l4-4-4-4m4 4H7a3 3 0 0 1-3-3v-2"></path></svg><span class="tabname">리포스트</span></label><label aria-label="사진" for="tab-media"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="15" rx="3" transform="rotate(8 14 10)" width="14" x="7" y="3"></rect><rect fill="white" height="14" rx="3" transform="rotate(-8 10 14)" width="15" x="3" y="7"></rect><path d="m4 17 5-5 8 6"></path><circle cx="13" cy="11" r="1"></circle></svg><span class="tabname">사진<svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></span></label><div id="media-menu" hidden><button data-kind="photo"><span class="tick">✓</span><span>사진</span><svg viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="3"/><rect x="3" y="6" width="15" height="15" rx="3" fill="#f5f5f5"/><path d="m4 17 5-5 8 6"/></svg></button><button data-kind="video"><span class="tick"></span><span>동영상</span><svg viewBox="0 0 24 24"><path d="M5 3h14"/><rect x="3" y="6" width="18" height="15" rx="3"/><path d="m10 10 5 3.5-5 3.5z"/></svg></button></div></nav><div class="tools" hidden="" id="tools"><button id="new" aria-label="게시물 작성">+</button><button id="inbox">받은 메시지</button><button id="logout">로그아웃</button></div><section aria-label="게시물" class="panel panel-posts" id="posts"></section><section class="panel panel-guest" id="replies"></section><section aria-label="익명 메시지 남기기" class="panel-dm"><header class="dm-top"><label aria-label="뒤로" class="back-control" for="tab-posts"><svg viewBox="0 0 24 24"><path d="m12 4-8 8 8 8M4 12h16"></path></svg></label><button type="button" class="dm-head-avatar" aria-label="대화 정보"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></button><div><b>ummmoo</b><small>@u</small></div><button type="button" class="dm-info" aria-label="메시지 안내"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-9h.01"></path></svg></button></header><div class="dm-thread"><div class="dm-intro"><div class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></div><b>ummmoo</b><small>@u</small><p>우영 ♡</p></div><div class="notice dm-anon-notice"><b>메시지 안내</b><p>로그인 없이 메시지를 남길 수 있습니다. 비공개 답변은 발송자만 확인할 수 있으며, 공개 답변은 원문과 함께 프로필 및 메시지 화면에 공개됩니다.</p></div><div id="thread" style="display:flex;flex-direction:column"></div></div><div class="dm-compose"><div class="dm-sender-mode" hidden role="group" aria-label="발신자 표시"><button type="button" aria-pressed="true">익명</button><button type="button" aria-pressed="false">내 프로필</button></div><div class="dm-input"><input aria-label="메시지 입력" maxlength="2000" placeholder="메시지 보내기"/><button aria-label="전송" type="button"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8-3-8zm3 8h14"></path></svg></button></div><a class="ss-legacy-dm-link" href="#ss/messages">쪽지 이용하기</a><p></p></div></section><section aria-label="리포스트" class="panel panel-reposts" id="reposts"></section><section aria-label="사진" class="panel panel-media" id="media"></section><footer class="foot"><span id="count">today — · total —</span><button id="login" hidden aria-hidden="true" tabindex="-1">관리자</button><div class="archive-credit">ummmoo. Personal Archive — Est. 2026</div></footer><nav class="ss-bottom ss-archive-nav" aria-label="SNS 메뉴"><a href="#ss/home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></a><a href="#ss/search" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a href="#ss/bookmarks" aria-label="북마크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></a><a href="#ss/notifications" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><a href="#ss/messages" aria-label="쪽지"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></nav></main><dialog id="modal"><form id="form"></form><button id="close" type="button" aria-label="닫기">×</button><div id="toast" role="status" hidden></div></dialog><div id="page-toast" role="status" hidden></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const ownerDb=supabase.createClient('https://bhgnnhhyhfcedcfqduyu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJoZ25uaGh5aGZjZWRjZnFkdXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTIyMTMsImV4cCI6MjExMjY2ODIxM30.3a34PywlQWZCORtbi8fEJjBr67nJoAAgzwBeohDOkIo');const personalDb=supabase.createClient('https://bhgnnhhyhfcedcfqduyu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJoZ25uaGh5aGZjZWRjZnFkdXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTIyMTMsImV4cCI6MjExMjY2ODIxM30.3a34PywlQWZCORtbi8fEJjBr67nJoAAgzwBeohDOkIo',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'ummmoo-personal-transport'}});let linkedPersonalMode=false;try{linkedPersonalMode=localStorage.getItem('ummmoo-linked-personal')==='1'}catch{}let ownerAuthenticated=false;let db=linkedPersonalMode?personalDb:ownerDb;
 const $=s=>document.querySelector(s), el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}, check=r=>{if(r.error)throw Error(r.error.message);return r.data}, run=fn=>async(...a)=>{try{await fn(...a)}catch(e){toast("오류가 발생했습니다. "+e.message)}};let admin=false;const modal=$('#modal'),form=$('#form');
 let toastTimer;function toast(message){let t=modal.open?$("#toast"):$("#page-toast");t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},2600)}
@@ -2221,9 +2253,9 @@ function sendPostFile(url,headers,file,report){
   xhr.send(file)
  })
 }
-async function upload(files,purpose,stage){const uploadToken=token;let input=Array.from(files||[]);if(!input.length)return [];if(input.length>4)throw Error('최대 4개 첨부 가능');stage?.('첨부파일 준비 중…');let fs=['wallpaper','gallery','desktop_file'].includes(purpose)?input:await Promise.all(input.map(f=>compress(f,purpose)));if((['guestbook','wallpaper','gallery','desktop_file'].includes(purpose))&&token!==uploadToken)throw Error('로그인 상태가 변경되었습니다.');const h={Authorization:'Bearer '+uploadToken};let r=await fetch(api+'/media/reserve',{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({purpose,files:fs.map(f=>({type:f.type,size:f.size}))})});let a=await r.json();if(!r.ok||!a.ok)throw Error(a.error||'업로드 예약 실패');let paths=[],sent=0;const total=fs.reduce((n,f)=>n+f.size,0);
+async function upload(files,purpose,stage){const uploadToken=token;let input=Array.from(files||[]);if(!input.length)return [];if(input.length>4)throw Error('최대 4개 첨부 가능');stage?.('첨부파일 준비 중…');let fs=['wallpaper','gallery','desktop_file','desktop_music'].includes(purpose)?input:await Promise.all(input.map(f=>compress(f,purpose)));if((['guestbook','wallpaper','gallery','desktop_file','desktop_music'].includes(purpose))&&token!==uploadToken)throw Error('로그인 상태가 변경되었습니다.');const h={Authorization:'Bearer '+uploadToken};let r=await fetch(api+'/media/reserve',{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({purpose,files:fs.map(f=>({type:f.type,size:f.size}))})});let a=await r.json();if(!r.ok||!a.ok)throw Error(a.error||'업로드 예약 실패');let paths=[],sent=0;const total=fs.reduce((n,f)=>n+f.size,0);
 for(let i=0;i<fs.length;i++){
- if((['guestbook','wallpaper','gallery','desktop_file'].includes(purpose))&&token!==uploadToken)throw Error('로그인 상태가 변경되었습니다.');
+ if((['guestbook','wallpaper','gallery','desktop_file','desktop_music'].includes(purpose))&&token!==uploadToken)throw Error('로그인 상태가 변경되었습니다.');
  const url=api+'/media/upload?id='+a.files[i].file_id;
  if(stage){
   const report=bytes=>stage('업로드 중…',total?Math.floor(100*(sent+bytes)/total):null);
@@ -2837,6 +2869,83 @@ async function renderPersonalBook(p,container,more,entry,alive,clearLink){
 }
 
 
+
+let activeMusicPlayer=null;
+const musicRpc=(action,target,fileId=null,payload={})=>rpc('social_desktop_music',{p_action:action,p_token:me?token:null,p_target:target,p_file_id:fileId,p_payload:payload});
+function stopMusicPlayback(){if(activeMusicPlayer){activeMusicPlayer.destroy();activeMusicPlayer=null}}
+function makeMusicPlayer({compact=false,onPrevious=null,onNext=null,onEnded=null,onSelection=null}={}){
+ stopMusicPlayback();
+ const card=E('div',null,'u-music-player'+(compact?' u-profile-music':' u-desktop-music'));
+ const audio=E('audio');audio.preload='none';audio.hidden=true;audio.autoplay=false;
+ try{const stored=localStorage.getItem('u-music-volume');audio.volume=stored!==null&&Number.isFinite(Number(stored))?Math.min(1,Math.max(0,Number(stored))):.4}catch{}
+ const icon=(name)=>{const el=E('span',null,'u-music-icon');const paths={play:'<path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5.5v13M16 5.5v13" stroke-width="3"/>',prev:'<path d="M6 5v14M18 5.5 8 12l10 6.5Z"/>',next:'<path d="M18 5v14M6 5.5 16 12 6 18.5Z"/>',music:'<path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/>'};el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';return el};
+ const text=E('div',null,'u-music-info'),title=E('strong','선택된 음악 없음'),artist=E('small'),head=E('div',null,'u-music-head'),controls=E('div',null,'u-music-controls'),timeline=E('div',null,'u-music-timeline');
+ text.append(title,artist);head.append(icon('music'),text);
+ const mk=(name,label,action)=>{const b=E('button',null,'u-music-control');b.type='button';b.setAttribute('aria-label',label);b.title=label;b.append(icon(name));b.onclick=action;return b};
+ const playBtn=mk('play','재생',()=>{if(busy){release();refresh();return}if(!audio.paused){audio.pause();return}play()});
+ const prev=onPrevious?mk('prev','이전 곡',()=>onPrevious()):null,next=onNext?mk('next','다음 곡',()=>onNext()):null;
+ const elapsed=E('span','0:00'),length=E('span','0:00'),seek=E('input');seek.type='range';seek.min='0';seek.max='1000';seek.value='0';seek.disabled=true;seek.setAttribute('aria-label','재생 위치');
+ seek.oninput=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){try{audio.currentTime=Number(seek.value)*audio.duration/1000}catch{}}};
+ const feedback=E('small',null,'u-music-feedback');feedback.setAttribute('role','status');feedback.hidden=true;
+ const setStatus=m=>{feedback.textContent=m||'';feedback.hidden=!m};
+ if(prev)controls.append(prev);controls.append(playBtn);if(next)controls.append(next);
+ if(compact){head.append(controls);card.append(head)}else{card.append(head,controls)}
+ timeline.append(elapsed,seek,length);card.append(timeline);
+ if(!compact){const options=E('div',null,'u-music-options'),repeat=E('button','반복');repeat.type='button';repeat.setAttribute('aria-pressed','false');repeat.onclick=()=>{audio.loop=!audio.loop;repeat.setAttribute('aria-pressed',String(audio.loop))};const volume=E('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(Math.round(audio.volume*100));volume.setAttribute('aria-label','음량');volume.oninput=()=>{try{audio.volume=Number(volume.value)/100;localStorage.setItem('u-music-volume',String(audio.volume))}catch{}};options.append(repeat,E('span','음량'),volume);card.append(options)}
+ card.append(feedback,audio);
+ let track=null,objectUrl=null,controller=null,generation=0,busy=false,destroyed=false,session=currentMediaToken();
+ const fmt=n=>Number.isFinite(n)&&n>=0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
+ const connected=()=>!destroyed&&card.isConnected&&currentMediaToken()===session;
+ function refresh(){
+  const label=busy?'불러오기 취소':audio.paused?'재생':'일시 정지';
+  playBtn.replaceChildren(icon(busy||!audio.paused?'pause':'play'));playBtn.setAttribute('aria-label',label);playBtn.title=label;playBtn.disabled=!track;
+  if(prev)prev.disabled=!track;if(next)next.disabled=!track;
+  seek.disabled=!Number.isFinite(audio.duration)||!audio.duration;seek.value=String(seek.disabled?0:Math.min(1000,Math.round(audio.currentTime/audio.duration*1000)));elapsed.textContent=fmt(audio.currentTime);length.textContent=fmt(audio.duration);
+ }
+ function release(){
+  generation++;busy=false;controller?.abort();controller=null;audio.pause();audio.removeAttribute('src');audio.load();if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}setStatus('');refresh()
+ }
+ function setTrack(item,autoplay=false){
+  if(destroyed)return Promise.resolve();
+  if(track?.id!==item?.id){release();track=item||null;onSelection?.(track)}
+  else track=item||null;
+  title.textContent=track?.title||'선택된 음악 없음';artist.textContent=track?.artist||'';artist.hidden=!track?.artist;
+  refresh();return autoplay&&track?play():Promise.resolve()
+ }
+ async function play(){
+  if(!track||busy||!connected())return;
+  const target=track,rev=++generation;
+  try{
+   setStatus('');
+   if(!objectUrl){
+    if(!/^[a-f0-9-]{36}$/i.test(target.id||''))throw Error('음악 파일을 확인하지 못했습니다.');
+    busy=true;refresh();setStatus('음악을 불러오는 중…');const ctl=new AbortController();controller=ctl;
+    const response=await fetch(api+'/media/read?id='+encodeURIComponent(target.id),{headers:{Authorization:'Bearer '+session},cache:'no-store',signal:ctl.signal});
+    if(!response.ok)throw Error(response.status===403?'열람할 수 없는 음악입니다.':'음악을 불러오지 못했습니다.');
+    const blob=await response.blob();
+    if(rev!==generation||!connected())return;
+    if(blob.type.split(';')[0]!=='audio/mpeg'||blob.size<=0||blob.size>20000000||(Number(target.size)>0&&blob.size!==Number(target.size)))throw Error('음악 파일을 확인하지 못했습니다.');
+    objectUrl=URL.createObjectURL(blob);audio.src=objectUrl;
+   }
+   if(rev!==generation||!connected())return;
+   busy=false;controller=null;setStatus('');refresh();
+   try{await audio.play()}catch(e){if(rev===generation&&connected())setStatus(e.name==='NotAllowedError'?'재생 버튼을 한 번 더 눌러 주세요.':'음악을 재생하지 못했습니다.')}
+  }catch(e){if(rev===generation&&connected()){release();setStatus(e.message||'음악을 불러오지 못했습니다.')}}
+  finally{if(rev===generation){busy=false;controller=null;refresh()}}
+ }
+ for(const ev of ['play','pause','loadedmetadata','durationchange','timeupdate','seeking'])audio.addEventListener(ev,refresh);
+ audio.addEventListener('ended',()=>{refresh();if(connected())onEnded?.()});
+ audio.addEventListener('error',()=>{if(objectUrl&&connected()&&!busy)setStatus('이 MP3 파일을 재생하지 못했습니다.')});
+ const result={element:card,setTrack,play,stop:release,current:()=>track,destroy:()=>{destroyed=true;release();}};
+ activeMusicPlayer=result;refresh();return result
+}
+function addProfileMusic(box,p,current){
+ musicRpc('featured',p.id).then(result=>{
+  if(current!==seq||!box.isConnected||!result?.track)return;
+  const player=makeMusicPlayer({compact:true});box.append(player.element);player.setTrack(result.track)
+ }).catch(()=>{})
+}
+
 function desktopPanel(p,config,profileArgs){
  const soft=config.theme==='soft',wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date());
@@ -2916,7 +3025,7 @@ function desktopPanel(p,config,profileArgs){
   function gesture(handle,resize){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||win.classList.contains('mini-maximized'))return;const b=screen.getBoundingClientRect(),w=win.getBoundingClientRect();if(!b.width||!b.height)return;e.preventDefault();focus();handle.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,left=(w.left-b.left)/b.width*100,top=(w.top-b.top)/b.height*100,width=w.width/b.width*100,height=w.height/b.height*100,minTop=workspaceBounds().top,maxBottom=workspaceBounds().bottom;screen.classList.add('mini-gesturing');const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-x)/b.width*100,dy=(ev.clientY-y)/b.height*100;if(resize){win.style.width=Math.max(Math.min(mobileLayout()?42:30,99-left),Math.min(99-left,width+dx))+'%';win.style.height=Math.max(Math.min(mobileLayout()?35:28,maxBottom-top),Math.min(maxBottom-top,height+dy))+'%'}else{win.style.left=Math.max(1,Math.min(99-width,left+dx))+'%';win.style.top=Math.max(minTop,Math.min(maxBottom-height,top+dy))+'%'}};const end=ev=>{if(ev.pointerId!==e.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('lostpointercapture',end);screen.classList.remove('mini-gesturing');saveWindow(win)};handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end)})}
   gesture(head,false);gesture(grip,true);
   function minimize(){win.hidden=true;sync()}
-  function close(){task.hidden=true;minimize();win.classList.remove('mini-maximized');maximize.textContent='□';maximize.setAttribute('aria-pressed','false');if(browser&&frame){frame.parentElement.remove();frame=null}}
+  function close(){win._onClose?.();task.hidden=true;minimize();win.classList.remove('mini-maximized');maximize.textContent='□';maximize.setAttribute('aria-pressed','false');if(browser&&frame){frame.parentElement.remove();frame=null}}
   const maximize=button('□',()=>{const expanded=win.classList.toggle('mini-maximized');maximize.textContent=expanded?'▣':'□';maximize.setAttribute('aria-pressed',String(expanded));focus();sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
   for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
   maximize.setAttribute('aria-pressed','false');controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);taskbar.append(task);screen.append(win);
@@ -3039,7 +3148,84 @@ function desktopPanel(p,config,profileArgs){
    const theme=E('select');for(const [k,n] of [['retro','레트로'],['soft','소프트']]){const op=E('option',n);op.value=k;theme.append(op)}theme.value=config.theme;const row=E('div',null,'mini-app-bar');row.append(E('span','테마'),theme,button('적용',async()=>{if(wallBusy||theme.value===config.theme)return;try{await call('social_profile_desktop',{p_action:'save',p_enabled:true,p_name:config.name,p_theme:theme.value});await render()}catch(e){status(feedback,e.message||'저장하지 못했습니다.')}}));app.body.append(row,feedback)
   }drawApp('Settings',app)
  }
- function openMusic(){const app=appWindow('Music',4);if(!app.body.childNodes.length)app.body.append(E('p','등록된 음악이 없습니다.'));drawApp('Music',app)}
+
+ let musicApp=null,musicPlayer=null,musicItems=[],musicBusy=false,musicRequest=0,musicList=null,musicToolbar=null,musicStatus=null;
+ const musicSession=currentMediaToken();
+ const musicAlive=()=>screen.isConnected&&musicSession===currentMediaToken();
+ function moveMusic(delta,ended=false){
+  const index=musicItems.findIndex(x=>x.id===musicPlayer?.current()?.id);if(index<0||!musicItems.length)return;
+  const target=index+delta;if(ended&&target>=musicItems.length)return;
+  return musicPlayer.setTrack(musicItems[(target+musicItems.length)%musicItems.length],true)
+ }
+ async function fetchMusic(){
+  const rev=++musicRequest;const res=await musicRpc('list',p.id);
+  if(rev!==musicRequest||!musicAlive())return;
+  musicItems=Array.isArray(res.tracks)?res.tracks:[];
+  const selected=musicItems.find(m=>m.id===musicPlayer.current()?.id)||musicItems.find(m=>m.featured)||musicItems[0]||null;
+  await musicPlayer.setTrack(selected);drawMusicList()
+ }
+ async function changeMusic(work,feedback=musicStatus){
+  if(musicBusy||!musicAlive()||!own)return false;
+  musicBusy=true;try{await work();if(!musicAlive())return false;await fetchMusic();status(musicStatus,'저장됨');return true}
+  catch(e){if(musicAlive())status(feedback,e.message||'작업하지 못했습니다.');return false}
+  finally{musicBusy=false}
+ }
+ function musicEditor(item,line){
+  const old=line.querySelector('.u-music-edit');if(old){old.remove();return}
+  const form=E('div',null,'u-music-edit'),title=E('input'),artist=E('input'),flag=E('input'),label=E('label'),row=E('div',null,'mini-app-bar'),feedback=E('small',null,'mini-status');
+  title.value=item.title;title.maxLength=120;title.setAttribute('aria-label','곡 이름');artist.value=item.artist||'';artist.maxLength=80;artist.placeholder='아티스트';artist.setAttribute('aria-label','아티스트');flag.type='checkbox';flag.checked=item.public;label.append(flag,document.createTextNode(' 방문자 공개'));
+  row.append(label,button('저장',async()=>{const name=title.value.trim();if(!name)return status(feedback,'곡 이름을 입력해 주세요.');await changeMusic(()=>musicRpc('edit',p.id,item.id,{title:name,artist:artist.value.trim(),public:flag.checked}),feedback)}),button('취소',()=>form.remove()));
+  form.append(title,artist,row);
+  if(item.public){form.append(button(item.featured?'프로필 음악 해제':'프로필 음악으로 설정',()=>changeMusic(()=>musicRpc('feature',p.id,item.id,{active:!item.featured}),feedback)))}
+  form.append(button('곡 삭제',async()=>{if(!confirm('이 곡을 삭제할까요?'))return;if(musicPlayer.current()?.id===item.id)musicPlayer.stop();await changeMusic(()=>musicRpc('delete',p.id,item.id),feedback)}),feedback);
+  line.append(form);title.focus()
+ }
+ function drawMusicList(){
+  if(!musicList)return;musicList.replaceChildren();
+  for(const item of musicItems){
+   const line=E('div',null,'u-music-track'),main=E('button',null,'u-music-track-main');main.type='button';main.setAttribute('aria-label',item.title+' 재생');main.dataset.trackId=item.id;
+   const glyph=E('span','♪','u-music-track-note'),info=E('span',null,'u-music-track-info');info.append(E('strong',item.title));if(item.artist)info.append(E('small',item.artist));main.append(glyph,info);main.onclick=()=>musicPlayer.setTrack(item,true);
+   if(musicPlayer.current()?.id===item.id)main.classList.add('u-selected');line.append(main);
+   if(item.featured)line.append(E('span','프로필','u-music-tag'));else if(own&&!item.public)line.append(E('span','비공개','u-music-tag'));
+   if(own)line.append(button('⋯',()=>musicEditor(item,line),'u-music-more'));musicList.append(line);
+  }
+  if(!musicItems.length)musicList.append(E('p','등록된 음악이 없습니다.','mini-status'));
+ }
+ function addMusicForm(){
+  if(!own||musicBusy)return;const old=musicToolbar.querySelector('.u-music-upload');if(old){old.remove();return}
+  const form=E('div',null,'u-music-upload'),file=E('input'),title=E('input'),artist=E('input'),flag=E('input'),label=E('label'),feedback=E('small',null,'mini-status');
+  file.type='file';file.accept='.mp3,audio/mpeg,audio/mp3';file.setAttribute('aria-label','MP3 파일');title.placeholder='곡 이름';title.maxLength=120;artist.placeholder='아티스트 (선택)';artist.maxLength=80;flag.type='checkbox';label.append(flag,document.createTextNode(' 방문자 공개'));
+  file.onchange=()=>{const f=file.files?.[0];if(f)title.value=f.name.replace(/\.mp3$/i,'').slice(0,120)};
+  const row=E('div',null,'mini-app-bar');
+  row.append(label,button('업로드',async()=>{
+   const chosen=file.files?.[0],name=title.value.trim();
+   if(!chosen||(!/\.mp3$/i.test(chosen.name)&&!['audio/mpeg','audio/mp3'].includes(chosen.type))||chosen.size<1||chosen.size>20000000)return status(feedback,'MP3 파일은 20MB 이하만 가능합니다.');
+   if(!name)return status(feedback,'곡 이름을 입력해 주세요.');
+   if(musicItems.length>=20)return status(feedback,'음악은 최대 20곡입니다.');
+   const uid=me?.id,auth=token;let pendingFile=null;
+   const ok=await changeMusic(async()=>{
+    const normalized=chosen.type==='audio/mpeg'?chosen:new File([chosen],chosen.name,{type:'audio/mpeg',lastModified:chosen.lastModified});
+    const paths=await upload([normalized],'desktop_music',(message,percent)=>status(feedback,message+(percent==null?'':' '+percent+'%')));
+    if(!musicAlive()||uid!==me?.id||auth!==token)throw Error('로그인 상태가 변경되었습니다.');
+    const match=String(paths[0]||'').match(/^desktop_music\/[a-f0-9-]{36}\/([a-f0-9-]{36})$/i);if(!match)throw Error('음악 파일을 확인하지 못했습니다.');
+    pendingFile=match[1];await musicRpc('add',p.id,pendingFile,{title:name,artist:artist.value.trim(),public:flag.checked});
+   },feedback);
+   if(ok)form.remove()
+  }),button('취소',()=>{if(!musicBusy)form.remove()}));
+  form.append(file,title,artist,row,E('small','MP3 최대 20MB · 20곡','mini-status'),feedback);musicToolbar.append(form)
+ }
+ async function openMusic(){
+  const app=appWindow('Music',4);drawApp('Music',app);
+  if(!musicApp){
+   musicApp=app;musicToolbar=E('div',null,'u-music-toolbar');musicList=E('div',null,'u-music-list');musicStatus=E('small',null,'mini-status');
+   musicPlayer=makeMusicPlayer({onPrevious:()=>moveMusic(-1),onNext:()=>moveMusic(1),onEnded:()=>moveMusic(1,true),onSelection:()=>{if(musicList)for(const b of musicList.querySelectorAll('[data-track-id]'))b.classList.toggle('u-selected',b.dataset.trackId===musicPlayer?.current()?.id)}});
+   app.win._onClose=()=>musicPlayer.stop();
+   if(own){const top=E('div',null,'mini-app-bar');top.append(E('span','내 음악'),button('+ 추가',addMusicForm));musicToolbar.append(top)}
+   app.body.append(musicPlayer.element,musicToolbar,musicList,musicStatus);
+  }
+  status(musicStatus,'불러오는 중…');try{await fetchMusic();status(musicStatus,'')}catch(e){status(musicStatus,e.message||'음악을 불러오지 못했습니다.')}
+ }
+
  let photoOffset=0,photoLoaded=false,photoBusy=false;const photoSeen=new Set();
  async function openPhotos(){const app=appWindow('Photos',0);drawApp('Photos',app);if(photoLoaded||photoBusy)return;photoLoaded=true;const grid=E('div',null,'mini-photo-grid'),feedback=E('small',null,'mini-status'),more=button('더 보기',loadPhotos);app.body.append(grid,feedback,more);async function loadPhotos(){if(photoBusy)return;photoBusy=true;more.disabled=true;status(feedback,'불러오는 중…');try{const r=await rpc('social_profile_archive_route',{...profileArgs,p_filter:'photos',p_offset:photoOffset});if(r.profile_route_restricted||r.profile?.can_view_posts===false){app.body.replaceChildren(E('p','열람할 수 없습니다.'));return}const items=rows(r,'posts');for(const item of items){if(item.repost_original||item.deleted||item.author_id&&item.author_id!==p.id)continue;const vids=new Set(item.video_file_ids||[]),paths=(item.media_urls||[]).filter(x=>typeof x==='string'&&!vids.has(x.split('/').pop())&&!/\.(mp4|mov|webm|m4v)(\?|$)/i.test(x)&&!photoSeen.has(x));if(!paths.length)continue;paths.forEach(x=>photoSeen.add(x));const group=E('div');sensitiveAttachments(group,paths,item.sensitive_media,item.preview_file_ids,item.video_file_ids);grid.append(group)}photoOffset+=items.length;photoLoaded=true;more.hidden=!r.has_more;status(feedback,grid.children.length?'':'사진이 없습니다.')}catch(e){status(feedback,e.message||'사진을 불러오지 못했습니다.')}finally{photoBusy=false;more.disabled=false}}await loadPhotos()}
 
@@ -3182,7 +3368,7 @@ async function profile(id){
  }
  const name=E('h2',p.display_name||'익명');name.append(verificationBadge(p));if(p.is_private)name.append(svg('lock'));
  box.append(head,name,E('div','@'+p.handle,'ss-muted'));addText(box,p.bio,p.bio_mentions??null);
- if(p.created_at){const date=new Date(p.created_at);if(!Number.isNaN(date.valueOf())){const meta=E('div',null,'ss-archive-joined');const cal=E('span');cal.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';meta.append(cal.firstChild,document.createTextNode(new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',timeZone:'Asia/Seoul'}).format(date)+' 개설'));box.append(meta)}}box.append(followCounts(p,id));if(desktop?.enabled){const link=button(desktop.name,()=>{const path='u/'+encodeURIComponent(p.handle)+'/desktop';if(matchMedia('(min-width: 768px)').matches){Object.assign(document.createElement('a'),{href:location.pathname+location.search+'#ss/'+path,target:'_blank',rel:'noopener'}).click()}else go(path)},'ss-desktop-link','desktopMonitor');const entry=E('div');entry.append(link);box.append(entry)}if(protectedView)box.append(privateActions);root.append(box);
+ if(p.created_at){const date=new Date(p.created_at);if(!Number.isNaN(date.valueOf())){const meta=E('div',null,'ss-archive-joined');const cal=E('span');cal.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';meta.append(cal.firstChild,document.createTextNode(new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',timeZone:'Asia/Seoul'}).format(date)+' 개설'));box.append(meta)}}box.append(followCounts(p,id));if(desktop?.enabled){const link=button(desktop.name,()=>{const path='u/'+encodeURIComponent(p.handle)+'/desktop';if(matchMedia('(min-width: 768px)').matches){Object.assign(document.createElement('a'),{href:location.pathname+location.search+'#ss/'+path,target:'_blank',rel:'noopener'}).click()}else go(path)},'ss-desktop-link','desktopMonitor');const entry=E('div');entry.append(link);box.append(entry)}if(protectedView)box.append(privateActions);root.append(box);if(desktop?.enabled&&!first.profile_route_restricted&&p.can_view_posts!==false)addProfileMusic(box,p,current);
  if(p.can_view_posts===false){root.append(privateProfileNotice(p));appendOwnerFooter(ownerProfile,id);return}
  const bookAvailable=!first.profile_route_restricted&&(!!me||p.external_scope!=='none');
  const filterbar=E('div',null,'ss-profile-filter ss-profile-four-tabs'+(bookAvailable?' ss-profile-five-tabs':'')),list=E('div'),more=E('div');
@@ -4027,7 +4213,7 @@ function homeComposer(){
  text.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();publish()}});
  box._dispose=()=>files.dispose();sync();return box
 }
-async function render(){recordMemberActivity();root.dataset.composeMentionHandle='';root.dataset.composeMentionId='';root._pullRefresh=null;if(admin&&!me&&!signingOut){try{await ensureOwner()}catch(e){notice(e.message);return}}let current=++seq;pullSearchRefresh=null;root.classList.remove('ss-dm-page','ss-desktop-independent');document.body.classList.remove('ss-desktop-independent-body');clearInterval(dmRefreshTimer);dmRefreshTimer=null;clearInterval(homeRefreshTimer);homeRefreshTimer=null;activePostList=null;activePostContext=null;mediaObserver?.disconnect();if(avatarCacheSession!==(me&&token?token:'0'.repeat(64)))resetAvatarCache();let route=location.hash.match(/^#ss\/([^/]+)(?:\/(.*))?$/);for(let u of urls)URL.revokeObjectURL(u);urls=[];if(location.hash==='#legacy-dm'){const session=anonSessionProvider();guestSignupCodeLink.hidden=!!session;anonSenderModes.hidden=!session;if(anonProfileConsent!==session)setAnonSenderMode();root.hidden=true;archive.hidden=false;el('tab-dm').checked=true;await Promise.all([legacyDMProfile(current),run(thread)()]);if(current===seq){dmRefreshTimer=setInterval(()=>{if(!document.hidden&&location.hash==='#legacy-dm')run(thread)()},20000);if(!me)setTimeout(()=>{if(location.hash==='#legacy-dm')syncDevicePush()},350)}return}if(!route){const fallback=initialSocialRoute(installedWebApp,'');history.replaceState(history.state,'',location.pathname+location.search+fallback);route=fallback.match(/^#ss\/([^/]+)(?:\/(.*))?$/)}root.hidden=false;archive.hidden=true;root.querySelector('.ss-home-composer')?._dispose?.();root.replaceChildren();let [_,page,id]=route;if(page==='settings'){bottom(page);if(!me){const body=settingsPageHead('설정',()=>go('home'));settingsRow(body,'화면 테마',chooseColorTheme,'기기 설정 또는 라이트·다크');body.append(button('로그인하기',()=>login(()=>render()),'ss-menu'));return}if(id&&['account','privacy','community','admin'].includes(id)&&!(id==='admin'&&!admin))renderSettingsGroup(id);else renderSettingsPage();return}if(page==='requests'){bottom(page);try{await followRequestsPage()}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}return}if(page==='follows'||page==='activity'){bottom(page);try{if(page==='activity'&&!me){root.append(button('Access required.',()=>login(()=>render()),'ss-menu'));if(!activeDialog)login(()=>render());return}await (page==='follows'?followsPage(id):reactionPage(id))}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}return}title(({home:'홈',search:'검색',bookmarks:'북마크',notifications:'알림',messages:'쪽지',dm:'쪽지',u:'프로필',p:'게시물',secret:'비밀 게시물'})[page]||'홈');bottom(page);try{if(!me&&page==='messages'){openLegacyDM();return}if(!me&&['notifications','dm'].includes(page)){root.append(E('div','로그인이 필요한 기능입니다.','empty'),button('로그인',()=>login(()=>render()),'ss-menu'));return}if(page==='home'){tabs([['home','전체'],['following','팔로잉']],mode,async m=>{if(m==='following'&&!me){login(()=>{mode=m;return render()});return}mode=m;storage.setItem('ummmoo-feed-mode',m);await render()});root.append(homeComposer());await feed('home',root)}else if(page==='bookmarks')await feed('bookmarks',root);else if(page==='search')await search();else if(page==='u')await profile(id);else if(page==='p')await threadDetail(id,current);else if(page==='secret')await secretDetail(id,current);else if(page==='notifications')await notifications();else if(page==='messages')await messages();else if(page==='dm')await dm(id);else go('home')}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}}
+async function render(){stopMusicPlayback();recordMemberActivity();root.dataset.composeMentionHandle='';root.dataset.composeMentionId='';root._pullRefresh=null;if(admin&&!me&&!signingOut){try{await ensureOwner()}catch(e){notice(e.message);return}}let current=++seq;pullSearchRefresh=null;root.classList.remove('ss-dm-page','ss-desktop-independent');document.body.classList.remove('ss-desktop-independent-body');clearInterval(dmRefreshTimer);dmRefreshTimer=null;clearInterval(homeRefreshTimer);homeRefreshTimer=null;activePostList=null;activePostContext=null;mediaObserver?.disconnect();if(avatarCacheSession!==(me&&token?token:'0'.repeat(64)))resetAvatarCache();let route=location.hash.match(/^#ss\/([^/]+)(?:\/(.*))?$/);for(let u of urls)URL.revokeObjectURL(u);urls=[];if(location.hash==='#legacy-dm'){const session=anonSessionProvider();guestSignupCodeLink.hidden=!!session;anonSenderModes.hidden=!session;if(anonProfileConsent!==session)setAnonSenderMode();root.hidden=true;archive.hidden=false;el('tab-dm').checked=true;await Promise.all([legacyDMProfile(current),run(thread)()]);if(current===seq){dmRefreshTimer=setInterval(()=>{if(!document.hidden&&location.hash==='#legacy-dm')run(thread)()},20000);if(!me)setTimeout(()=>{if(location.hash==='#legacy-dm')syncDevicePush()},350)}return}if(!route){const fallback=initialSocialRoute(installedWebApp,'');history.replaceState(history.state,'',location.pathname+location.search+fallback);route=fallback.match(/^#ss\/([^/]+)(?:\/(.*))?$/)}root.hidden=false;archive.hidden=true;root.querySelector('.ss-home-composer')?._dispose?.();root.replaceChildren();let [_,page,id]=route;if(page==='settings'){bottom(page);if(!me){const body=settingsPageHead('설정',()=>go('home'));settingsRow(body,'화면 테마',chooseColorTheme,'기기 설정 또는 라이트·다크');body.append(button('로그인하기',()=>login(()=>render()),'ss-menu'));return}if(id&&['account','privacy','community','admin'].includes(id)&&!(id==='admin'&&!admin))renderSettingsGroup(id);else renderSettingsPage();return}if(page==='requests'){bottom(page);try{await followRequestsPage()}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}return}if(page==='follows'||page==='activity'){bottom(page);try{if(page==='activity'&&!me){root.append(button('Access required.',()=>login(()=>render()),'ss-menu'));if(!activeDialog)login(()=>render());return}await (page==='follows'?followsPage(id):reactionPage(id))}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}return}title(({home:'홈',search:'검색',bookmarks:'북마크',notifications:'알림',messages:'쪽지',dm:'쪽지',u:'프로필',p:'게시물',secret:'비밀 게시물'})[page]||'홈');bottom(page);try{if(!me&&page==='messages'){openLegacyDM();return}if(!me&&['notifications','dm'].includes(page)){root.append(E('div','로그인이 필요한 기능입니다.','empty'),button('로그인',()=>login(()=>render()),'ss-menu'));return}if(page==='home'){tabs([['home','전체'],['following','팔로잉']],mode,async m=>{if(m==='following'&&!me){login(()=>{mode=m;return render()});return}mode=m;storage.setItem('ummmoo-feed-mode',m);await render()});root.append(homeComposer());await feed('home',root)}else if(page==='bookmarks')await feed('bookmarks',root);else if(page==='search')await search();else if(page==='u')await profile(id);else if(page==='p')await threadDetail(id,current);else if(page==='secret')await secretDetail(id,current);else if(page==='notifications')await notifications();else if(page==='messages')await messages();else if(page==='dm')await dm(id);else go('home')}catch(e){if(seq===current)root.append(E('div',e.message||'불러오지 못했습니다.','empty'))}}
 
 const personalDMLink=archive.querySelector('.ss-legacy-dm-link');if(personalDMLink)personalDMLink.addEventListener('click',e=>{e.preventDefault();requireAuth(async()=>{const r=await rpc('social_profile_archive',{p_token:token,p_handle:'u',p_profile_id:null,p_guest_token:guest,p_filter:'highlights',p_offset:0});if(r.profile.id===me.id)go('messages');else go('dm/'+r.profile.id)}).catch(e=>notice(e.message))});
 async function openPublicAnswers(){
