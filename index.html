@@ -405,6 +405,23 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .panel-dm .dm-public-label{align-self:flex-end;text-align:right;font-size:10px;color:#536471;margin:4px 2px 3px}.panel-dm .dm-public-more{align-self:center;padding:7px 12px;color:#536471;background:none;font-size:11px;border:0}
 .ss-guest-feed-limit{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 15px 30px;color:#536471;font-size:13px;text-align:center}.ss-app button.ss-guest-feed-login{color:var(--ss-blue);font-size:13px;font-weight:600;padding:4px 12px}
 
+
+/* Miniature desktop v2 */
+.ss-desktop-screen{aspect-ratio:17/10;min-height:0;border-radius:3px;box-shadow:none;border:0;container-type:inline-size;background:linear-gradient(#8abbe9,#d5e9fa);font-size:10px}
+.ss-desktop-screen:before,.ss-desktop-screen:after{display:none}
+.ss-desktop-screen.soft{background:#bdcce5}
+.ss-desktop-screen .mini-wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ss-desktop-screen .mini-ui{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ss-desktop-screen .mini-ui text{font-family:Arial,sans-serif}
+.ss-desktop-screen .mini-hit{position:absolute;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0;box-shadow:none!important;cursor:pointer}
+.ss-desktop-screen .mini-hit:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.ss-desktop-screen .mini-window{position:absolute;left:25%;top:23%;width:50%;background:#fff;color:#444;border:1px solid #7890ad;border-radius:4px;box-shadow:2px 3px 8px #0002;overflow:hidden;font-size:clamp(9px,2.4cqw,13px)}
+.ss-desktop-screen .mini-window[hidden]{display:none!important}
+.ss-desktop-screen .mini-window header{display:flex;justify-content:space-between;align-items:center;background:#5589d2;color:white;padding:3px 6px}
+.ss-desktop-screen.soft .mini-window header{background:#e7e7ed;color:#444}
+.ss-desktop-screen .mini-window header button{padding:0 5px!important;min-height:0!important;border:0!important;background:transparent!important;color:inherit!important}
+.ss-desktop-screen .mini-window p{padding:12px;margin:0;text-align:center;color:#68717c}
+
 /* Desktop shell: keep the existing mobile content and window scrolling. */
 .ss-pc-only,.ss-pc-label,.ss-pc-panel{display:none!important}
 @media(max-width:767px){
@@ -2589,10 +2606,23 @@ async function renderPersonalBook(p,container,more,entry,alive,clearLink){
 
 
 function desktopPanel(p,config){
- const wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(config.theme==='soft'?'soft':'retro')),workspace=E('div',null,'ss-desktop-workspace'),win=E('section',null,'ss-desktop-window'),title=E('header',null,'ss-desktop-titlebar'),content=E('div',null,'ss-desktop-content'),bar=E('div',null,'ss-desktop-bar');
- const open=()=>{win.hidden=false},shortcut=button('프로필 카드',open,'ss-desktop-shortcut','desktopMonitor'),close=button('×',()=>{win.hidden=true});close.setAttribute('aria-label','프로필 카드 닫기');
- title.append(E('span',config.name),close);content.append(avatar(p),E('strong',p.display_name||p.handle),E('small','@'+p.handle));if(p.bio)content.append(E('p',p.bio));
- win.append(title,content);workspace.append(shortcut,win);bar.append(button('프로필 카드',open,'','desktopMonitor'),E('small','@'+p.handle));screen.append(workspace,bar);wrap.append(screen);return wrap
+ const soft=config.theme==='soft',wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));
+ const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date());
+ const monitor='<rect width="27" height="20" rx="3" fill="#e8e9e5" stroke="#6d8499"/><rect x="3" y="3" width="21" height="13" rx="1" fill="#7fa9cd"/><path d="M11 20V24H5V26H22V24H16V20" fill="#e8e9e5" stroke="#6d8499"/>';
+ const folder='<path d="M0 3H11L15 7H27V24H0Z" fill="#e6b85f" stroke="#b89a60"/><rect y="9" width="29" height="17" rx="2" fill="#f8dfa0" stroke="#b89a60"/>';
+ const macFolder='<path d="M0 2H9L12 5H23V20H0Z" fill="#6caad7"/><rect y="7" width="24" height="14" rx="2" fill="#9fd0ee"/>';
+ const finder='<rect width="22" height="22" rx="5" fill="#83b9e3"/><path d="M11 1H17Q22 1 22 6V17Q22 22 17 22H11Z" fill="#d8e7f6"/><path d="M6 7V10M16 7V10M6 15Q11 19 16 15" stroke="#436b8e" stroke-width="1.4" fill="none"/>';
+ const music='<rect width="22" height="22" rx="5" fill="#d99ba9"/><path d="M10 15V6L17 4V13" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="7" cy="16" rx="4" ry="2.5" fill="#fff"/><ellipse cx="14" cy="14" rx="4" ry="2.5" fill="#fff"/>';
+ const trash='<rect x="3" y="4" width="16" height="18" rx="3" fill="#d9e0e6" stroke="#9da9b6"/><rect y="2" width="22" height="4" rx="2" fill="#edf1f4"/><path d="M8 9V18M14 9V18" stroke="#b1bbc5"/>';
+ const g=(x,y,body)=>'<g transform="translate('+x+' '+y+') scale(.4)">'+body+'</g>';
+ const t=(x,y,label,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="4.8" '+extra+'>'+label+'</text>';
+ const wall=soft?'<path d="M-30 180Q80 20 180 120T380 30" stroke="#e6dcec" stroke-width="65" fill="none"/><path d="M-20 220Q90 70 200 170T380 70" stroke="#a4b9dc" stroke-width="45" fill="none"/>':'<path d="M0 139Q90 61 210 131T340 111V200H0Z" fill="#a4c985"/><path d="M0 164Q100 125 210 165T340 145V200H0Z" fill="#83b675"/>';
+ const ui=soft?'<rect width="340" height="8" fill="#ffffffb5"/>'+t(6,5.8,'◆　Finder','fill="#444" font-weight="bold"')+t(40,5.8,'File　Edit　View','fill="#555"')+t(334,5.8,clock,'fill="#444" text-anchor="end"')+g(312,19,'<rect width="26" height="22" rx="4" fill="#e5e8ec" stroke="#9da8b5"/><path d="M5 16H21" stroke="#aab3bd"/><circle cx="20" cy="18" r="1.5" fill="#8cb88c"/>')+t(317,34,'Macintosh HD','fill="white" text-anchor="middle"')+'<rect x="142" y="182" width="56" height="14" rx="4" fill="#ffffff77" stroke="#ffffff99" stroke-width=".5"/>'+g(146,184.5,finder)+g(159,184.5,macFolder)+g(172,184.5,music)+g(185,184.5,trash):g(13,10,monitor)+t(18.5,26,'Computer','fill="white" text-anchor="middle"')+g(13,35,folder)+t(18.5,51,'My files','fill="white" text-anchor="middle"')+'<rect y="190" width="340" height="10" fill="#5589d2"/><rect y="190" width="28" height="10" rx="2" fill="#6ba65b"/><text x="14" y="197" text-anchor="middle" font-size="5.8" font-weight="bold" fill="white">start</text>'+t(334,197,clock,'fill="white" text-anchor="end"');
+ screen.innerHTML='<svg class="mini-wall" viewBox="0 0 340 200" aria-hidden="true">'+wall+'</svg><svg class="mini-ui" viewBox="0 0 340 200" aria-hidden="true">'+ui+'</svg>';
+ const win=E('section',null,'mini-window'),head=E('header'),label=E('span'),body=E('p','아직 파일이 없습니다.'),close=button('×',()=>{win.hidden=true});close.setAttribute('aria-label','창 닫기');head.append(label,close);win.append(head,body);win.hidden=true;screen.append(win);
+ function hit(name,x,y,w,h){const el=button('',()=>{label.textContent=name;win.hidden=false},'mini-hit');el.setAttribute('aria-label',name);Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,win)}
+ if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',141,175,15,25);hit('My files',156,175,14,25);hit('Music',170,175,14,25);hit('Trash',184,175,16,25)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('start',0,180,38,20)}
+ wrap.append(screen);return wrap
 }
 async function desktopSettings(parent){
  let original;try{original=await call('social_profile_desktop',{p_action:'get'})}catch{return async()=>{}}
