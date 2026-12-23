@@ -551,17 +551,24 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 @media(max-width:767px){
  .ss-app.ss-desktop-independent{padding-inline:6px!important}
  .ss-desktop-screen{--mini-work-top:15%;--mini-work-bottom:89%}
- .ss-desktop-screen .mini-window{font-size:11px}
- .ss-desktop-screen .mini-window>header{min-height:26px;padding:2px 5px}
- .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:22px;height:22px}
- .ss-desktop-screen .mini-resize{width:21px;height:21px}
- .ss-desktop-screen .mini-taskbar,.ss-desktop-screen.soft .mini-taskbar{height:18px}
- .ss-desktop-screen .mini-taskbar .mini-task{min-width:47px;font-size:9px!important;padding-inline:3px!important}
- .ss-desktop-screen .mini-app-content{gap:4px;padding:4px}
+ .ss-desktop-screen .mini-window{font-size:8px}
+ .ss-desktop-screen .mini-window>header{min-height:14px;padding:1px 3px}
+ .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:11px;height:11px}
+ .ss-desktop-screen .mini-resize{width:10px;height:10px}
+ .ss-desktop-screen .mini-taskbar,.ss-desktop-screen.soft .mini-taskbar{height:10px}
+ .ss-desktop-screen .mini-taskbar .mini-task{min-width:26px;font-size:7px!important;padding-inline:2px!important}
+ .ss-desktop-screen .mini-app-content{gap:2px;padding:2px}
  .ss-desktop-screen .mini-gallery-finder,.ss-desktop-screen .mini-gallery-viewer{padding:0}
- .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:4px!important}
- .ss-desktop-screen .mini-browser-toolbar{padding:2px;font-size:10px}
- .ss-desktop-screen .mini-browser-toolbar button{padding:4px!important}
+ .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:1px 3px!important}
+ .ss-desktop-screen .mini-browser-toolbar{padding:1px;font-size:8px}
+ .ss-desktop-screen .mini-browser-toolbar button{padding:1px 3px!important}
+ .ss-desktop-screen.soft .mini-window .mini-controls button{width:9px;height:9px}
+ .ss-desktop-screen .mini-controls{gap:1px}
+ .ss-desktop-screen .mini-gallery-toolbar,.ss-desktop-screen .mini-gallery-manage,.ss-desktop-screen .mini-gallery-viewer .mini-app-bar,.ss-desktop-screen .mini-gallery-viewer .mini-gallery-options{padding:2px 3px}
+ .ss-desktop-screen .mini-gallery-main{padding:3px}
+ .ss-desktop-screen .mini-gallery-grid{gap:3px}
+ .ss-desktop-screen .mini-gallery-footer{padding:1px}
+ .ss-desktop-screen .mini-app-content textarea{padding:2px!important}
 }
 /* The SNS inside a small window remains scrollable; the outer desktop never changes shape. */
 @media(max-height:260px){
