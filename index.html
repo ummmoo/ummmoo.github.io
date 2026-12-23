@@ -2686,11 +2686,11 @@ function desktopPanel(p,config){
  const files=makeWindow(),browser=makeWindow(true);
  const fileMenu=E('div',soft?'‹　›　　View':'File　 Edit　 View','mini-menu'),fileContent=E('div',null,'mini-files'),side=E('div',soft?'Desktop':'Folders','mini-sidebar'),message=E('p','아직 파일이 없습니다.');fileContent.append(side,message);files.win.append(fileMenu,fileContent);
  const toolbar=E('div',null,'mini-browser-toolbar'),address=E('div','ummmoo.github.io','mini-browser-address');
- const browserHome=button('⌂',()=>{if(frame)frame.src=homeUrl}),reload=button('⟳',()=>{if(frame){try{frame.contentWindow.location.reload()}catch{frame.src=homeUrl}}}),external=button('↗',()=>window.open(homeUrl,'_blank','noopener'));
+ const browserHome=button('⌂',()=>{if(frame)frame.src=homeUrl}),reload=button('⟳',()=>{if(frame){try{frame.contentWindow.location.reload()}catch{frame.src=homeUrl}}}),external=button('↗',()=>Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click());
  for(const [el,name] of [[browserHome,'홈'],[reload,'새로고침'],[external,'일반 브라우저에서 열기']]){el.title=name;el.setAttribute('aria-label',name)}
  toolbar.append(browserHome,reload,address,external);browser.win.append(toolbar);
  function openBrowser(){
-  if(embedded){window.open(homeUrl,'_blank','noopener');return}
+  if(embedded){Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click();return}
   browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
   if(!frame){frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;browser.win.append(frame)}
   browser.show()
@@ -2736,7 +2736,7 @@ async function profile(id){
  }
  const name=E('h2',p.display_name||'익명');name.append(verificationBadge(p));if(p.is_private)name.append(svg('lock'));
  box.append(head,name,E('div','@'+p.handle,'ss-muted'));addText(box,p.bio,p.bio_mentions??null);
- if(p.created_at){const date=new Date(p.created_at);if(!Number.isNaN(date.valueOf())){const meta=E('div',null,'ss-archive-joined');const cal=E('span');cal.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';meta.append(cal.firstChild,document.createTextNode(new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',timeZone:'Asia/Seoul'}).format(date)+' 개설'));box.append(meta)}}box.append(followCounts(p,id));if(desktop?.enabled){const link=button(desktop.name,()=>{const path='u/'+encodeURIComponent(p.handle)+'/desktop';if(matchMedia('(min-width: 768px)').matches){window.open(location.pathname+location.search+'#ss/'+path,'_blank','noopener')}else go(path)},'ss-desktop-link','desktopMonitor');const entry=E('div');entry.append(link);box.append(entry)}if(protectedView)box.append(privateActions);root.append(box);
+ if(p.created_at){const date=new Date(p.created_at);if(!Number.isNaN(date.valueOf())){const meta=E('div',null,'ss-archive-joined');const cal=E('span');cal.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';meta.append(cal.firstChild,document.createTextNode(new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',timeZone:'Asia/Seoul'}).format(date)+' 개설'));box.append(meta)}}box.append(followCounts(p,id));if(desktop?.enabled){const link=button(desktop.name,()=>{const path='u/'+encodeURIComponent(p.handle)+'/desktop';if(matchMedia('(min-width: 768px)').matches){Object.assign(document.createElement('a'),{href:location.pathname+location.search+'#ss/'+path,target:'_blank',rel:'noopener'}).click()}else go(path)},'ss-desktop-link','desktopMonitor');const entry=E('div');entry.append(link);box.append(entry)}if(protectedView)box.append(privateActions);root.append(box);
  if(p.can_view_posts===false){root.append(privateProfileNotice(p));appendOwnerFooter(ownerProfile,id);return}
  const bookAvailable=!first.profile_route_restricted&&(!!me||p.external_scope!=='none');
  const filterbar=E('div',null,'ss-profile-filter ss-profile-four-tabs'+(bookAvailable?' ss-profile-five-tabs':'')),list=E('div'),more=E('div');
