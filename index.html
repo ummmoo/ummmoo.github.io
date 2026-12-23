@@ -846,19 +846,29 @@ body.ss-dark .ss-route-dummy i,body.ss-dark .ss-route-dummy b,body.ss-dark .ss-r
 .ss-pbook-doodle-widths .ss-pbook-action[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
 .ss-pbook-doodle-controls .ss-pbook-action{min-height:28px}
 </style><style id="ss-secret-compose-style">
-.ss-secret-compose .ss-dbody{display:grid;gap:12px;align-content:start}
+.ss-dialog.ss-secret-compose[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(82dvh,640px);padding:0}
+.ss-dialog.ss-secret-compose .ss-dhead{flex:none;position:relative;top:auto}
+.ss-dialog.ss-secret-compose .ss-dbody{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:0;gap:0;overflow:hidden}
+.ss-secret-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:16px 18px}
+.ss-secret-fields>*{min-width:0}
+.ss-secret-footer{flex:none;padding:10px 18px 14px;border-top:1px solid #eff1f2}
+body.ss-dark .ss-secret-footer{border-color:#2f3b45}
 .ss-secret-compose .ss-secret-text{min-height:88px;resize:vertical;margin:0}
 .ss-secret-compose [hidden]{display:none!important}
-.ss-secret-options{display:grid;gap:4px}
-.ss-secret-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:9px 10px;border:1px solid #e6e8eb;border-radius:10px;cursor:pointer}
-.ss-secret-option span{display:grid;gap:3px}.ss-secret-option small{color:#657786;font-size:12px}.ss-secret-option input,.ss-secret-default input{width:18px;height:18px;accent-color:#1d9bf0;margin:0}
-.ss-secret-section{display:grid;gap:9px}.ss-secret-search{display:flex;gap:8px}.ss-secret-search input{min-width:0;flex:1}
+.ss-secret-options{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.ss-secret-option{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:62px;padding:10px 12px;border:1px solid #e6e8eb;border-radius:10px;cursor:pointer}
+.ss-secret-option span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;word-break:keep-all}.ss-secret-option small{color:#657786;font-size:12px;line-height:1.4}
+.ss-dialog.ss-secret-compose .ss-secret-option input[type=radio],.ss-dialog.ss-secret-compose .ss-secret-default input[type=checkbox]{appearance:auto;-webkit-appearance:auto;box-sizing:border-box;width:18px;height:18px;min-width:18px;max-width:18px;flex:none;margin:0;padding:0;border:0;background:transparent;accent-color:#1d9bf0;cursor:pointer;justify-self:end}
+body.ss-dark .ss-dialog.ss-secret-compose .ss-secret-option input[type=radio]{color-scheme:dark;background:transparent!important}
+.ss-secret-option:has(input:checked){border-color:#1d9bf0}
+body.ss-dark .ss-secret-option:has(input:checked){border-color:#1d9bf0}
+.ss-secret-section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}.ss-secret-search{display:flex;gap:8px;min-width:0}.ss-dialog.ss-secret-compose .ss-secret-search input{min-width:0;flex:1;width:0}.ss-secret-search button{flex:none}
 .ss-secret-chips,.ss-secret-results{display:flex;flex-wrap:wrap;gap:6px}.ss-secret-person{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:inherit;border:1px solid #e6e8eb;border-radius:10px;padding:8px}
 .ss-secret-person .ss-avatar{width:28px;height:28px;flex:none}.ss-secret-chip,.ss-secret-small{border:1px solid #d8e1e7;border-radius:20px;background:transparent;color:inherit;padding:7px 12px;font-size:13px;white-space:nowrap}
 .ss-secret-default{display:flex;gap:8px;align-items:center;font-size:14px}.ss-secret-link,.ss-secret-entry{background:transparent;border:0;color:#1d9bf0;text-align:left;padding:6px 0;font-size:13px;cursor:pointer}
-.ss-secret-compose .ss-secret-publish{width:100%;min-height:44px;margin-top:4px;border-radius:24px}
+.ss-dialog.ss-secret-compose .ss-secret-publish{width:100%;min-height:44px;margin:0;border-radius:24px!important}
 body.ss-dark .ss-secret-option,body.ss-dark .ss-secret-person,body.ss-dark .ss-secret-small,body.ss-dark .ss-secret-chip{border-color:#3b4b59}body.ss-dark .ss-secret-option small{color:#9aa8b4}
-@media(max-width:767px){.ss-secret-compose{max-height:88dvh}.ss-secret-compose .ss-dbody{padding-bottom:24px}}
+@media(max-width:767px){.ss-dialog.ss-secret-compose[open]{width:100%;max-width:none;max-height:88dvh}.ss-dialog.ss-secret-compose .ss-dhead{padding:12px 18px}.ss-secret-fields{padding:14px 18px}.ss-secret-footer{padding:10px 18px max(12px,env(safe-area-inset-bottom))}}
 </style><style id="ss-secret-card-style">
 .ss-secret-card .ss-secret-kind{display:flex;align-items:center;gap:5px;color:#687988;font-size:12px;font-weight:600;margin:4px 0 8px}
 .ss-secret-kind svg,.ss-secret-locked-copy svg{width:15px;height:15px}
@@ -1925,7 +1935,7 @@ function secretComposer(initial='',onPosted=()=>{},parent=null,edit=null){
  const count=E('small',text.value.length+'/280','ss-compose-count');text.oninput=()=>count.textContent=text.value.length+'/280';
  const group=E('div',null,'ss-secret-options'),people=E('div',null,'ss-secret-section'),password=E('div',null,'ss-secret-section'),visibility=E('div',null,'ss-secret-section');
  const locked=privacyToggle(visibility,'잠긴 게시물 표시','열람 권한이 없는 사람에게 게시물의 존재만 보여 줍니다.',!!edit?.show_locked);
- const error=E('p',null,'ss-save-error');error.hidden=true;error.setAttribute('role','alert');const showError=e=>{error.textContent=e.message||'요청을 완료하지 못했습니다.';error.hidden=false};
+ const error=E('p',null,'ss-save-error');error.hidden=true;error.setAttribute('role','alert');const showError=e=>{error.textContent=e.message||'요청을 완료하지 못했습니다.';error.hidden=false;error.scrollIntoView({block:'nearest'})};
  const chips=E('div',null,'ss-secret-chips'),searchRow=E('div',null,'ss-secret-search'),q=E('input'),results=E('div',null,'ss-secret-results');q.type='search';q.placeholder='아이디 검색';q.autocomplete='off';q.setAttribute('aria-label','열람할 이용자 검색');
  function draw(){chips.replaceChildren();for(const [id,u] of selected){const chip=button('@'+u.handle+' ×',()=>{selected.delete(id);draw()},'ss-secret-chip');chip.setAttribute('aria-label','@'+u.handle+' 선택 해제');chips.append(chip)}}
  async function searchUsers(){const query=q.value.trim().replace(/^@/,'');const seq=++searchSeq;results.replaceChildren();if(!query)return;results.append(E('small','검색 중…','ss-muted'));try{const users=rows(await call('social_search_users',{p_query:query,p_offset:0}));if(seq!==searchSeq||!valid())return;results.replaceChildren();const filtered=users.filter(u=>u.id&&u.id!==account&&u.handle).slice(0,12);if(!filtered.length)results.append(E('small','검색 결과가 없습니다.','ss-muted'));for(const u of filtered){const item=button('',()=>{if(selected.size>=200&&!selected.has(u.id))throw Error('최대 200명까지 선택할 수 있습니다.');selected.set(u.id,u);draw()},'ss-secret-person');item.append(avatar(u),E('span',(u.display_name||u.handle)+' @'+u.handle));results.append(item)}}catch(e){if(seq===searchSeq&&valid())results.replaceChildren(E('small',e.message||'검색하지 못했습니다.','ss-muted'))}}
@@ -1945,7 +1955,7 @@ function secretComposer(initial='',onPosted=()=>{},parent=null,edit=null){
  for(const [v,name,desc] of [['followers','팔로워만','나를 팔로우하는 이용자'],['selected','특정 이용자','내가 선택한 이용자'],['password','암호로 보호','암호를 아는 사람'],['self','나만 보기','다른 사람에게 표시되지 않음']]){const row=E('label',null,'ss-secret-option'),radio=E('input'),copy=E('span');radio.type='radio';radio.name='secret-mode';radio.value=v;radio.checked=mode===v;copy.append(E('strong',name),E('small',desc));row.append(copy,radio);radio.onchange=()=>{if(radio.checked){mode=v;error.hidden=true;sync()}};group.append(row)}
  sync();p.body.append(text,count,E('small','비밀 게시물은 텍스트만 지원하며 임시 보관함에 저장되지 않습니다.','ss-muted'),E('strong','공개 범위'),group,people,password,visibility,error);
  const submit=button(edit?'수정 저장':'비밀 게시물 작성',async()=>{error.hidden=true;try{if(!valid())throw Error('계정이 바뀌었습니다. 작성창을 다시 열어 주세요.');const content=text.value.trim();if(!content)throw Error('내용을 입력해 주세요.');if(mode==='selected'&&!selected.size)throw Error('열람할 이용자를 선택해 주세요.');if(mode==='password'&&!useDefault.checked&&(pwd.value||edit?.mode!=='password'))check(pwd.value);const args={p_action:edit?'edit':'create',p_post_id:edit?.id||null,p_mode:mode,p_content:content,p_show_locked:mode!=='self'&&locked.checked,p_audience:mode==='selected'?[...selected.keys()]:null,p_use_default:mode==='password'&&useDefault.checked,p_password:mode==='password'&&!useDefault.checked?(pwd.value||null):null};busy=true;p.d.querySelector('.ss-close').disabled=true;for(const control of p.body.querySelectorAll('input,textarea,button'))control.dataset.ssWasDisabled=control.disabled?'1':'0',control.disabled=true;const result=await call('social_secret_post_rpc',args);pwd.value='';defaultPwd.value='';text.value='';p.d.close();notice(edit?'비밀 게시물을 수정했습니다.':'비밀 게시물을 작성했습니다.');try{await onPosted(result?.post)}catch{}}catch(e){if(p.d.open)showError(e)}finally{busy=false;if(p.d.open&&location.hash!==origin)p.d.close();const close=p.d.querySelector('.ss-close');if(close)close.disabled=false;for(const control of p.body.querySelectorAll('[data-ss-was-disabled]')){control.disabled=control.dataset.ssWasDisabled==='1';delete control.dataset.ssWasDisabled}}},'ss-primary ss-secret-publish');
- const routeClose=()=>{if(p.d.open&&!busy)p.d.close()};window.addEventListener('hashchange',routeClose);p.d.addEventListener('close',()=>window.removeEventListener('hashchange',routeClose),{once:true});p.body.append(submit);p.d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});parent?.addEventListener('close',()=>{if(p.d.open&&!busy)p.d.close()},{once:true});p.d.addEventListener('close',()=>{text.value='';pwd.value='';defaultPwd.value='';searchSeq++},{once:true});p.d.showModal();
+ const routeClose=()=>{if(p.d.open&&!busy)p.d.close()};window.addEventListener('hashchange',routeClose);p.d.addEventListener('close',()=>window.removeEventListener('hashchange',routeClose),{once:true});const fields=E('div',null,'ss-secret-fields'),footer=E('div',null,'ss-secret-footer');fields.append(...p.body.childNodes);footer.append(submit);p.body.append(fields,footer);p.d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});parent?.addEventListener('close',()=>{if(p.d.open&&!busy)p.d.close()},{once:true});p.d.addEventListener('close',()=>{text.value='';pwd.value='';defaultPwd.value='';searchSeq++},{once:true});p.d.showModal();
  call('social_secret_post_rpc',{p_action:'default_status'}).then(r=>{if(valid()){hasDefault=!!r.has_default;syncDefault()}}).catch(()=>{if(valid())status.textContent='기본 암호를 확인하지 못했습니다.'});
 }
 function replyAudiencePicker(value='all',onApply=()=>{}){
