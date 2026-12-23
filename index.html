@@ -551,6 +551,21 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-gallery-layout{min-height:0}
 .ss-desktop-screen .mini-gallery-viewer .mini-gallery-original{min-height:48px}
 .ss-desktop-screen .mini-taskbar{z-index:2}
+@media(min-width:768px){
+ .ss-desktop-screen .mini-window{font-size:clamp(7px,1.24cqw,11px)}
+ .ss-desktop-screen .mini-window>header{min-height:19px;padding:1px 3px}
+ .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:16px;height:16px}
+ .ss-desktop-screen .mini-resize{width:11px;height:11px}
+ .ss-desktop-screen .mini-app-content{gap:5px;padding:5px}
+ .ss-desktop-screen .mini-gallery-finder,.ss-desktop-screen .mini-gallery-viewer{padding:0}
+ .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select,.ss-desktop-screen .mini-app-content textarea{padding:2px 4px!important}
+ .ss-desktop-screen .mini-browser-toolbar{padding:2px;gap:2px}
+ .ss-desktop-screen .mini-browser-toolbar button{padding:2px!important}
+ .ss-desktop-screen .mini-gallery-toolbar,.ss-desktop-screen .mini-gallery-manage,.ss-desktop-screen .mini-gallery-viewer .mini-app-bar,.ss-desktop-screen .mini-gallery-viewer .mini-gallery-options{padding:4px 5px}
+ .ss-desktop-screen .mini-gallery-main{padding:8px}
+ .ss-desktop-screen .mini-gallery-grid{gap:8px 6px}
+ .ss-desktop-screen .mini-gallery-footer{padding:2px}
+}
 @media(max-width:767px){
  .ss-app.ss-desktop-independent{padding-inline:6px!important}
  .ss-desktop-screen{--mini-work-top:15%;--mini-work-bottom:89%}
