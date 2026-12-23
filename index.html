@@ -852,7 +852,17 @@ body.ss-dark .ss-route-dummy i,body.ss-dark .ss-route-dummy b,body.ss-dark .ss-r
 .ss-pbook-doodle-palette{width:100%;gap:8px}
 .ss-pbook-doodle-swatch{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--swatch)!important;box-shadow:inset 0 0 0 1px #0001}
 .ss-pbook-doodle-swatch[aria-pressed=true]{outline:2px solid var(--muted);outline-offset:2px}
-.ss-pbook-doodle-widths .ss-pbook-action[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+.ss-pbook-doodle-widths{width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ss-pbook-doodle-widths .ss-pbook-action[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px;color:var(--text);font-weight:700}
+.ss-pbook-doodle-size{display:flex;align-items:center;gap:8px;flex:1 1 160px;min-width:0;max-width:240px}
+.ss-pbook-doodle-size input[type=range]{width:100%;min-width:0;accent-color:#1d9bf0;cursor:pointer}
+.ss-pbook-doodle-size output{min-width:38px;text-align:right;white-space:nowrap;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ss-pbook-doodle-colorwheel{position:relative;flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(#ef4b4b,#eeb434,#6fc15c,#45c7c4,#5278e8,#ad56ce,#ef4b4b);box-shadow:inset 0 0 0 1px #0001;cursor:pointer}
+.ss-pbook-doodle-colorwheel input[type=color]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.ss-pbook-doodle-colorwheel:focus-within,.ss-pbook-doodle-colorwheel[data-active=true]{outline:2px solid var(--muted);outline-offset:2px}
+.ss-pbook-doodle-size-dot{display:grid;place-items:center;width:24px;height:24px;flex:none}
+.ss-pbook-doodle-size-dot::after{content:'';width:var(--tip,4px);height:var(--tip,4px);border-radius:50%;background:var(--tip-color,#252525);border:1px solid #8884}
+.ss-pbook-doodle-commands{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
 .ss-pbook-doodle-controls .ss-pbook-action{min-height:28px}
 </style><style id="ss-secret-compose-style">
 .ss-dialog.ss-secret-compose[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(82dvh,640px);padding:0}
@@ -2352,24 +2362,31 @@ async function copyPersonalBookLink(p,entry=''){
 }
 function personalBookIcon(){const el=E('span');el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6m-6 4h6m-6 4h4"/></svg>';return el.firstChild}
 
-const personalDoodleColors=[['#252525','검정'],['#517bbd','파랑'],['#d76d91','분홍'],['#7f69b8','보라'],['#42977a','초록'],['#e9a63f','주황'],['#ffffff','지우개']];
+const personalDoodleColors=[['#252525','검정'],['#517bbd','파랑'],['#d76d91','분홍'],['#7f69b8','보라'],['#42977a','초록'],['#e9a63f','주황'],['#ffffff','흰색']];
 function personalDoodleCanvas(strokes,editable=false){
  const canvas=E('canvas',null,'ss-pbook-doodle'+(editable?' ss-pbook-doodle-edit':''));canvas.width=720;canvas.height=360;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',editable?'낙서 그리는 영역':'방명록 낙서');const c=canvas.getContext('2d');
- function paint(){c.fillStyle='#fff';c.fillRect(0,0,720,360);for(const st of strokes){if(!st?.p?.length||!personalDoodleColors.some(x=>x[0]===st.c))continue;c.strokeStyle=c.fillStyle=st.c;c.lineWidth=Number(st.w)*2;c.lineCap='round';c.lineJoin='round';c.beginPath();const point=st.p[0];c.moveTo(point[0]*.72,point[1]*.36);for(const pt of st.p.slice(1))c.lineTo(pt[0]*.72,pt[1]*.36);if(st.p.length===1){c.arc(point[0]*.72,point[1]*.36,c.lineWidth/2,0,Math.PI*2);c.fill()}else c.stroke()}}
+ function paint(){c.fillStyle='#fff';c.fillRect(0,0,720,360);for(const st of strokes){if(!st?.p?.length||!/^#[0-9a-f]{6}$/i.test(st.c)||!Number.isInteger(Number(st.w))||Number(st.w)<1||Number(st.w)>40)continue;c.strokeStyle=c.fillStyle=st.c;c.lineWidth=Number(st.w)*2;c.lineCap='round';c.lineJoin='round';c.beginPath();const point=st.p[0];c.moveTo(point[0]*.72,point[1]*.36);for(const pt of st.p.slice(1))c.lineTo(pt[0]*.72,pt[1]*.36);if(st.p.length===1){c.arc(point[0]*.72,point[1]*.36,c.lineWidth/2,0,Math.PI*2);c.fill()}else c.stroke()}}
  paint();return {canvas,paint}
 }
 function personalBookDoodleEditor(parent){
- const strokes=[],panel=E('section',null,'ss-pbook-doodle-panel');panel.hidden=true;const {canvas,paint}=personalDoodleCanvas(strokes,true);let color='#252525',width=6,active=null,count=0;
+ const strokes=[],panel=E('section',null,'ss-pbook-doodle-panel');panel.hidden=true;const {canvas,paint}=personalDoodleCanvas(strokes,true);let color='#252525',tool='pen',penWidth=3,eraserWidth=8,active=null,count=0;
  const controls=E('div',null,'ss-pbook-doodle-controls'),palette=E('div',null,'ss-pbook-doodle-palette');palette.setAttribute('aria-label','펜 색상');
- for(const [c,label] of personalDoodleColors){const b=button('',()=>{color=c;for(const x of palette.children)x.setAttribute('aria-pressed',String(x.dataset.color===color))},'ss-pbook-doodle-swatch');b.dataset.color=c;b.style.setProperty('--swatch',c);b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed',String(c===color));palette.append(b)}
- const widths=E('div',null,'ss-pbook-doodle-widths');for(const [w,label] of [[3,'가는 펜'],[6,'펜'],[12,'굵은 펜']]){const b=button(label,()=>{width=w;for(const x of widths.children)x.setAttribute('aria-pressed',String(Number(x.dataset.width)===width))},'ss-pbook-action');b.dataset.width=w;b.setAttribute('aria-pressed',String(width===w));widths.append(b)}
- const undo=button('되돌리기',()=>{const last=strokes.pop();count-=last?.p?.length||0;paint();update()},'ss-pbook-action'),clear=button('지우기',()=>{strokes.length=0;count=0;paint();update()},'ss-pbook-action'),open=button('낙서 그리기',()=>{panel.hidden=!panel.hidden;update()},'ss-pbook-action');
+ const widths=E('div',null,'ss-pbook-doodle-widths'),size=E('label',null,'ss-pbook-doodle-size'),dot=E('span',null,'ss-pbook-doodle-size-dot'),range=E('input'),value=E('output');
+ range.type='range';range.min='1';range.step='1';dot.setAttribute('aria-hidden','true');
+ const colorWheel=E('label',null,'ss-pbook-doodle-colorwheel'),custom=E('input');custom.type='color';custom.value=color;custom.title='사용자 지정 색상';custom.setAttribute('aria-label','사용자 지정 색상');colorWheel.append(custom);
+ const pen=button('펜',()=>{tool='pen';syncTool()},'ss-pbook-action'),eraser=button('지우개',()=>{tool='eraser';syncTool()},'ss-pbook-action');
+ function syncTool(){const isEraser=tool==='eraser',w=isEraser?eraserWidth:penWidth;pen.setAttribute('aria-pressed',String(!isEraser));eraser.setAttribute('aria-pressed',String(isEraser));range.max=isEraser?'40':'24';range.value=String(w);range.setAttribute('aria-label',isEraser?'지우개 크기':'펜 크기');value.textContent=String(w);dot.style.setProperty('--tip',Math.min(22,Math.max(2,w))+'px');dot.style.setProperty('--tip-color',isEraser?'#ffffff':color);for(const x of palette.querySelectorAll('.ss-pbook-doodle-swatch'))x.setAttribute('aria-pressed',String(!isEraser&&x.dataset.color===color));colorWheel.dataset.active=String(!isEraser&&!personalDoodleColors.some(x=>x[0]===color))}
+ range.oninput=()=>{const w=Number(range.value);if(tool==='eraser')eraserWidth=w;else penWidth=w;syncTool()};
+ for(const [c,label] of personalDoodleColors){const b=button('',()=>{color=c;custom.value=c;tool='pen';syncTool()},'ss-pbook-doodle-swatch');b.dataset.color=c;b.style.setProperty('--swatch',c);b.setAttribute('aria-label',label);b.title=label;palette.append(b)}
+ custom.oninput=custom.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(custom.value)){color=custom.value.toLowerCase();tool='pen';syncTool()}};
+ palette.append(colorWheel);size.append(dot,range,value);widths.append(pen,eraser,size);
+ const commands=E('div',null,'ss-pbook-doodle-commands'),undo=button('되돌리기',()=>{const last=strokes.pop();count-=last?.p?.length||0;paint();update()},'ss-pbook-action'),clear=button('전체 지우기',()=>{if(!strokes.length||!confirm('낙서를 모두 지울까요?'))return;strokes.length=0;count=0;paint();update()},'ss-pbook-action'),open=button('낙서 그리기',()=>{panel.hidden=!panel.hidden;update()},'ss-pbook-action');commands.append(undo,clear);syncTool();
  const status=E('small',null,'ss-muted');function update(){open.textContent=panel.hidden?(strokes.length?'낙서 수정':'낙서 그리기'):'낙서 접기';undo.disabled=clear.disabled=!strokes.length;status.textContent=count>=1800||strokes.length>=80?'그리기 한도에 도달했습니다. 되돌리거나 지워 주세요.':''}
  const point=e=>{const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1000,Math.round((e.clientX-r.left)*1000/r.width))),Math.max(0,Math.min(1000,Math.round((e.clientY-r.top)*1000/r.height)))]};
- canvas.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0||count>=1800||strokes.length>=80)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);active=e.pointerId;strokes.push({c:color,w:width,p:[point(e)]});count++;paint();update()});
+ canvas.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0||count>=1800||strokes.length>=80)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);active=e.pointerId;strokes.push({c:tool==='eraser'?'#ffffff':color,w:tool==='eraser'?eraserWidth:penWidth,p:[point(e)]});count++;paint();update()});
  canvas.addEventListener('pointermove',e=>{if(active!==e.pointerId||count>=1800)return;const stroke=strokes[strokes.length-1];if(!stroke||stroke.p.length>=1200)return;const pt=point(e),last=stroke.p[stroke.p.length-1];if(Math.abs(pt[0]-last[0])+Math.abs(pt[1]-last[1])<4)return;stroke.p.push(pt);count++;paint();update()});
  const finish=e=>{if(e.pointerId===active){active=null;update()}};canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',finish);
- controls.append(palette,widths,undo,clear);panel.append(controls,canvas,status);parent.append(open,panel);update();return ()=>strokes.length?strokes:null;
+ controls.append(palette,widths,commands);panel.append(controls,canvas,status);parent.append(open,panel);update();return ()=>strokes.length?strokes:null;
 }
 function personalBookReport(p,item){
  const {d,body}=dialog('방명록 신고');body.append(E('p','신고한 글과 낙서, 신고 사유 및 신고자 정보가 관리자에게 전달됩니다. 작성자에게는 알림이 가지 않습니다.','ss-muted'));
