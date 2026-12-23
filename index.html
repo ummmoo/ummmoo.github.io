@@ -2447,7 +2447,7 @@ async function postPrivacy(p){
 async function dmScopeSettings(back=null){const {d,body}=settingsPanel('쪽지 설정',back);const [r,ip]=await Promise.all([call('social_dm_scope'),call('social_interaction_preferences')]);if(!d.open)return;body.append(E('div','쪽지 수신 범위','ss-policy-heading'),E('p','쪽지에 적용됩니다. 기존 대화 기록은 유지됩니다.','ss-muted'));const group=E('div',null,'ss-policy-radio'),inputs=[];for(const [v,t] of [['all','모든 회원'],['following','내가 팔로우하는 사람'],['none','수신 안 함']]){const l=E('label'),i=E('input');i.type='radio';i.name='dm-scope';i.value=v;i.checked=r.scope===v;inputs.push(i);l.append(i,E('span',t));group.append(l)}body.append(group);const receipt=privacyToggle(body,'읽음 확인','끄면 서로의 읽음 상태를 확인할 수 없습니다.',ip.read_receipts);body.append(button('저장',async()=>{await call('social_dm_scope',{p_scope:inputs.find(i=>i.checked)?.value||'all'});await call('social_interaction_preferences',{p_read_receipts:receipt.checked});d.close()},'ss-primary'))}
 async function privacySettings(){
  const {d,body}=dialog('개인정보 보호');const p=await call('social_privacy_options');if(!d.open)return;
- const priv=privacyToggle(body,'비공개 계정','사이트에서는 승인된 팔로워만 게시물을 열람할 수 있으며, 관리자도 팔로우 승인이 필요합니다.',p.is_private);body.append(E('p','단, 신고·제보 대응에 필요한 경우에 한해 데이터베이스 소유자 권한으로 내용을 확인할 수 있습니다.','ss-muted ss-private-policy-note'));const quotes=privacyToggle(body,'인용 허용','다른 이용자가 내 게시물을 인용할 수 있습니다.',p.allow_quotes!==false);
+ const priv=privacyToggle(body,'비공개 계정','사이트에서는 승인된 팔로워만 게시물을 열람할 수 있습니다.',p.is_private);const quotes=privacyToggle(body,'인용 허용','다른 이용자가 내 게시물을 인용할 수 있습니다.',p.allow_quotes!==false);
  const label=E('div','외부 방문자 열람 범위','ss-policy-heading'),group=E('div',null,'ss-policy-radio');body.append(label,E('small','비로그인 방문자에게 보여 줄 게시물을 선택합니다. 외부 공개가 꺼진 게시물은 제외됩니다. 외부 공개된 관리자 고정글은 하이라이트만 공개할 때도 표시됩니다.','ss-muted'),group);
  const name='external-scope-'+Date.now(),inputs=[];
  for(const [v,t] of [['all','외부 공개 게시물 전체'],['highlights','외부 공개 하이라이트만'],['none','프로필 정보만']]){let l=E('label'),i=E('input');i.type='radio';i.name=name;i.value=v;i.checked=p.external_scope===v;l.append(i,E('span',t));group.append(l);inputs.push(i)}
@@ -2569,9 +2569,10 @@ const helpSections=[
  ['게시물','첨부파일 최대 4개. 작성 중인 텍스트와 노출 설정은 탭에 임시저장됩니다.'],
  ['반응','마음 목록은 작성자만 열람 가능. 리포스트 수에는 인용도 포함됩니다.'],
  ['답글','원글이 삭제되어도 다른 사용자의 답글은 유지됩니다.'],
- ['쪽지','회원끼리 첨부파일 전송 가능. 수신 범위·읽음 확인 설정 지원. 관리자는 운영 목적으로 쪽지 내용을 확인할 수 있습니다.']]],
+ ['쪽지','회원 간 첨부파일 전송이 가능하며, 수신 범위 및 읽음 확인을 설정할 수 있습니다.']]],
  ['개인정보 및 공개 범위','',[
- ['비공개 계정','사이트 내에서는 승인된 팔로워만 게시물을 열람할 수 있으며, 관리자에게도 동일한 접근 권한이 적용되어 팔로우 승인이 필요합니다. 단, 신고·제보 대응에 필요한 경우에 한해 사이트 내 열람 권한과 별개인 데이터베이스 소유자 권한을 통해 내용을 확인할 수 있습니다.'],
+ ['개인정보 보호','이용자의 개인정보와 사생활을 보호하며, 서비스 이용 과정에서 수집된 정보는 서비스 운영, 신고 처리 및 법적 의무 이행에 필요한 범위 내에서만 처리됩니다.'],
+ ['비공개 계정','사이트 내에서는 승인된 팔로워만 게시물을 열람할 수 있습니다.'],
  ['게시물 노출 설정','타임라인·프로필·검색 노출을 개별 설정. 숨긴 게시물은 본인만 관리합니다.'],
  ['검색 및 추천','검색 숨김은 트렌드·인기 게시물에도 적용. 직접 링크의 열람 권한은 별도입니다.'],
  ['외부 공개','비로그인 방문자의 열람 허용 여부를 설정합니다.']]],
