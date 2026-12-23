@@ -448,14 +448,14 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen.soft .mini-sidebar{background:#e8edf5;color:#666}
 .ss-desktop-screen .mini-files>p{flex:1;align-self:center;padding:4px!important;font-size:.88em;color:#68717c}
 .ss-embedded-desktop .ss-top{height:40px!important;min-height:40px!important;padding-inline:10px!important}.ss-embedded-desktop .ss-tabs button{padding-block:8px!important}.ss-embedded-desktop .ss-post{padding:9px 10px!important}.ss-embedded-desktop .ss-bottom{padding-block:3px!important}.ss-embedded-desktop .ss-bottom>button{padding-block:5px!important}.ss-embedded-desktop .ss-bottom svg{width:21px!important;height:21px!important}.ss-embedded-desktop .ss-fab{width:42px!important;height:42px!important;bottom:52px!important}.ss-embedded-desktop .ss-app:not(.ss-dm-page){padding-bottom:48px!important}
-@media(max-width:767px){.ss-desktop-screen.mini-browser-expanded .mini-browser>header{min-height:30px;font-size:12px}.ss-desktop-screen.mini-browser-expanded .mini-browser .mini-controls button{width:26px;height:24px}.ss-desktop-screen.mini-browser-expanded .mini-browser-toolbar{font-size:12px;min-height:24px}}
-.ss-desktop-screen .mini-window.mini-browser{left:18%;top:7%;width:76%;height:86%;border-radius:3px}
-.ss-desktop-screen .mini-window.mini-maximized{left:1%!important;top:1%!important;width:98%!important;height:93%!important}
+
+.ss-desktop-screen .mini-window.mini-browser{border-radius:3px}
+.ss-desktop-screen .mini-window.mini-maximized,.ss-desktop-screen.soft .mini-window.mini-maximized{left:1%!important;top:var(--mini-work-top)!important;width:98%!important;height:calc(var(--mini-work-bottom) - var(--mini-work-top))!important}
 .ss-desktop-screen .mini-window>header{touch-action:none;cursor:move;user-select:none}
 .ss-desktop-screen .mini-resize{position:absolute;right:0;bottom:0;width:14px;height:14px;z-index:2;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,#8292a9 56%,#8292a9 62%,transparent 63%,transparent 76%,#8292a9 77%,#8292a9 83%,transparent 84%)}
 .ss-desktop-screen .mini-maximized .mini-resize{display:none}
 .ss-desktop-screen.mini-gesturing iframe{pointer-events:none}
-.ss-desktop-screen.soft .mini-window.mini-maximized{top:5%!important;height:85%!important}
+
 .ss-desktop-screen .mini-browser-toolbar{display:flex;align-items:center;gap:3px;flex:none;padding:3px;background:#f2f1e9;border-bottom:1px solid #dfe2e8}
 .ss-desktop-screen.soft .mini-browser-toolbar{background:#f0f1f3}
 .ss-desktop-screen .mini-browser-toolbar button{font:inherit!important;line-height:1!important;color:#516579!important;min-width:0!important;min-height:0!important;padding:3px!important;border:0!important;border-radius:2px!important;background:transparent!important}
@@ -465,7 +465,7 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-task.mini-browser-task{left:30%}
 .ss-desktop-screen.soft .mini-task{bottom:3%;left:4%;background:#ffffffc9!important;color:#465674!important}
 .ss-desktop-screen.soft .mini-task.mini-browser-task{left:76%}
-@media(max-width:767px){.ss-desktop-screen .mini-window.mini-browser{left:6%;width:91%}.ss-desktop-screen.mini-browser-expanded{aspect-ratio:auto;height:max(240px,calc(100dvh - 65px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}.ss-desktop-screen.mini-browser-expanded .mini-window.mini-browser.mini-maximized{left:0!important;top:0!important;width:100%!important;height:100%!important}.ss-desktop-screen.mini-browser-expanded .mini-ui,.ss-desktop-screen.mini-browser-expanded .mini-hit,.ss-desktop-screen.mini-browser-expanded .mini-task{visibility:hidden}}
+
 
 
 
@@ -485,7 +485,6 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-gallery-toolbar select{display:none}
 .ss-desktop-screen .mini-gallery-layout{display:flex;flex:1;min-height:100px;overflow:hidden}
 .ss-desktop-screen .mini-gallery-sidebar{width:26%;min-width:65px;max-width:135px;overflow:auto;background:#e0e9f4;border-right:1px solid #c5cdd7;padding:7px 0}
-.ss-desktop-screen .mini-gallery-mac .mini-gallery-sidebar{background:#dfe6ee}
 .ss-desktop-screen .mini-gallery-sidebar strong{display:block;font-size:.72em;color:#687788;padding:3px 8px}
 .ss-desktop-screen .mini-gallery-sidebar .mini-gallery-album{display:flex;align-items:center;gap:4px;width:100%;border:0!important;border-radius:0!important;background:transparent!important;text-align:left;padding:4px 7px!important;min-width:0!important;font-weight:400}
 .ss-desktop-screen .mini-gallery-album span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
@@ -502,11 +501,11 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-gallery-viewer .mini-gallery-original{background:#292929;flex:1;min-height:0;max-height:none;height:0;object-fit:contain}
 .ss-desktop-screen .mini-gallery-viewer .mini-app-bar,.ss-desktop-screen .mini-gallery-viewer .mini-gallery-options{background:#dedede;color:#444;padding:5px 7px}
 .ss-desktop-screen .mini-gallery-viewer .mini-app-bar>span{text-align:center;font-size:.85em}
-@media(max-width:767px){.ss-desktop-screen .mini-gallery-toolbar select{display:block;min-width:0;max-width:55%}.ss-desktop-screen .mini-gallery-toolbar>span{display:none}.ss-desktop-screen .mini-gallery-sidebar{display:none}.ss-desktop-screen .mini-gallery-main{padding:7px}}
+@container (max-width:300px){.ss-desktop-screen .mini-gallery-toolbar select{display:block;min-width:0;max-width:68%}.ss-desktop-screen .mini-gallery-toolbar>span{display:none}.ss-desktop-screen .mini-gallery-sidebar{display:none}.ss-desktop-screen .mini-gallery-main{padding:5px}.ss-desktop-screen .mini-gallery-grid{gap:5px}}
 
 
 .ss-desktop-screen .mini-custom-wall{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;z-index:-1;pointer-events:none;user-select:none;background:#20272f;object-position:center}
-.ss-desktop-screen.mini-browser-expanded .mini-custom-wall{visibility:hidden!important}
+
 .ss-desktop-screen .mini-wall-file{display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:0}
 .ss-desktop-screen .mini-wall-file input[type=file]{width:100%;box-sizing:border-box;font-weight:400!important;font-size:inherit!important}
 
@@ -541,15 +540,39 @@ body:has(dialog.ss-settings-full[open]) .ss-bottom,body:has(dialog.ss-settings-f
 .ss-desktop-screen .mini-photo-grid .ss-media-slot{min-width:0;max-height:125px;overflow:hidden}
 .ss-desktop-screen .mini-photo-grid img{max-height:125px;object-fit:cover}
 .ss-desktop-screen .mini-photo-grid .ss-sensitive-cover{min-height:45px!important;padding:5px!important}
+/* Shared, bounded workspace for both desktop themes. */
+.ss-desktop-screen{--mini-work-top:10%;--mini-work-bottom:90%}
+.ss-desktop-screen .mini-window{container-type:inline-size;min-width:0;min-height:0;box-sizing:border-box}
+.ss-desktop-screen .mini-window>header{min-height:24px;box-sizing:border-box}
+.ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:20px;height:20px}
+.ss-desktop-screen .mini-gallery-layout{min-height:0}
+.ss-desktop-screen .mini-gallery-viewer .mini-gallery-original{min-height:48px}
+.ss-desktop-screen .mini-taskbar{z-index:2}
 @media(max-width:767px){
- .ss-desktop-screen .mini-window.mini-maximized{font-size:13px}
- .ss-desktop-screen.mini-browser-expanded .mini-window.mini-maximized,.ss-desktop-screen.soft.mini-browser-expanded .mini-window.mini-maximized{left:0!important;top:0!important;width:100%!important;height:94%!important}
- .ss-desktop-screen.mini-browser-expanded .mini-shortcut{visibility:hidden}
- .ss-desktop-screen.mini-browser-expanded .mini-taskbar{visibility:visible;left:1%;right:1%;top:auto;bottom:1%;height:4%}
- .ss-desktop-screen.mini-browser-expanded .mini-taskbar .mini-task{font-size:10px!important;min-width:48px}
- .ss-desktop-screen.mini-browser-expanded .mini-window>header{min-height:29px}
- .ss-desktop-screen.mini-browser-expanded .mini-window .mini-controls button{width:24px;height:23px}
- .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:7px!important}
+ .ss-app.ss-desktop-independent{padding-inline:6px!important}
+ .ss-desktop-screen{--mini-work-top:15%;--mini-work-bottom:89%}
+ .ss-desktop-screen .mini-window{font-size:11px}
+ .ss-desktop-screen .mini-window>header{min-height:26px;padding:2px 5px}
+ .ss-desktop-screen .mini-window .mini-controls button,.ss-desktop-screen.soft .mini-window .mini-controls button{width:22px;height:22px}
+ .ss-desktop-screen .mini-resize{width:21px;height:21px}
+ .ss-desktop-screen .mini-taskbar,.ss-desktop-screen.soft .mini-taskbar{height:18px}
+ .ss-desktop-screen .mini-taskbar .mini-task{min-width:47px;font-size:9px!important;padding-inline:3px!important}
+ .ss-desktop-screen .mini-app-content{gap:4px;padding:4px}
+ .ss-desktop-screen .mini-gallery-finder,.ss-desktop-screen .mini-gallery-viewer{padding:0}
+ .ss-desktop-screen .mini-app-content button,.ss-desktop-screen .mini-app-content input,.ss-desktop-screen .mini-app-content select{padding:4px!important}
+ .ss-desktop-screen .mini-browser-toolbar{padding:2px;font-size:10px}
+ .ss-desktop-screen .mini-browser-toolbar button{padding:4px!important}
+}
+/* The SNS inside a small window remains scrollable; the outer desktop never changes shape. */
+@media(max-height:260px){
+ .ss-embedded-desktop .ss-top{position:relative!important;top:auto!important;min-height:28px!important;height:28px!important;padding-inline:8px!important}
+ .ss-embedded-desktop .ss-tabs button{padding-block:4px!important}
+ .ss-embedded-desktop .ss-bottom{padding-block:1px!important;min-height:26px!important}
+ .ss-embedded-desktop .ss-bottom>button{padding-block:2px!important;min-height:24px!important}
+ .ss-embedded-desktop .ss-bottom svg{width:17px!important;height:17px!important}
+ .ss-embedded-desktop .ss-fab{width:30px!important;height:30px!important;bottom:30px!important}
+ .ss-embedded-desktop .ss-app:not(.ss-dm-page){padding-bottom:29px!important}
+ .ss-embedded-desktop .ss-post{padding:6px 8px!important}
 }
 
 /* Desktop shell: keep the existing mobile content and window scrolling. */
@@ -1126,6 +1149,7 @@ body .ss-app.ss-desktop-independent{display:flex!important;flex-direction:column
 .ss-app.ss-desktop-independent:before,.ss-app.ss-desktop-independent:after{display:none!important}
 .ss-app.ss-desktop-independent .ss-desktop-page{width:min(100%,900px)!important;box-sizing:border-box!important;padding:0!important;margin:0!important}
 .ss-app.ss-desktop-independent .ss-desktop-independent-back{position:absolute!important;top:16px!important;right:16px!important;background:none!important;border:0!important;color:#888!important;font-size:12px!important;padding:4px!important}
+@media(max-width:767px){body .ss-app.ss-desktop-independent{padding-inline:6px!important}}
 </style></head><body><main class="app" hidden><input class="tab-state" id="tab-dm" name="tab" type="radio"/><input aria-label="게시물" checked="" class="tab-state" id="tab-posts" name="tab" type="radio"/><input aria-label="공개 답변" class="tab-state" id="tab-guest" name="tab" type="radio"/><input aria-label="리포스트" class="tab-state" id="tab-reposts" name="tab" type="radio"/><input aria-label="사진" class="tab-state" id="tab-media" name="tab" type="radio"/><header class="top"><label aria-label="홈으로" class="back-control" for="tab-posts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 4-8 8 8 8M4 12h16"></path></svg></label><div><b>ummmoo</b></div></header><div class="cover"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m3 17 5-5 4 4 3-3 6 5"></path></svg></div><section class="profile"><div class="profrow"><div class="avatar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></div><label aria-label="익명 메시지 남기기" class="outline" for="tab-dm"><svg viewBox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg></label></div><h1>ummmoo</h1><div class="handle">@u</div><p class="bio">우영 ♡</p><div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg> 2026년 12월 개설</div></section><nav aria-label="게시글 메뉴" class="tabs"><label aria-label="게시물" for="tab-posts"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="17" rx="3.2" width="17" x="3.5" y="3.5"></rect><path d="M8 9h8m-8 5h5"></path></svg><span class="tabname">게시물<svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></span></label><label aria-label="공개 답변" for="tab-guest"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H10l-5 2 1-5a8.5 8.5 0 1 1 15-5.5Z"/></svg><span class="tabname">답글<svg class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></label><label aria-label="리포스트" for="tab-reposts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 3-4 4 4 4M3 7h14a3 3 0 0 1 3 3v2M17 21l4-4-4-4m4 4H7a3 3 0 0 1-3-3v-2"></path></svg><span class="tabname">리포스트</span></label><label aria-label="사진" for="tab-media"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="15" rx="3" transform="rotate(8 14 10)" width="14" x="7" y="3"></rect><rect fill="white" height="14" rx="3" transform="rotate(-8 10 14)" width="15" x="3" y="7"></rect><path d="m4 17 5-5 8 6"></path><circle cx="13" cy="11" r="1"></circle></svg><span class="tabname">사진<svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></span></label><div id="media-menu" hidden><button data-kind="photo"><span class="tick">✓</span><span>사진</span><svg viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="3"/><rect x="3" y="6" width="15" height="15" rx="3" fill="#f5f5f5"/><path d="m4 17 5-5 8 6"/></svg></button><button data-kind="video"><span class="tick"></span><span>동영상</span><svg viewBox="0 0 24 24"><path d="M5 3h14"/><rect x="3" y="6" width="18" height="15" rx="3"/><path d="m10 10 5 3.5-5 3.5z"/></svg></button></div></nav><div class="tools" hidden="" id="tools"><button id="new" aria-label="게시물 작성">+</button><button id="inbox">받은 메시지</button><button id="logout">로그아웃</button></div><section aria-label="게시물" class="panel panel-posts" id="posts"></section><section class="panel panel-guest" id="replies"></section><section aria-label="익명 메시지 남기기" class="panel-dm"><header class="dm-top"><label aria-label="뒤로" class="back-control" for="tab-posts"><svg viewBox="0 0 24 24"><path d="m12 4-8 8 8 8M4 12h16"></path></svg></label><button type="button" class="dm-head-avatar" aria-label="대화 정보"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></button><div><b>ummmoo</b><small>@u</small></div><button type="button" class="dm-info" aria-label="메시지 안내"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-9h.01"></path></svg></button></header><div class="dm-thread"><div class="dm-intro"><div class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></div><b>ummmoo</b><small>@u</small><p>우영 ♡</p></div><div class="notice dm-anon-notice"><b>메시지 안내</b><p>로그인 없이 메시지를 남길 수 있습니다. 비공개 답변은 발송자만 확인할 수 있으며, 공개 답변은 원문과 함께 프로필 및 메시지 화면에 공개됩니다.</p></div><div id="thread" style="display:flex;flex-direction:column"></div></div><div class="dm-compose"><div class="dm-sender-mode" hidden role="group" aria-label="발신자 표시"><button type="button" aria-pressed="true">익명</button><button type="button" aria-pressed="false">내 프로필</button></div><div class="dm-input"><input aria-label="메시지 입력" maxlength="2000" placeholder="메시지 보내기"/><button aria-label="전송" type="button"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8-3-8zm3 8h14"></path></svg></button></div><a class="ss-legacy-dm-link" href="#ss/messages">쪽지 이용하기</a><p></p></div></section><section aria-label="리포스트" class="panel panel-reposts" id="reposts"></section><section aria-label="사진" class="panel panel-media" id="media"></section><footer class="foot"><span id="count">today — · total —</span><button id="login" hidden aria-hidden="true" tabindex="-1">관리자</button><div class="archive-credit">ummmoo. Personal Archive — Est. 2026</div></footer><nav class="ss-bottom ss-archive-nav" aria-label="SNS 메뉴"><a href="#ss/home" aria-label="홈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></a><a href="#ss/search" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a><a href="#ss/bookmarks" aria-label="북마크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></a><a href="#ss/notifications" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><a href="#ss/messages" aria-label="쪽지"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></nav></main><dialog id="modal"><form id="form"></form><button id="close" type="button" aria-label="닫기">×</button><div id="toast" role="status" hidden></div></dialog><div id="page-toast" role="status" hidden></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const ownerDb=supabase.createClient('https://bhgnnhhyhfcedcfqduyu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJoZ25uaGh5aGZjZWRjZnFkdXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTIyMTMsImV4cCI6MjExMjY2ODIxM30.3a34PywlQWZCORtbi8fEJjBr67nJoAAgzwBeohDOkIo');const personalDb=supabase.createClient('https://bhgnnhhyhfcedcfqduyu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJoZ25uaGh5aGZjZWRjZnFkdXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTIyMTMsImV4cCI6MjExMjY2ODIxM30.3a34PywlQWZCORtbi8fEJjBr67nJoAAgzwBeohDOkIo',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'ummmoo-personal-transport'}});let linkedPersonalMode=false;try{linkedPersonalMode=localStorage.getItem('ummmoo-linked-personal')==='1'}catch{}let ownerAuthenticated=false;let db=linkedPersonalMode?personalDb:ownerDb;
 const $=s=>document.querySelector(s), el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}, check=r=>{if(r.error)throw Error(r.error.message);return r.data}, run=fn=>async(...a)=>{try{await fn(...a)}catch(e){toast("오류가 발생했습니다. "+e.message)}};let admin=false;const modal=$('#modal'),form=$('#form');
 let toastTimer;function toast(message){let t=modal.open?$("#toast"):$("#page-toast");t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},2600)}
@@ -2800,7 +2824,7 @@ function desktopPanel(p,config,profileArgs){
    const obj=URL.createObjectURL(blob),isVideo=type.startsWith('video/'),node=E(isVideo?'video':'img',null,'mini-custom-wall');
    wallObject=obj;urls.push(obj);wallNode=node;node.style.objectFit=wallFit(config.wallpaper_fit);node.setAttribute('aria-hidden','true');node.draggable=false;
    if(isVideo){node.muted=true;node.defaultMuted=true;node.loop=true;node.playsInline=true;node.autoplay=true;node.preload='metadata';node.disablePictureInPicture=true;}else{node.alt='';node.decoding='async'}
-   const reveal=()=>{if(wallRun!==version||wallNode!==node)return;node.style.visibility='visible';fallback.style.visibility='hidden';if(isVideo&&!screen.classList.contains('mini-browser-expanded'))node.play().catch(()=>{})};node.addEventListener(isVideo?'loadeddata':'load',reveal,{once:true});node.addEventListener('error',()=>{if(wallRun!==version||wallNode!==node)return;node.remove();wallNode=null;URL.revokeObjectURL(obj);wallObject=null;fallback.style.visibility=bg?'hidden':''},{once:true});
+   const reveal=()=>{if(wallRun!==version||wallNode!==node)return;node.style.visibility='visible';fallback.style.visibility='hidden';if(isVideo&&!screen.classList.contains('mini-workspace-covered'))node.play().catch(()=>{})};node.addEventListener(isVideo?'loadeddata':'load',reveal,{once:true});node.addEventListener('error',()=>{if(wallRun!==version||wallNode!==node)return;node.remove();wallNode=null;URL.revokeObjectURL(obj);wallObject=null;fallback.style.visibility=bg?'hidden':''},{once:true});
    node.style.visibility='hidden';screen.insertBefore(node,screen.querySelector('.mini-ui'));node.src=obj;
   }catch(e){if(e.name!=='AbortError'&&wallRun===version)fallback.style.visibility=bg?'hidden':''}});
  }
@@ -2808,29 +2832,45 @@ function desktopPanel(p,config,profileArgs){
  const taskbar=E('div',null,'mini-taskbar'),windows=[];screen.append(taskbar);
  let frame=null;
  let windowLayer=3;
- const syncWindows=()=>{const expanded=matchMedia('(max-width:767px)').matches&&windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized'));screen.classList.toggle('mini-browser-expanded',expanded);if(wallNode?.tagName==='VIDEO'){if(expanded)wallNode.pause();else wallNode.play().catch(()=>{})}};
+ const syncWindows=()=>{const covered=windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized'));screen.classList.toggle('mini-workspace-covered',covered);if(wallNode?.tagName==='VIDEO'){if(covered)wallNode.pause();else wallNode.play().catch(()=>{})}};
+ const mobileLayout=()=>matchMedia('(max-width:767px)').matches;
+ function workspaceBounds(){return mobileLayout()?{top:15,bottom:89}:{top:10,bottom:90}}
+ function placeWindow(win,kind='app',offset=0){
+  const small=mobileLayout(),bounds=workspaceBounds();
+  const width=small?(kind==='browser'?89:kind==='files'?85:82):(kind==='browser'?76:kind==='files'?62:58);
+  const height=small?(kind==='browser'?74:kind==='files'?68:65):(kind==='browser'?78:kind==='files'?72:68);
+  const left=small?(kind==='browser'?10:12+offset*2):(kind==='browser'?18:kind==='files'?20:18+offset*4);
+  const top=Math.min(bounds.bottom-height,bounds.top+(kind==='browser'?0:2+offset*(small?2:4)));
+  Object.assign(win.style,{left:Math.min(100-width,left)+'%',top:Math.max(bounds.top,top)+'%',width:width+'%',height:height+'%'});
+  win.dataset.windowKind=kind;win.dataset.windowOffset=String(offset);
+ }
+ function fitWindow(win){
+  const bounds=workspaceBounds(),width=Math.min(98,parseFloat(win.style.width)||58),height=Math.min(bounds.bottom-bounds.top,parseFloat(win.style.height)||68);
+  Object.assign(win.style,{width:width+'%',height:height+'%',left:Math.max(1,Math.min(99-width,parseFloat(win.style.left)||1))+'%',top:Math.max(bounds.top,Math.min(bounds.bottom-height,parseFloat(win.style.top)||bounds.top))+'%'});
+ }
+ let lastMobile=mobileLayout();const responsiveWindows=new ResizeObserver(()=>{if(!screen.isConnected){responsiveWindows.disconnect();return}const small=mobileLayout();if(small!==lastMobile){lastMobile=small;for(const win of windows)placeWindow(win,win.dataset.windowKind,Number(win.dataset.windowOffset)||0);syncWindows()}});responsiveWindows.observe(screen);
  const makeWindow=(browser=false)=>{
   const win=E('section',null,'mini-window'+(browser?' mini-browser':'')),head=E('header'),label=E('span'),controls=E('div',null,'mini-controls'),task=button('',()=>show(),'mini-task'+(browser?' mini-browser-task':''));
   win.hidden=task.hidden=true;
   windows.push(win);const sync=syncWindows;
   function focus(){win.style.zIndex=String(++windowLayer)}
-  function show(){win.hidden=false;focus();sync()}
+  function show(){fitWindow(win);win.hidden=false;focus();sync()}
   win.addEventListener('pointerdown',focus);if(browser)win.addEventListener('focusin',focus);
   const grip=E('div',null,'mini-resize');grip.setAttribute('aria-hidden','true');
-  function gesture(handle,resize){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||win.classList.contains('mini-maximized'))return;const b=screen.getBoundingClientRect(),w=win.getBoundingClientRect();if(!b.width||!b.height)return;e.preventDefault();focus();handle.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,left=(w.left-b.left)/b.width*100,top=(w.top-b.top)/b.height*100,width=w.width/b.width*100,height=w.height/b.height*100,minTop=soft?5:0,maxBottom=soft?90:94;screen.classList.add('mini-gesturing');const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-x)/b.width*100,dy=(ev.clientY-y)/b.height*100;if(resize){win.style.width=Math.max(Math.min(24,100-left),Math.min(100-left,width+dx))+'%';win.style.height=Math.max(Math.min(22,maxBottom-top),Math.min(maxBottom-top,height+dy))+'%'}else{win.style.left=Math.max(0,Math.min(100-width,left+dx))+'%';win.style.top=Math.max(minTop,Math.min(maxBottom-height,top+dy))+'%'}};const end=ev=>{if(ev.pointerId!==e.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('lostpointercapture',end);screen.classList.remove('mini-gesturing')};handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end)})}
+  function gesture(handle,resize){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||win.classList.contains('mini-maximized'))return;const b=screen.getBoundingClientRect(),w=win.getBoundingClientRect();if(!b.width||!b.height)return;e.preventDefault();focus();handle.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY,left=(w.left-b.left)/b.width*100,top=(w.top-b.top)/b.height*100,width=w.width/b.width*100,height=w.height/b.height*100,minTop=workspaceBounds().top,maxBottom=workspaceBounds().bottom;screen.classList.add('mini-gesturing');const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-x)/b.width*100,dy=(ev.clientY-y)/b.height*100;if(resize){win.style.width=Math.max(Math.min(mobileLayout()?42:30,99-left),Math.min(99-left,width+dx))+'%';win.style.height=Math.max(Math.min(mobileLayout()?35:28,maxBottom-top),Math.min(maxBottom-top,height+dy))+'%'}else{win.style.left=Math.max(1,Math.min(99-width,left+dx))+'%';win.style.top=Math.max(minTop,Math.min(maxBottom-height,top+dy))+'%'}};const end=ev=>{if(ev.pointerId!==e.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('lostpointercapture',end);screen.classList.remove('mini-gesturing')};handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end)})}
   gesture(head,false);gesture(grip,true);
   function minimize(){win.hidden=true;sync()}
-  function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');if(browser&&frame){frame.remove();frame=null}}
-  const maximize=button('□',()=>{win.classList.toggle('mini-maximized');sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
+  function close(){minimize();task.hidden=true;win.classList.remove('mini-maximized');maximize.textContent='□';maximize.setAttribute('aria-pressed','false');if(browser&&frame){frame.remove();frame=null}}
+  const maximize=button('□',()=>{const expanded=win.classList.toggle('mini-maximized');maximize.textContent=expanded?'▣':'□';maximize.setAttribute('aria-pressed',String(expanded));focus();sync()},'mini-maximize'),min=button('−',minimize),exit=button('×',close);
   for(const [el,name] of [[min,'최소화'],[maximize,'최대화 / 복원'],[exit,'닫기']]){el.title=name;el.setAttribute('aria-label',name)}
-  controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);taskbar.append(task);screen.append(win);
+  maximize.setAttribute('aria-pressed','false');controls.append(min,maximize,exit);head.append(label,controls);win.append(head,grip);taskbar.append(task);screen.append(win);
   return{win,label,task,show,minimize,close}
  };
  const files=makeWindow(),browser=makeWindow(true),apps=new Map();
- const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.hidden=false;if(matchMedia('(max-width:767px)').matches)app.win.classList.add('mini-maximized');app.show()};
- function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();app.win.style.left=(18+offset*4)+'%';app.win.style.top=(12+offset*4)+'%';app.win.style.width='58%';app.win.style.height='68%';app.body=E('div',null,'mini-app-content');app.win.append(app.body);apps.set(name,app)}return app}
+ const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.hidden=false;app.show()};
+ function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();placeWindow(app.win,'app',offset);app.body=E('div',null,'mini-app-content');app.win.append(app.body);apps.set(name,app)}return app}
  const fileContent=E('div',null,'mini-app-content'),foldersBar=E('div',null,'mini-app-bar'),folderList=E('div',null,'mini-folder-list'),folderStatus=E('small',null,'mini-status');
- files.win.style.width='62%';files.win.style.height='72%';files.win.style.left='20%';files.win.style.top='13%';fileContent.append(foldersBar,folderList,folderStatus);files.win.append(fileContent);
+ placeWindow(files.win,'files');placeWindow(browser.win,'browser');fileContent.append(foldersBar,folderList,folderStatus);files.win.append(fileContent);
  let folders=Array.isArray(config.folders)?config.folders:[],parentId=null,folderBusy=false;
  const status=(el,msg)=>{el.textContent=msg||'';el.setAttribute('role','status')};
  const findFolder=id=>folders.find(f=>f.id===id);
@@ -2913,7 +2953,7 @@ function desktopPanel(p,config,profileArgs){
  }
  function drawGallery(){
   const app=galleryApp(),body=app.body,album=galleryAlbums.find(a=>a.id===galleryAlbumId);
-  body.replaceChildren();body.classList.add('mini-gallery-finder');body.classList.toggle('mini-gallery-mac',soft);const bar=E('div',null,'mini-app-bar mini-gallery-toolbar'),select=E('select');
+  body.replaceChildren();body.classList.add('mini-gallery-finder');const bar=E('div',null,'mini-app-bar mini-gallery-toolbar'),select=E('select');
   select.setAttribute('aria-label','앨범 선택');for(const a of galleryAlbums){const op=E('option',a.name+' · '+a.count+(own&&!a.is_public?' (비공개)':''));op.value=a.id;select.append(op)}
   if(!galleryAlbums.length){const op=E('option','앨범 없음');op.value='';select.append(op)}select.value=galleryAlbumId||'';
   select.onchange=()=>galleryRun(async()=>{galleryLimit=12;gallerySelected=null;apps.get('Picture Viewer')?.close();await loadGallery(select.value||null);galleryNotice('')});
@@ -2980,7 +3020,6 @@ function desktopPanel(p,config,profileArgs){
   if(embedded){Object.assign(document.createElement('a'),{href:homeUrl,target:'_blank',rel:'noopener'}).click();return}
   browser.label.textContent=appName+' — u.';browser.task.textContent=appName;browser.task.hidden=false;
   if(!frame){frame=E('iframe',null,'mini-browser-view');frame.title='u. SNS';frame.src=homeUrl;browser.win.append(frame)}
-  if(matchMedia('(max-width:767px)').matches)browser.win.classList.add('mini-maximized');
   browser.show()
  }
  function openFiles(name){if(name==='Music')return openMusic();if(name==='Trash')return openTrash();drawFolders();drawApp(name==='Finder'?'Finder':'My files',files)}
