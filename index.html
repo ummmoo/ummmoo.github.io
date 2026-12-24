@@ -1348,13 +1348,12 @@ body .ss-app.ss-desktop-independent{display:flex!important;flex-direction:column
 .ss-desktop-screen .mini-youtube-glyph{color:#c84f4d;flex:none}
 .ss-desktop-screen .mini-youtube-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ss-desktop-screen .mini-youtube-private{color:#7c8794;white-space:nowrap}
-.mini-youtube-player{display:flex;flex-direction:column;gap:5px;min-width:0;flex:none}
-.mini-youtube-player iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
-.mini-youtube-actions a{color:#4777a4;text-decoration:none}
-.ss-youtube-dialog{width:min(640px,calc(100vw - 24px))!important;max-height:calc(100dvh - 32px);box-sizing:border-box}
-.ss-youtube-dialog .ss-dbody{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;overflow:auto}
-.ss-youtube-dialog .mini-youtube-actions{font-size:12px}
-.ss-youtube-dialog .mini-status{font-size:11px;color:#68717c}
+.ss-desktop-screen .mini-youtube-app:not(.mini-youtube-managing){overflow:hidden}
+.ss-desktop-screen .mini-youtube-player{display:grid;place-items:center;min-width:0;min-height:0;flex:1 1 0;overflow:hidden;background:#000;container-type:size}
+.ss-desktop-screen .mini-youtube-player iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#000}
+@supports(width:1cqh){.ss-desktop-screen .mini-youtube-player iframe{width:min(100%,177.7778cqh);height:auto;aspect-ratio:16/9}}
+.ss-desktop-screen .mini-youtube-manage-bar{justify-content:flex-end;flex:none}
+.ss-desktop-screen .mini-youtube-row>.mini-youtube-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:767px){.ss-desktop-screen .mini-youtube-app{padding:3px;gap:3px}.ss-desktop-screen .mini-youtube-row{gap:2px}.ss-desktop-screen .mini-youtube-form{padding:3px;gap:3px}}
 </style><style>
 .ss-app .ss-language-button{display:grid!important;place-items:center;flex:0 0 29px;width:29px;height:29px;padding:4px!important;border:0!important;background:transparent!important;color:inherit;justify-self:end}
@@ -3522,24 +3521,22 @@ function desktopPanel(p,config,profileArgs){
    return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;
   }catch{return null}
  }
- let youtubeItems=[],youtubeBusy=false,youtubeEpoch=0,youtubeModal=null;
+ let youtubeItems=[],youtubeBusy=false,youtubeEpoch=0;
  const youtubeRpc=(action,payload={})=>rpc('social_desktop_youtube',{p_action:action,p_token:me?token:null,p_target:p.id,p_payload:payload});
  function youtubeAlive(auth){return screen.isConnected&&auth===currentMediaToken()&&(!own||me?.id===p.id)}
- function youtubeStop(app){app.body.querySelector('.mini-youtube-player')?.remove();if(youtubeModal?.open)youtubeModal.close();youtubeModal=null}
- function youtubePlay(app,item){
-  if(!/^[A-Za-z0-9_-]{11}$/.test(item.video_id||''))return;
+ function youtubeStop(app){app.body.querySelector('.mini-youtube-player')?.remove()}
+ function youtubeVideos(){return youtubeItems.filter(item=>/^[A-Za-z0-9_-]{11}$/.test(item.video_id||''))}
+ function youtubePlay(app){
   youtubeStop(app);
-  const panel=E('div',null,'mini-youtube-player'),frame=E('iframe'),bar=E('div',null,'mini-youtube-actions'),link=E('a',tr("YouTube에서 열기"));
-  link.href='https://www.youtube.com/watch?v='+item.video_id;link.target='_blank';link.rel='noopener noreferrer';
-  frame.title=item.title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');frame.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture');frame.allowFullscreen=true;
-  frame.src='https://www.youtube-nocookie.com/embed/'+item.video_id+'?autoplay=1&playsinline=1';
-  bar.append(link);panel.append(frame,bar,E('small',tr("재생이 제한된 영상은 YouTube에서 열어 주세요."),'mini-status'));
-  if(mobileLayout()||app.body.clientWidth<220||app.body.clientHeight<240){
-   const q=dialog('YouTube');youtubeModal=q.d;q.d.classList.add('ss-youtube-dialog');q.body.append(E('strong',item.title),panel);
-   const obs=new MutationObserver(()=>{if(!screen.isConnected&&q.d.open)q.d.close()});obs.observe(document.body,{childList:true,subtree:true});
-   const onNav=()=>{if(q.d.open)q.d.close()};window.addEventListener('hashchange',onNav);
-   q.d.addEventListener('close',()=>{obs.disconnect();window.removeEventListener('hashchange',onNav);panel.remove();if(youtubeModal===q.d)youtubeModal=null},{once:true});
-  }else{bar.append(uiButton("닫기",()=>panel.remove()));app.body.prepend(panel)}
+  const items=youtubeVideos();if(!items.length)return;
+  const panel=E('div',null,'mini-youtube-player'),frame=E('iframe');
+  frame.title='YouTube';frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
+  frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+  const params=new URLSearchParams({autoplay:'0',playsinline:'1',controls:'1',fs:'0',rel:'0'});
+  if(items.length>1)params.set('playlist',items.slice(1).map(item=>item.video_id).join(','));
+  frame.src='https://www.youtube-nocookie.com/embed/'+items[0].video_id+'?'+params.toString();
+  panel.append(frame);app.body.prepend(panel);
  }
  function youtubeForm(app,item=null){
   if(!own||youtubeBusy)return;
@@ -3556,14 +3553,21 @@ function desktopPanel(p,config,profileArgs){
  }
  function drawYouTube(app){
   youtubeStop(app);app.body.replaceChildren();
-  const top=E('div',null,'mini-youtube-toolbar'),list=E('div',null,'mini-youtube-list');top.append(E('strong','Videos'));if(own)top.append(uiButton("+ 추가",()=>youtubeForm(app)));
+  app.body.classList.toggle('mini-youtube-managing',!!(own&&app.youtubeManaging));
+  if(!own||!app.youtubeManaging){
+   if(youtubeVideos().length)youtubePlay(app);
+   else app.body.append(E('small',tr("등록된 영상이 없습니다."),'mini-status'));
+   if(own){const bar=E('div',null,'mini-youtube-toolbar mini-youtube-manage-bar'),manage=uiButton("관리",()=>{app.youtubeManaging=true;drawYouTube(app)});bar.append(manage);app.body.append(bar)}
+   return;
+  }
+  const top=E('div',null,'mini-youtube-toolbar'),list=E('div',null,'mini-youtube-list');
+  top.append(uiButton("← YouTube",()=>{app.youtubeManaging=false;drawYouTube(app)}),uiButton("+ 추가",()=>youtubeForm(app)));
   app.body.append(top,list);
   if(!youtubeItems.length)list.append(E('small',tr("등록된 영상이 없습니다."),'mini-status'));
-  for(const item of youtubeItems){
-   if(!/^[A-Za-z0-9_-]{11}$/.test(item.video_id||''))continue;
-   const row=E('div',null,'mini-youtube-row'),play=button('',()=>youtubePlay(app,item),'mini-youtube-play');
-   play.append(E('span','▶','mini-youtube-glyph'),E('span',item.title,'mini-youtube-title'));row.append(play);
-   if(own){if(!item.public)row.append(E('small',tr("비공개"),'mini-youtube-private'));row.append(uiButton("수정",()=>youtubeForm(app,item)),uiButton("삭제",async()=>{if(!youtubeBusy&&confirm(tr("이 영상을 목록에서 삭제하시겠습니까?")))await youtubeChange(app,'delete',{id:item.id})}))}
+  for(const item of youtubeVideos()){
+   const row=E('div',null,'mini-youtube-row'),title=E('span',item.title,'mini-youtube-title');row.append(title);
+   if(!item.public)row.append(E('small',tr("비공개"),'mini-youtube-private'));
+   row.append(uiButton("수정",()=>youtubeForm(app,item)),uiButton("삭제",async()=>{if(!youtubeBusy&&confirm(tr("이 영상을 목록에서 삭제하시겠습니까?")))await youtubeChange(app,'delete',{id:item.id})}));
    list.append(row)
   }
  }
@@ -3579,7 +3583,11 @@ function desktopPanel(p,config,profileArgs){
   finally{youtubeBusy=false;controls.forEach(e=>e.disabled=false)}
  }
  async function openYouTube(){
-  const app=appWindow('YouTube',1);app.body.classList.add('mini-youtube-app');app.win._onClose=()=>{youtubeEpoch++;youtubeStop(app)};app.win._onMinimize=()=>{youtubeStop(app);return false};
+  const app=appWindow('YouTube',1);app.body.classList.add('mini-youtube-app');
+  if(!app.youtubeInitialized){app.youtubeInitialized=true;app.task.addEventListener('click',()=>{if(app.youtubeNeedsRestore){app.youtubeNeedsRestore=false;drawYouTube(app)}})}
+  app.win._onClose=()=>{youtubeEpoch++;youtubeStop(app);app.youtubeManaging=false;app.youtubeNeedsRestore=false};
+  app.win._onMinimize=()=>{if(app.body.querySelector('.mini-youtube-player')){youtubeStop(app);app.youtubeNeedsRestore=true}return false};
+  app.youtubeManaging=false;app.youtubeNeedsRestore=false;
   drawApp('YouTube',app);if(youtubeBusy)return;youtubeStop(app);app.body.replaceChildren(E('small',tr("불러오는 중…"),'mini-status'));
   try{await youtubeLoad(app)}catch(e){if(screen.isConnected&&!app.win.hidden)app.body.replaceChildren(E('small',tr(e.message||'영상을 불러오지 못했습니다.'),'mini-status'),uiButton("다시 시도",openYouTube))}
  }
