@@ -885,6 +885,10 @@ html:has(.ss-app:not([hidden])){overscroll-behavior-y:none}}
 .ss-home-compose-desktop svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
 body.ss-dark .ss-desktop-share-card{background:#15202b;color:#e7e9ea;border-color:#2f3b45}body.ss-dark .ss-desktop-share-card:hover{background:#1d2b37}
 @media(max-width:767px){.ss-desktop-share-preview{margin:8px 15px 5px 64px}.ss-desktop-share-scene{height:105px}}
+.ss-desktop-share-card .ss-desktop-share-scene{height:auto;aspect-ratio:17/10;position:relative;overflow:hidden;background:#d5e9fa}
+.ss-desktop-share-card .ss-desktop-share-scene:before,.ss-desktop-share-card .ss-desktop-share-scene:after{display:none}
+.ss-desktop-share-card .ss-desktop-share-scene>.ss-desktop-screen{width:100%;height:100%;min-height:0!important;aspect-ratio:17/10!important;border-radius:0;box-shadow:none;pointer-events:none}
+.ss-desktop-share-card .ss-desktop-share-scene .mini-shortcut{pointer-events:none}
 </style><style id="ss-responsive-feed-layout">
 .ss-home-composer{display:none}
 @media (min-width:1024px){
@@ -1813,15 +1817,15 @@ function desktopShareWallpaper(path,type){
 async function hydrateDesktopShare(card,profile,config){
  config=config||await desktopShareConfig(profile.id||profile.author_id);if(!card.isConnected||!config?.enabled){card.remove();return}
  const scene=card.querySelector('.ss-desktop-share-scene'),info=card.querySelector('.ss-desktop-share-info strong');if(!scene)return;
- const soft=config.theme==='soft';scene.classList.toggle('soft',soft);scene.dataset.wallpaper=['default','sea','lavender','forest','night','cream'].includes(config.wallpaper)?config.wallpaper:'default';
- info.textContent=config.name||'Desktop';const icons=E('div',null,'ss-desktop-share-icons'),primary=E('span');primary.append(svg('desktopMonitor'),document.createTextNode(soft?'Finder':'Computer'));icons.append(primary);
- const folders=Array.isArray(config.folders)?config.folders.filter(x=>x&&x.parent==null&&!x.trashed&&!x.private&&!x.locked).slice(0,2):[];
- for(const folder of folders){const item=E('span');item.append(document.createTextNode('▣  '+String(folder.name||'').slice(0,24)));icons.append(item)}
- if(!folders.length){const item=E('span');item.append(document.createTextNode(soft?'▣  Photos':'▣  My files'));icons.append(item)}
- const task=E('span',soft?'u.':'start','ss-desktop-share-taskbar');scene.replaceChildren(icons,task);
+ const soft=config.theme==='soft',screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));screen.setAttribute('aria-hidden','true');
+ const {music,trash}=desktopScreenArtwork(screen,soft);
+ const presets={sea:'linear-gradient(150deg,#c8e4ef,#6099ba)',lavender:'linear-gradient(155deg,#e8d9ef,#a1a6d7)',forest:'linear-gradient(145deg,#c1d8ad,#648e79)',night:'linear-gradient(150deg,#324a71,#19253f)',cream:'linear-gradient(145deg,#f8e6d4,#d9b9a3)'};
+ if(Object.hasOwn(presets,config.wallpaper)){screen.style.background=presets[config.wallpaper];screen.querySelector('.mini-wall').style.visibility='hidden'}
+ for(const [name,icon,x,y] of desktopShortcutSpecs(soft,false,music,trash))screen.append(desktopShortcutAppearance(E('div',null,'mini-shortcut'),name,icon,x,y,config.layout||{}));
+ info.textContent=config.name||'Desktop';scene.replaceChildren(screen);
  const path=config.wallpaper_path,type=config.wallpaper_type;
  if(!/^wallpaper\/[a-f0-9-]{36}\/[a-f0-9-]{36}$/i.test(path||'')||!/^image\/(jpeg|png|webp|gif)$/.test(type||''))return;
- const url=await desktopShareWallpaper(path,type);if(!url||!card.isConnected)return;const image=E('img',null,'ss-desktop-share-wall');image.alt='';image.style.objectFit=config.wallpaper_fit==='contain'?'contain':config.wallpaper_fit==='center'?'none':'cover';image.src=url;scene.prepend(image)
+ const url=await desktopShareWallpaper(path,type);if(!url||!card.isConnected)return;const image=E('img',null,'mini-custom-wall');image.alt='';image.style.objectFit=config.wallpaper_fit==='contain'?'contain':config.wallpaper_fit==='center'?'none':'cover';image.addEventListener('load',()=>{screen.querySelector('.mini-wall').style.visibility='hidden'},{once:true});image.addEventListener('error',()=>image.remove(),{once:true});screen.insertBefore(image,screen.querySelector('.mini-ui'));image.src=url
 }
 function desktopShareCard(profile,preview=false){
  const card=E(preview?'div':'a',null,'ss-desktop-share-card');
@@ -3190,8 +3194,7 @@ function addProfileMusic(box,p,current){
  }).catch(()=>{})
 }
 
-function desktopPanel(p,config,profileArgs){
- const soft=config.theme==='soft',wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));
+function desktopScreenArtwork(screen,soft){
  const clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date());
  const monitor='<rect width="27" height="20" rx="3" fill="#e8e9e5" stroke="#6d8499"/><rect x="3" y="3" width="21" height="13" rx="1" fill="#7fa9cd"/><path d="M11 20V24H5V26H22V24H16V20" fill="#e8e9e5" stroke="#6d8499"/>';
  const folder='<path d="M0 3H11L15 7H27V24H0Z" fill="#e6b85f" stroke="#b89a60"/><rect y="9" width="29" height="17" rx="2" fill="#f8dfa0" stroke="#b89a60"/>';
@@ -3206,6 +3209,19 @@ function desktopPanel(p,config,profileArgs){
  const ui=soft?'<rect width="340" height="8" fill="#ffffffb5"/>'+'<text x="6" y="5.8" font-size="6" font-weight="bold" fill="#222">u.</text>'+t(18,5.8,'Finder','fill="#444" font-weight="bold"')+t(40,5.8,'File　Edit　View','fill="#555"')+t(334,5.8,clock,'fill="#444" text-anchor="end"')+g(312,19,'<rect width="26" height="22" rx="4" fill="#e5e8ec" stroke="#9da8b5"/><path d="M5 16H21" stroke="#aab3bd"/><circle cx="20" cy="18" r="1.5" fill="#8cb88c"/>')+t(317,34,'Macintosh HD','fill="white" text-anchor="middle"')+'<rect x="135.5" y="182" width="69" height="14" rx="4" fill="#ffffff77" stroke="#ffffff99" stroke-width=".5"/>'+g(139.5,184.5,finder)+g(152.5,184.5,macFolder)+g(165.5,184.5,internet)+g(178.5,184.5,music)+g(191.5,184.5,trash):g(13,10,monitor)+t(18.5,26,'Computer','fill="white" text-anchor="middle"')+g(13,35,folder)+t(18.5,51,'My files','fill="white" text-anchor="middle"')+g(14,60,internet)+t(18.5,75,'Internet','fill="white" text-anchor="middle"')+'<rect y="190" width="340" height="10" fill="#5589d2"/><rect y="190" width="28" height="10" rx="2" fill="#6ba65b"/><text x="14" y="197" text-anchor="middle" font-size="5.8" font-weight="bold" fill="white">start</text>'+t(334,197,clock,'fill="white" text-anchor="end"');
  screen.innerHTML='<svg class="mini-wall" viewBox="0 0 340 200" aria-hidden="true">'+wall+'</svg><svg class="mini-ui" viewBox="0 0 340 200" aria-hidden="true">'+ui+'</svg>';
  screen.querySelectorAll('svg *').forEach(el=>{const fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),width=el.getAttribute('stroke-width');if(fill!==null)el.style.setProperty('--mini-fill',fill);if(stroke!==null){el.style.setProperty('--mini-stroke',stroke);el.style.setProperty('--mini-width',(width||'1')+'px')}if(el.tagName.toLowerCase()==='text'){el.style.setProperty('font-size',el.getAttribute('font-size')+'px','important');el.style.setProperty('font-weight',el.getAttribute('font-weight')||'normal','important')}});
+ return {music,trash,folder,finder,g,t,wall,ui,clock};
+}
+function desktopShortcutSpecs(soft,own,music,trash){
+ const picture='<rect x="1" y="1" width="25" height="22" rx="3" fill="#e4e9e7" stroke="#718d99"/><circle cx="19" cy="7" r="3" fill="#e8bb69"/><path d="M3 20L10 10L16 17L20 12L25 21Z" fill="#80b7a4"/>';
+ const noteIcon='<rect x="3" y="1" width="21" height="25" rx="2" fill="#fff1b7" stroke="#c5a76e"/><path d="M7 7H20M7 12H20M7 17H20M7 22H16" stroke="#ad9c73"/>';
+ const gear='<rect x="2" y="2" width="24" height="24" rx="5" fill="#e1e5e9" stroke="#8693a1"/><path d="M8 8h12M8 14h12M8 20h12" stroke="#65778b" stroke-width="2"/><circle cx="12" cy="8" r="2" fill="#637b99"/><circle cx="18" cy="14" r="2" fill="#637b99"/><circle cx="11" cy="20" r="2" fill="#637b99"/>';
+
+ const x=soft?3:2.1;return [[soft?'Pictures':'My Pictures',picture,x,soft?12:41,'gallery'],['Memo',noteIcon,x,soft?27:55,'memo'],...(own?[['Settings',gear,x,soft?42:69,'settings']]:[]),...(!soft?[['Music',music,13,13,'music'],['Trash',trash,13,28,'trash']]:[]),['YouTube','<rect x="1" y="4" width="26" height="19" rx="5" fill="#d95855"/><path d="M11 9L20 13.5L11 18Z" fill="#fff"/>',soft?3:13,soft?57:43,'youtube']];
+}
+function desktopShortcutAppearance(b,name,icon,x,y,layout){b.title=name;b.dataset.runningApp=name;b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3 3)">'+icon+'</g></svg>';b.querySelectorAll('svg [fill],svg [stroke]').forEach(el=>{if(el.hasAttribute('fill'))el.style.setProperty('--shortcut-fill',el.getAttribute('fill'));if(el.hasAttribute('stroke'))el.style.setProperty('--shortcut-stroke',el.getAttribute('stroke'))});b.append(E('span',name));b.style.left=x+'%';b.style.top=y+'%';const stored=layout['icon:'+name];if(stored&&Number.isFinite(stored.x)&&Number.isFinite(stored.y)){b.style.left=Math.max(0,Math.min(90,stored.x))+'%';b.style.top=Math.max(9,Math.min(77,stored.y))+'%'}return b}
+function desktopPanel(p,config,profileArgs){
+ const soft=config.theme==='soft',wrap=E('section',null,'ss-desktop-page'),screen=E('div',null,'ss-desktop-screen '+(soft?'soft':'retro'));
+ const {music,trash,folder,finder,g,t,wall,ui,clock}=desktopScreenArtwork(screen,soft);
 
  const homeUrl=new URL('/?desktop_view=1#ss/home',location.origin).href,embedded=window.self!==window.top,appName=soft?'Web':'Internet';
  const own=me?.id===p.id,wallpapers={default:['기본',null],sea:['바다','linear-gradient(150deg,#c8e4ef,#6099ba)'],lavender:['라벤더','linear-gradient(155deg,#e8d9ef,#a1a6d7)'],forest:['숲','linear-gradient(145deg,#c1d8ad,#648e79)'],night:['밤','linear-gradient(150deg,#324a71,#19253f)'],cream:['크림','linear-gradient(145deg,#f8e6d4,#d9b9a3)']};
@@ -3667,12 +3683,8 @@ function desktopPanel(p,config,profileArgs){
  function openFiles(name){if(name==='Music')return openMusic();if(name==='Trash')return openTrash();drawFolders();drawApp(name==='Finder'?'Finder':'My files',files);refreshFiles().catch(e=>status(folderStatus,e.message||'파일을 불러오지 못했습니다.'))}
  function hit(name,x,y,w,h,action=()=>openFiles(name)){const el=button('',action,'mini-hit');el.setAttribute('aria-label',name);el.title=name;el.dataset.runningApp=['Finder','My files','Computer','Macintosh HD'].includes(name)?'Finder|My files':name;if(soft&&y===180)el.classList.add('mini-dock-hit');Object.assign(el.style,{left:x/340*100+'%',top:y/200*100+'%',width:w/340*100+'%',height:h/200*100+'%'});screen.insertBefore(el,files.win)}
  if(soft){hit('Macintosh HD',298,12,42,30);hit('Finder',135,180,16,20);hit('My files',151,180,13,20);hit('Web',163.5,180,14,20,openBrowser);hit('Music',177,180,13,20);hit('Trash',190,180,15,20)}else{hit('Computer',0,3,38,28);hit('My files',0,31,38,29);hit('Internet',0,56,38,25,openBrowser);hit('start',0,190,28,10,()=>{if(own)openSettings();else openFiles('My files')})}
- const shortcut=(name,icon,action,x,y)=>{const b=button('',action,'mini-shortcut');b.title=name;b.dataset.runningApp=name;b.setAttribute('aria-label',name);b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3 3)">'+icon+'</g></svg>';b.querySelectorAll('svg [fill],svg [stroke]').forEach(el=>{if(el.hasAttribute('fill'))el.style.setProperty('--shortcut-fill',el.getAttribute('fill'));if(el.hasAttribute('stroke'))el.style.setProperty('--shortcut-stroke',el.getAttribute('stroke'))});b.append(E('span',name));b.style.left=x+'%';b.style.top=y+'%';screen.insertBefore(b,files.win);const key='icon:'+name,stored=layout[key];if(stored&&Number.isFinite(stored.x)&&Number.isFinite(stored.y)){b.style.left=Math.max(0,Math.min(90,stored.x))+'%';b.style.top=Math.max(9,Math.min(77,stored.y))+'%'}if(own){let suppress=false;b.addEventListener('click',e=>{if(suppress){e.stopImmediatePropagation();e.preventDefault();suppress=false}},true);b.addEventListener('pointerdown',e=>{if(e.button!==0)return;const rect=screen.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,l=parseFloat(b.style.left),t=parseFloat(b.style.top);let moved=false;suppress=false;b.setPointerCapture(e.pointerId);const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;b.style.left=Math.max(0,Math.min(90,l+dx/rect.width*100))+'%';b.style.top=Math.max(9,Math.min(77,t+dy/rect.height*100))+'%'};const end=()=>{b.removeEventListener('pointermove',move);b.removeEventListener('lostpointercapture',end);if(moved){suppress=true;rememberLayout(key,{x:parseFloat(b.style.left),y:parseFloat(b.style.top)})}};b.addEventListener('pointermove',move);b.addEventListener('lostpointercapture',end)})}};
- const picture='<rect x="1" y="1" width="25" height="22" rx="3" fill="#e4e9e7" stroke="#718d99"/><circle cx="19" cy="7" r="3" fill="#e8bb69"/><path d="M3 20L10 10L16 17L20 12L25 21Z" fill="#80b7a4"/>';
- const noteIcon='<rect x="3" y="1" width="21" height="25" rx="2" fill="#fff1b7" stroke="#c5a76e"/><path d="M7 7H20M7 12H20M7 17H20M7 22H16" stroke="#ad9c73"/>';
- const gear='<rect x="2" y="2" width="24" height="24" rx="5" fill="#e1e5e9" stroke="#8693a1"/><path d="M8 8h12M8 14h12M8 20h12" stroke="#65778b" stroke-width="2"/><circle cx="12" cy="8" r="2" fill="#637b99"/><circle cx="18" cy="14" r="2" fill="#637b99"/><circle cx="11" cy="20" r="2" fill="#637b99"/>';
- const x=soft?3:2.1;shortcut(galleryName,picture,openGallery,x,soft?12:41);shortcut('Memo',noteIcon,openMemo,x,soft?27:55);if(own)shortcut('Settings',gear,openSettings,x,soft?42:69);if(!soft){shortcut('Music',music,openMusic,13,13);shortcut('Trash',trash,openTrash,13,28)}
- shortcut('YouTube','<rect x="1" y="4" width="26" height="19" rx="5" fill="#d95855"/><path d="M11 9L20 13.5L11 18Z" fill="#fff"/>',openYouTube,soft?3:13,soft?57:43);
+ const shortcut=(name,icon,action,x,y)=>{const b=desktopShortcutAppearance(button('',action,'mini-shortcut'),name,icon,x,y,layout);screen.insertBefore(b,files.win);const key='icon:'+name;if(own){let suppress=false;b.addEventListener('click',e=>{if(suppress){e.stopImmediatePropagation();e.preventDefault();suppress=false}},true);b.addEventListener('pointerdown',e=>{if(e.button!==0)return;const rect=screen.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,l=parseFloat(b.style.left),t=parseFloat(b.style.top);let moved=false;suppress=false;b.setPointerCapture(e.pointerId);const move=ev=>{if(ev.pointerId!==e.pointerId)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;b.style.left=Math.max(0,Math.min(90,l+dx/rect.width*100))+'%';b.style.top=Math.max(9,Math.min(77,t+dy/rect.height*100))+'%'};const end=()=>{b.removeEventListener('pointermove',move);b.removeEventListener('lostpointercapture',end);if(moved){suppress=true;rememberLayout(key,{x:parseFloat(b.style.left),y:parseFloat(b.style.top)})}};b.addEventListener('pointermove',move);b.addEventListener('lostpointercapture',end)})}};
+ for(const [name,icon,x,y,action] of desktopShortcutSpecs(soft,own,music,trash))shortcut(name,icon,({gallery:openGallery,memo:openMemo,settings:openSettings,music:openMusic,trash:openTrash,youtube:openYouTube})[action],x,y);
  wrap.append(screen);refreshFiles().catch(()=>{});return wrap
 }
 async function desktopSettings(parent){
