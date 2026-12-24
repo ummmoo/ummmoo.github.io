@@ -2535,7 +2535,7 @@ function pickMedia(d,body,max=4,onSettings=null,initialFiles=[],onChange=()=>{})
   tiles.hidden=!chosen.length;count.textContent=chosen.length+'/'+max;
   for(let [i,f] of chosen.entries()){
    let tile=E('div',null,'ss-picker-tile'),im;
-   if(f.type?.startsWith('image/')){im=E('img');im.alt='';const u=URL.createObjectURL(f);previews.push(u);im.src=u}
+   if(typeof f==='string'){im=E('div',null,'ss-picker-video');im.append(svg('image'),E('small','기존 첨부 '+(i+1)));if(!/\.(mp4|mov|webm)(\?|$)/i.test(f)){const pic=E('img');pic.alt='기존 첨부 '+(i+1);pic.style.display='none';pic.addEventListener('load',()=>{if(pic.naturalWidth){pic.style.display='';im.replaceWith(pic)}},{once:true});im.append(pic);queueMicrotask(()=>{if(pic.isConnected)media(f,pic)})}}else if(f.type?.startsWith('image/')){im=E('img');im.alt='';const u=URL.createObjectURL(f);previews.push(u);im.src=u}
    else{im=E('div',null,'ss-picker-video');im.append(svg('video'),E('small',f.name||'동영상'))}
    let remove=button('×',()=>{chosen.splice(i,1);redraw()},'ss-picker-remove');remove.setAttribute('aria-label','첨부파일 제거');
    tile.append(im,remove);tiles.append(tile)
@@ -2596,14 +2596,14 @@ function createComposedPost(content,mediaUrls,options,replyPermission,reply=null
 async function compose(reply=null,edit=null,quote=null,initialContent='',draftEntry=null,initialReplyPermission='all',onPosted=null){
  const mobile=matchMedia('(max-width:767px)').matches;
  const open=()=>{
-  const composerProfileId=me.id;
+  const composerProfileId=me.id,ownerMediaEdit=!!(edit&&admin&&me.handle==='u'&&edit.author_id===me.id);
   const {d,body}=dialog(edit?'게시물 수정':quote?'인용하기':reply?'답글':'게시물 작성');d.classList.add('ss-compose-dialog');
   const head=d.querySelector('.ss-dhead'),close=head.querySelector('.ss-close');
   if(mobile){head.classList.add('ss-compose-mobile-header');close.textContent=tr("취소");close.setAttribute('aria-label',tr("취소"));head.prepend(close)}
   if(!edit){const draftsButton=uiButton("임시 보관함",async()=>{await openDrafts()},'ss-compose-drafts-link');head.insertBefore(draftsButton,mobile?close.nextSibling:close);close.onclick=()=>openDraftDecision()}
   const row=E('div',null,'ss-compose-row'),text=E('textarea',null,'ss-compose-text');const draftKey='ummmoo-draft:'+me.id+':'+(reply?'reply:'+reply:quote?'quote:'+quote.id:'post');
   text.value=edit?.content||'';if(!edit){if(draftEntry)text.value=draftEntry.content||'';else if(initialContent)text.value=initialContent;else try{text.value=sessionStorage.getItem(draftKey)||''}catch{}}
-  const initialDesktopShare=!edit&&!reply&&!quote?desktopShareParts(text.value,me.id):null;if(initialDesktopShare)text.value=initialDesktopShare.text;
+  const initialDesktopShare=(ownerMediaEdit||(!edit&&!reply&&!quote))?desktopShareParts(text.value,me.id):null;if(initialDesktopShare)text.value=initialDesktopShare.text;
   text.placeholder=quote?'의견을 추가하세요.':reply?'답글을 작성하세요.':'무슨 생각을 하고 있나요?';text.setAttribute('aria-label','게시물 내용');text.maxLength=280;
   row.append(avatar(me),text);body.append(row);if(mobile){text.focus({preventScroll:true});text.setSelectionRange(text.value.length,text.value.length)}const mentionTargets={};if(root.dataset.composeMentionHandle&&root.dataset.composeMentionId)mentionTargets[root.dataset.composeMentionHandle.toLowerCase()]=root.dataset.composeMentionId;attachMentionSuggestions(text,row,person=>{mentionTargets[String(person.handle||'').toLowerCase()]=person.id});if(quote)body.append(quotePreview(quote,quote.id));
   const counter=E('small',text.value.length+'/280','ss-compose-count');text.oninput=()=>{counter.textContent=text.value.length+'/280';const active=new Set(Array.from(text.value.matchAll(/(?:^|[\s(])@([a-zA-Z0-9_]{3,32}|u)\b/gi),m=>m[1].toLowerCase()));for(const handle of Object.keys(mentionTargets))if(!active.has(handle))delete mentionTargets[handle];if(!edit){try{if(text.value)sessionStorage.setItem(draftKey,text.value);else sessionStorage.removeItem(draftKey)}catch{}}};body.append(counter);
@@ -2648,8 +2648,8 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
    }catch{}
    audience.textContent=tr(replyAudienceLabels[replyPermission]||replyAudienceLabels.all)
   }
-  const files=edit?()=>[]:pickMedia(d,body,4,()=>settingsPanel.d.showModal(),draftEntry?.media_files||[]);
-  const desktopAttached=!edit&&!reply&&!quote?desktopShareComposer(body,body.querySelector('.ss-picker-bar'),me,!!initialDesktopShare):()=>false;
+  const files=edit&&!ownerMediaEdit?()=>[]:pickMedia(d,body,4,edit?null:()=>settingsPanel.d.showModal(),ownerMediaEdit?(edit.media_urls||[]):(draftEntry?.media_files||[]));
+  const desktopAttached=(ownerMediaEdit||(!edit&&!reply&&!quote))?desktopShareComposer(body,body.querySelector('.ss-picker-bar'),me,!!initialDesktopShare):()=>false;
   {const row=E('div',null,'ss-compose-audience-row'),picker=body.querySelector('.ss-picker');row.append(audience);if(picker)body.insertBefore(row,picker);else body.append(row)}
   if(!edit&&!reply&&!quote){
    const secret=button('',()=>{
@@ -2684,10 +2684,11 @@ async function compose(reply=null,edit=null,quote=null,initialContent='',draftEn
 
   const publish=button(edit?'저장':'게시하기',async()=>{
    body.querySelector('.ss-post-error')?.remove();
-   const progress=edit?null:postProgress();
+   const progress=edit&&!ownerMediaEdit?null:postProgress();
    try{
    if(admin)await ensureOwner();
    if(me?.id!==composerProfileId)throw Error('계정이 바뀌었습니다. 작성창을 다시 열어 주세요.');
+   if(ownerMediaEdit){const content=desktopAttached()?desktopShareContent(text.value,me.id):text.value,selected=files(),incoming=selected.filter(f=>typeof f!=='string');if(!content.trim()&&!selected.length&&!edit.repost_of&&!edit.quote_of)throw Error('내용을 입력해 주세요.');if(!savedPaths||!savedSelection||savedSelection.length!==incoming.length||incoming.some((f,i)=>f!==savedSelection[i])){savedPaths=await upload(incoming,'post',progress?.stage);savedSelection=incoming}if(me?.id!==composerProfileId)throw Error('계정이 바뀌었습니다.');let index=0;const paths=selected.map(f=>typeof f==='string'?f:savedPaths[index++]);await call('social_owner_edit_post_media',{p_post_id:edit.id,p_content:content,p_media_urls:paths,p_appearance:readAppearance?readAppearance():null,p_update_style:!!readAppearance});d.close();await render();return}
    if(edit){const result=await call(readAppearance?'social_edit_styled_post':'social_edit_post',{p_post_id:edit.id,p_content:text.value,...(readAppearance?{p_appearance:readAppearance()}:{})});patchPost(edit.id,{content:text.value,mention_targets:result.mention_targets??null,appearance:result.appearance??(text.value===edit.content?edit.appearance:{...edit.appearance,runs:[]})});d.close();return}
    let selected=files();if(!text.value.trim()&&!selected.length&&!desktopAttached())throw Error('내용을 입력해 주세요.');const postContent=desktopAttached()?desktopShareContent(text.value,me.id):text.value;if(!savedPaths||!savedSelection||savedSelection.length!==selected.length||selected.some((x,i)=>x!==savedSelection[i])){savedPaths=await upload(selected,'post',progress.stage);savedSelection=selected}progress.stage('게시 중…');await privacyReady;
    const postedScope=snapshotOptions(scopeOptions()),show=timeline?!timeline.checked:false,showFollowing=!!following?.checked;
