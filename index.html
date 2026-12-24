@@ -3252,13 +3252,22 @@ function desktopPanel(p,config,profileArgs){
  const layoutKey='desktop-layout-v1:'+p.id+':'+config.theme;
  let layout={};try{layout=JSON.parse(localStorage.getItem(layoutKey)||'{}')||{}}catch{};if(!own)for(const k of Object.keys(layout))if(k.startsWith('icon:'))delete layout[k];layout={...layout,...(config.layout||{})};
  function rememberLayout(key,value){layout[key]=value;try{localStorage.setItem(layoutKey,JSON.stringify(layout))}catch{};if(own&&me?.id===p.id)call('social_profile_desktop',{p_action:'layout',p_target:p.id,p_theme:config.theme,p_name:JSON.stringify({key,value})}).catch(()=>notice(tr("배치는 이 기기에만 저장됐습니다.")))}
- function windowKey(win){return 'window:'+ (mobileLayout()?'mobile:':'pc:')+(win.dataset.layoutName||win.dataset.windowKind)}
+ function windowKey(win){const name=win.dataset.layoutName||win.dataset.windowKind;return 'window:'+ (mobileLayout()?'mobile:':'pc:')+(mobileLayout()&&(name==='YouTube'||name==='youtube')?'YouTube:ratio2':name)}
  function restoreWindow(win){const saved=layout[windowKey(win)];if(mobileLayout()&&win.dataset.windowKind==='music'&&saved&&(saved.width>60||saved.height>55))return;if(saved&&['left','top','width','height'].every(k=>Number.isFinite(saved[k]))){for(const k of ['left','top','width','height'])win.style[k]=saved[k]+'%';fitWindow(win)}}
  function saveWindow(win){rememberLayout(windowKey(win),Object.fromEntries(['left','top','width','height'].map(k=>[k,parseFloat(win.style[k])])));}
 
  const syncWindows=()=>{const running=new Set([...taskbar.children].filter(t=>!t.hidden).map(t=>t.textContent));screen.querySelectorAll('[data-running-app]').forEach(el=>el.classList.toggle('mini-running',el.dataset.runningApp.split('|').some(n=>running.has(n))));if(soft){for(const t of taskbar.children){const represented=[...screen.querySelectorAll('[data-running-app]')].some(el=>el.dataset.runningApp.split('|').includes(t.textContent));t.classList.toggle('mini-extra-task',!represented&&!t.hidden)}taskbar.classList.toggle('mini-has-extra',!!taskbar.querySelector('.mini-extra-task:not([hidden])'))}const covered=windows.some(w=>!w.hidden&&w.classList.contains('mini-maximized'));screen.classList.toggle('mini-workspace-covered',covered);if(wallNode?.tagName==='VIDEO'){if(covered)wallNode.pause();else wallNode.play().catch(()=>{})}};
  const mobileLayout=()=>matchMedia('(max-width:767px)').matches;
  function workspaceBounds(){return mobileLayout()?{top:15,bottom:89}:{top:10,bottom:90}}
+ function youtubeWindowRect(sw,sh,chromeX,chromeY,bounds){
+  if(!(sw>0&&sh>0))return null;
+  const maxH=sh*(bounds.bottom-bounds.top-2)/100;
+  if(maxH<=chromeY+8)return null;
+  const videoW=Math.min(sw*.80-chromeX,(maxH-chromeY)*16/9);
+  if(videoW<=8)return null;
+  const width=(videoW+chromeX)/sw*100,height=(videoW*9/16+chromeY)/sh*100;
+  return {width:width+'%',height:height+'%',left:(100-width)/2+'%',top:(bounds.top+(bounds.bottom-bounds.top-height)/2)+'%'};
+ }
  function placeWindow(win,kind='app',offset=0){
   const small=mobileLayout(),bounds=workspaceBounds();
   const width=small?(kind==='browser'?89:kind==='files'?85:kind==='music'?54:82):(kind==='browser'?76:kind==='files'?62:kind==='music'?35:58);
@@ -3266,7 +3275,9 @@ function desktopPanel(p,config,profileArgs){
   const left=small?(kind==='browser'?10:12+offset*2):(kind==='browser'?18:kind==='files'?20:18+offset*4);
   const top=Math.min(bounds.bottom-height,bounds.top+(kind==='browser'?0:2+offset*(small?2:4)));
   Object.assign(win.style,{left:Math.min(100-width,left)+'%',top:Math.max(bounds.top,top)+'%',width:width+'%',height:height+'%'});
-  win.dataset.windowKind=kind;win.dataset.windowOffset=String(offset);restoreWindow(win);
+  win.dataset.windowKind=kind;win.dataset.windowOffset=String(offset);
+  if(small&&kind==='youtube'){const rect=youtubeWindowRect(screen.clientWidth,screen.clientHeight,8,own?40:22,bounds);if(rect)Object.assign(win.style,rect)}
+  restoreWindow(win);
  }
  function fitWindow(win){
   const bounds=workspaceBounds(),width=Math.min(98,parseFloat(win.style.width)||58),height=Math.min(bounds.bottom-bounds.top,parseFloat(win.style.height)||68);
@@ -3292,7 +3303,7 @@ function desktopPanel(p,config,profileArgs){
  };
  const files=makeWindow(),browser=makeWindow(true),apps=new Map();
  const drawApp=(name,app)=>{app.label.textContent=name;app.task.textContent=name;app.task.title=name;app.task.setAttribute('aria-label',name);app.task.dataset.glyph=({Memo:'▤',Settings:'⚙',Trash:'▥',Music:'♪',Photos:'▧','File Viewer':'▤','Picture Viewer':'▧',Pictures:'▧','My Pictures':'▧'})[name]||'▰';app.task.hidden=false;app.show()};
- function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();placeWindow(app.win,name==='Music'?'music':'app',offset);app.body=E('div',null,'mini-app-content');app.win.append(app.body);app.win.dataset.layoutName=name;restoreWindow(app.win);apps.set(name,app)}return app}
+ function appWindow(name,offset){let app=apps.get(name);if(!app){app=makeWindow();placeWindow(app.win,name==='Music'?'music':name==='YouTube'?'youtube':'app',offset);app.body=E('div',null,'mini-app-content');app.win.append(app.body);app.win.dataset.layoutName=name;restoreWindow(app.win);apps.set(name,app)}return app}
  const fileContent=E('div',null,'mini-app-content'),foldersBar=E('div',null,'mini-app-bar'),folderList=E('div',null,'mini-folder-list'),folderStatus=E('small',null,'mini-status');
  placeWindow(files.win,'files');placeWindow(browser.win,'browser');fileContent.append(foldersBar,folderList,folderStatus);files.win.append(fileContent);
  let folders=Array.isArray(config.folders)?config.folders:[],parentId=null,folderBusy=false;
@@ -3551,6 +3562,12 @@ function desktopPanel(p,config,profileArgs){
   }),uiButton("취소",()=>{if(!youtubeBusy)form.remove()}));form.append(bar,feedback);
   app.body.querySelector('.mini-youtube-toolbar')?.after(form);
  }
+ function fitInitialYouTube(app){
+  if(!mobileLayout()||app.youtubeSizedMobile||app.win.hidden||app.win.classList.contains('mini-maximized')||layout[windowKey(app.win)])return;
+  const panel=app.body.querySelector('.mini-youtube-player');if(!panel||!panel.clientHeight||!panel.clientWidth)return;
+  const rect=youtubeWindowRect(screen.clientWidth,screen.clientHeight,Math.max(0,app.win.offsetWidth-panel.clientWidth),Math.max(0,app.win.offsetHeight-panel.clientHeight),workspaceBounds());
+  if(rect){Object.assign(app.win.style,rect);fitWindow(app.win);app.youtubeSizedMobile=true}
+ }
  function drawYouTube(app){
   youtubeStop(app);app.body.replaceChildren();
   app.body.classList.toggle('mini-youtube-managing',!!(own&&app.youtubeManaging));
@@ -3558,6 +3575,7 @@ function desktopPanel(p,config,profileArgs){
    if(youtubeVideos().length)youtubePlay(app);
    else app.body.append(E('small',tr("등록된 영상이 없습니다."),'mini-status'));
    if(own){const bar=E('div',null,'mini-youtube-toolbar mini-youtube-manage-bar'),manage=uiButton("관리",()=>{app.youtubeManaging=true;drawYouTube(app)});bar.append(manage);app.body.append(bar)}
+   fitInitialYouTube(app);
    return;
   }
   const top=E('div',null,'mini-youtube-toolbar'),list=E('div',null,'mini-youtube-list');
